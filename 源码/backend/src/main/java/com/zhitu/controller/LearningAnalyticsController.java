@@ -8,7 +8,7 @@ import java.util.Map;
 
 /**
  * 海量学习行为分析接口（跨库功能①）。
- * 面向课设演示与实验，允许通过 userId 参数查看全平台或任意指定学生（不传 userId 为全平台）。
+ * 面向课设演示与实验，支持全平台/指定学生、时间范围与行为类型多维筛选。
  */
 @RestController
 @RequestMapping("/api/analytics/behavior")
@@ -21,13 +21,18 @@ public class LearningAnalyticsController {
     }
 
     @GetMapping("/overview")
-    public Result<Map<String, Object>> overview(@RequestParam(required = false) Long userId) {
-        return Result.success(service.overview(userId));
+    public Result<Map<String, Object>> overview(@RequestParam(required = false) Long userId,
+                                                @RequestParam(required = false) String startDate,
+                                                @RequestParam(required = false) String endDate,
+                                                @RequestParam(required = false) String eventType) {
+        return Result.success(service.overview(userId, startDate, endDate, eventType));
     }
 
     @GetMapping("/contexts")
     public Result<Map<String, Object>> contexts(@RequestParam(defaultValue = "12") int limit,
-                                                @RequestParam(required = false) Long userId) {
-        return Result.success(service.contexts(limit, userId));
+                                                @RequestParam(required = false) Long userId,
+                                                @RequestParam(defaultValue = "0") int skip,
+                                                @RequestParam(required = false) String eventType) {
+        return Result.success(service.contexts(limit, userId, skip, eventType));
     }
 }
