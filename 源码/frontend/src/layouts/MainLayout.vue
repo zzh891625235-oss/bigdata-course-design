@@ -22,6 +22,7 @@
           <router-link to="/home/behavior" class="nav-item" active-class="active">行为分析</router-link>
           <router-link to="/home/oulad-analytics" class="nav-item" active-class="active">数据分析</router-link>
           <router-link to="/home/storage-bench" class="nav-item" active-class="active">存储测试</router-link>
+          <router-link to="/home/distributed" class="nav-item" active-class="active">分布式实验</router-link>
         </nav>
 
         <div class="header-right">
@@ -273,13 +274,13 @@ function handleLogout() {
 @keyframes sweep{0%{transform:translateX(-110%);opacity:0}18%{opacity:.8}100%{transform:translateX(300%);opacity:0}}
 
 .header{position:sticky;top:0;z-index:100;background:var(--header-bg);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);border-bottom:1px solid var(--border-soft);transition:background .3s ease}
-.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;padding:0 20px;height:52px;gap:10px}
+.header-inner{max-width:1380px;margin:0 auto;display:flex;align-items:center;padding:0 16px;height:52px;gap:8px}
 .logo{display:flex;align-items:center;gap:8px;cursor:pointer;flex-shrink:0}
 .logo-dot{width:5px;height:5px;border-radius:50%;background:var(--signal);animation:breathe 4s ease-in-out infinite}
 .logo-word{font-size:13px;font-weight:600;color:var(--text-strong);letter-spacing:.15em}
 .nav{display:flex;gap:2px;flex:1;overflow-x:auto}
 .nav::-webkit-scrollbar{display:none}
-.nav-item{padding:5px 9px;border-radius:6px;font-size:12.5px;font-weight:400;color:var(--text-sub-c);white-space:nowrap;transition:all var(--transition-fast)}
+.nav-item{padding:5px 7px;border-radius:6px;font-size:12.5px;font-weight:400;color:var(--text-sub-c);white-space:nowrap;transition:all var(--transition-fast)}
 .nav-item:hover{color:var(--text-strong);background:var(--hover-bg-c)}
 .nav-item.active{color:var(--signal);background:var(--signal-dim);font-weight:500}
 .header-right{display:flex;align-items:center;gap:4px;margin-left:auto;flex-shrink:0}

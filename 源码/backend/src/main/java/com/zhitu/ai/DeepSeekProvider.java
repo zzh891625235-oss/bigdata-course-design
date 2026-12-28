@@ -5,8 +5,10 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zhitu.entity.UserSettings;
 import com.zhitu.mapper.UserSettingsMapper;
+import com.zhitu.service.AiCallTelemetry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpEntity;
@@ -65,6 +67,11 @@ public class DeepSeekProvider implements AIService {
     private int maxRetries;
 
     private final UserSettingsMapper settingsMapper;
+
+    /** 可选遥测组件：单测直接 new 时为 null，生产环境由 Spring 注入；不干扰原有调用契约 */
+    @Autowired(required = false)
+    private AiCallTelemetry aiCallTelemetry;
+
     private final RestTemplate restTemplate = new RestTemplate();
     private final ObjectMapper objectMapper = new ObjectMapper();
 
@@ -313,18 +320,32 @@ public class DeepSeekProvider implements AIService {
         int attempts = Math.max(1, maxRetries + 1);
         String lastError = null;
         for (int i = 1; i <= attempts; i++) {
+            long t0 = System.currentTimeMillis();
             try {
                 String answer = callApi(systemPrompt, userMessage, key, url, model);
                 if (answer != null && !answer.trim().isEmpty()) {
+                    if (aiCallTelemetry != null) {
+                        aiCallTelemetry.recordAttempt(url, model, i, attempts, true, System.currentTimeMillis() - t0, null);
+                    }
                     return answer;
                 }
                 lastError = "模型返回内容为空";
+                if (aiCallTelemetry != null) {
+                    aiCallTelemetry.recordAttempt(url, model, i, attempts, false, System.currentTimeMillis() - t0,
+                            new IllegalStateException(lastError));
+                }
             } catch (Exception e) {
                 lastError = e.getMessage();
                 log.warn("AI 调用失败（第 {}/{} 次）：{}", i, attempts, e.getMessage());
+                if (aiCallTelemetry != null) {
+                    aiCallTelemetry.recordAttempt(url, model, i, attempts, false, System.currentTimeMillis() - t0, e);
+                }
             }
         }
         log.warn("AI 调用最终失败，已降级为离线模板：{}", lastError);
+        if (aiCallTelemetry != null) {
+            aiCallTelemetry.recordFallback(url, "重试 " + attempts + " 次后仍失败（最后错误：" + lastError + "），自动进入离线规则模板");
+        }
         return null;
     }
 

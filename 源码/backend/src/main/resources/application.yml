@@ -63,6 +63,12 @@ ai:
   timeout: ${AI_TIMEOUT:60000}
   max-retries: ${AI_MAX_RETRIES:2}
 
+# 分布式实验与集群监控配置（功能五）
+pd:
+  url: ${PD_URL:http://192.168.71.129:2379}
+vm:
+  ssh-target: ${VM_SSH_TARGET:zzh@192.168.71.129}
+
 # JWT 配置（生产环境请务必替换 secret）
 jwt:
   secret: ${JWT_SECRET:zhitu-ai-jwt-secret-key-2024-please-change-in-production}

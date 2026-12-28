@@ -126,3 +126,56 @@ CREATE TABLE IF NOT EXISTS storage_bench_record (
     PRIMARY KEY (id),
     KEY idx_bbr_end_time (end_time)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='存储压测历史持久化记录';
+
+-- ============================================================
+-- 功能五：分布式容错与运行监控实验持久化表
+-- 详细故障前/中/后状态快照、选举时间线、日志存 MongoDB fault_experiment_log 集合，
+-- TiDB 存实验检索元数据，并通过 mongo_log_id 与 Mongo _id 双向关联。
+-- ============================================================
+CREATE TABLE IF NOT EXISTS fault_experiment_record (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    experiment_type VARCHAR(32) NOT NULL COMMENT 'TIKV_RAFT / MONGO_RS / AI_DEGRADATION',
+    experiment_name VARCHAR(160) NOT NULL,
+    target_container VARCHAR(64) DEFAULT NULL,
+    start_time DATETIME(3) NOT NULL,
+    end_time DATETIME(3) DEFAULT NULL,
+    duration_ms BIGINT DEFAULT 0,
+    status VARCHAR(32) NOT NULL DEFAULT 'SUCCESS',
+    before_summary VARCHAR(1000) DEFAULT NULL,
+    data_verify_result VARCHAR(1500) DEFAULT NULL,
+    recovery_result VARCHAR(1500) DEFAULT NULL,
+    probe_total INT DEFAULT 0,
+    probe_ok INT DEFAULT 0,
+    probe_fail INT DEFAULT 0,
+    summary_json LONGTEXT,
+    mongo_log_id VARCHAR(32) DEFAULT NULL,
+    created_by BIGINT DEFAULT NULL,
+    created_at DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3),
+    KEY idx_fer_type_time (experiment_type, start_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='分布式故障演练实验元数据记录（关联Mongo详细日志）';
+
+CREATE TABLE IF NOT EXISTS raft_fault_probe (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    probe_key VARCHAR(80) NOT NULL,
+    phase VARCHAR(16) NOT NULL,
+    probe_ts DOUBLE NOT NULL DEFAULT 0,
+    created_at BIGINT NOT NULL,
+    UNIQUE KEY uk_rfp_key (probe_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='TiKV Raft故障演练独立读写探针表';
+
+CREATE TABLE IF NOT EXISTS ai_call_event (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    source VARCHAR(48) NOT NULL DEFAULT 'DEEPSEEK_BUSINESS',
+    event_type VARCHAR(24) NOT NULL,
+    endpoint VARCHAR(255) DEFAULT NULL,
+    model VARCHAR(64) DEFAULT NULL,
+    attempt_no INT DEFAULT 0,
+    max_attempts INT DEFAULT 0,
+    success TINYINT NOT NULL DEFAULT 0,
+    timeout_hit TINYINT NOT NULL DEFAULT 0,
+    latency_ms BIGINT DEFAULT 0,
+    error_msg VARCHAR(500) DEFAULT NULL,
+    detail VARCHAR(500) DEFAULT NULL,
+    created_at DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3),
+    KEY idx_ace_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='AI接口调用失败/超时/降级/恢复遥测记录';
