@@ -1,0 +1,65 @@
+# === Java / Maven ===
+target/
+*.class
+*.jar
+*.war
+*.log
+.mvn/
+mvnw*
+
+# === Node / Vue ===
+node_modules/
+dist/
+.env.local
+.env.*.local
+*.local
+
+# === IDE ===
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === 敏感信息（不要把真实 Key 提交进仓库）===
+.env
+.env.production
+application-prod.yml
+application-local.yml
+*.pem
+
+# === 本地临时文件 ===
+.tmp/
+.vite-tmp/
+logs/
+
+# === 本地运行产生的数据（不要提交）===
+backend/data/
+/data/
+*.mv.db
+*.trace.db
+
+# === 构建临时目录 ===
+.tmp-build/
+
+# === 文档中间产物（PDF 由 Markdown 生成）===
+docs/report.html
+
+# === 交付/运行产物（不进公开仓库）===
+*.lock.db
+*.bundle
+*.zip
+*.mp4
+/智途AI-便携版/
+/便携版-双击即用/
+frontend/.vite/
+backend/data/
+data/
+
+# === 前端构建临时缓存（不要提交）===
+.build-tmp/
+frontend/.vite/

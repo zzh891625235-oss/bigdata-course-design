@@ -1,0 +1,23 @@
+# 依赖与构建产物
+node_modules/
+target/
+dist/
+build/
+*.class
+*.jar
+!.mvn/wrapper/*.jar
+.idea/
+.vscode/
+*.iml
+
+# 原始大数据文件（超过 400MB，不纳入 Git，下载与放置方式见 data-sources/README.md）
+data-sources/oulad/*.zip
+data-sources/oulad/extracted/*.csv
+data-sources/oulad/extracted/*.csv.zip
+
+# Excel 生成临时目录、系统缓存文件
+*.ref/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

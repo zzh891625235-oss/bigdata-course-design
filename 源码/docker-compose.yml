@@ -1,0 +1,146 @@
+# ============================================================
+# 智途AI 一键部署编排（TiDB + MongoDB + 后端 + 前端）
+#
+# 启动：docker compose up -d --build
+# 访问：http://localhost:3000
+# 演示账号：13800000000 / 123456      管理账号：13900000000 / 123456
+#
+# 两个库的分工：
+#   TiDB    —— 关系型业务数据（用户/档案/专业/课程/竞赛/打卡/成长档案/通知）
+#   MongoDB —— AI 产物（对话记录 + 工具调用轨迹、四年规划、简历）
+#
+# 想接真实大模型，先准备一个 .env 文件（可参考 .env.example）：
+#   AI_API_KEY=sk-xxxxxxxx
+# 不配置也能跑，系统会进入「离线模板模式」并在界面明确标注。
+#
+# 说明：
+#   * TiDB 用最小集群（pd + tikv + tidb）而不是单容器 unistore，
+#     这样数据落在 tikv 的持久卷上，重启不丢；单容器 unistore 是纯内存的。
+#   * db-init 容器负责等 TiDB 就绪后按顺序执行 database/*.sql，
+#     执行完即退出（restart: "no"），重复 up 不会重复导数据（脚本幂等）。
+#   * 端口可用 DB_EXPOSE_PORT / MONGO_EXPOSE_PORT 覆盖。
+# ============================================================
+
+services:
+  pd:
+    image: pingcap/pd:v7.5.1
+    container_name: zhitu-pd
+    restart: unless-stopped
+    command:
+      - --name=pd
+      - --data-dir=/data
+      - --client-urls=http://0.0.0.0:2379
+      - --peer-urls=http://0.0.0.0:2380
+      - --advertise-client-urls=http://pd:2379
+      - --advertise-peer-urls=http://pd:2380
+    volumes:
+      - pd-data:/data
+
+  tikv:
+    image: pingcap/tikv:v7.5.1
+    container_name: zhitu-tikv
+    restart: unless-stopped
+    command:
+      - --addr=0.0.0.0:20160
+      - --advertise-addr=tikv:20160
+      - --data-dir=/data
+      - --pd=pd:2379
+    depends_on:
+      - pd
+    volumes:
+      - tikv-data:/data
+
+  tidb:
+    image: pingcap/tidb:v7.5.1
+    container_name: zhitu-tidb
+    restart: unless-stopped
+    command:
+      - --store=tikv
+      - --path=pd:2379
+      - --host=0.0.0.0
+      - --advertise-address=tidb
+      - --port=4000
+    depends_on:
+      - tikv
+    ports:
+      - "${DB_EXPOSE_PORT:-4000}:4000"
+
+  mongo:
+    image: mongo:6.0
+    container_name: zhitu-mongo
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "${MONGO_EXPOSE_PORT:-27017}:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  # 关系库初始化：等 TiDB 起来后按顺序执行五个幂等脚本
+  db-init:
+    image: mysql:8.0
+    container_name: zhitu-db-init
+    restart: "no"
+    depends_on:
+      - tidb
+    volumes:
+      - ./database:/database:ro
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -e
+        echo "等待 TiDB 就绪..."
+        for i in $$(seq 1 60); do
+          if mysql -h tidb -P 4000 -uroot -e "SELECT 1" >/dev/null 2>&1; then
+            echo "TiDB 已就绪"
+            break
+          fi
+          sleep 2
+        done
+        for f in schema.sql majors.sql data.sql competition-seed.sql bilibili-seed.sql; do
+          echo "==> 执行 $$f"
+          mysql -h tidb -P 4000 -uroot --default-character-set=utf8mb4 < /database/$$f
+        done
+        echo "关系库初始化完成"
+
+  backend:
+    build: ./backend
+    container_name: zhitu-backend
+    restart: unless-stopped
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      mongo:
+        condition: service_started
+    environment:
+      DB_HOST: tidb
+      DB_PORT: 4000
+      DB_NAME: ${DB_NAME:-zhitu_ai}
+      DB_USERNAME: root
+      DB_PASSWORD: ""
+      MONGO_URI: mongodb://mongo:27017/${DB_NAME:-zhitu_ai}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_API_URL: ${AI_API_URL:-https://api.deepseek.com/v1}
+      AI_MODEL: ${AI_MODEL:-deepseek-chat}
+      AI_TIMEOUT: ${AI_TIMEOUT:-60000}
+      AI_MAX_RETRIES: ${AI_MAX_RETRIES:-2}
+      JWT_SECRET: ${JWT_SECRET:-zhitu-ai-please-change-this-secret-in-production}
+      SQL_LOG_IMPL: org.apache.ibatis.logging.nologging.NoLoggingImpl
+      TZ: Asia/Shanghai
+    ports:
+      - "${BACKEND_EXPOSE_PORT:-8080}:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: zhitu-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+
+volumes:
+  pd-data:
+  tikv-data:
+  mongo-data:

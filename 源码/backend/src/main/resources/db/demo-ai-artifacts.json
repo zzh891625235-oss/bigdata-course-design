@@ -1,0 +1,199 @@
+{
+  "plan": {
+    "overview": "以「就业」为目标，围绕 Java 后端方向构建核心竞争力：大二打牢算法与工程基础，大三用实习和项目完成从学生到工程师的转变。",
+    "freshman": {
+      "theme": "打好基础，探索方向",
+      "goals": [
+        "掌握 C 与 Python 两门语言基础",
+        "通过英语四级",
+        "养成每天写代码的习惯"
+      ],
+      "courses": [
+        "C语言程序设计",
+        "Python程序设计",
+        "高等数学",
+        "大学英语"
+      ],
+      "skills": [
+        "C 语言基础",
+        "Git 版本控制",
+        "Linux 常用命令"
+      ],
+      "competitions": [
+        "校级程序设计竞赛",
+        "全国大学生英语竞赛"
+      ],
+      "tips": "大一不要急着追新技术，把编程和数学基础打牢，多动手少看视频。"
+    },
+    "sophomore": {
+      "theme": "核心能力建设",
+      "goals": [
+        "掌握数据结构与算法",
+        "通过英语六级",
+        "完成一个可部署的完整项目",
+        "拿到第一个竞赛奖项"
+      ],
+      "courses": [
+        "数据结构",
+        "数据库原理",
+        "Java程序设计",
+        "Web前端开发",
+        "Spring Boot框架"
+      ],
+      "skills": [
+        "Java / Spring Boot",
+        "MySQL 与索引优化",
+        "Vue 3",
+        "前后端联调"
+      ],
+      "competitions": [
+        "蓝桥杯",
+        "传智杯",
+        "中国大学生计算机设计大赛"
+      ],
+      "tips": "大二是能力爆发期。数据结构必须学扎实，同时把项目做完整、能演示、能写进简历。"
+    },
+    "junior": {
+      "theme": "实习与深度实战",
+      "goals": [
+        "拿到一份后端开发实习",
+        "完成两个有技术深度的项目",
+        "确定秋招目标岗位",
+        "开始系统刷面试题"
+      ],
+      "courses": [
+        "操作系统",
+        "计算机网络",
+        "软件工程",
+        "机器学习"
+      ],
+      "skills": [
+        "Redis 与缓存设计",
+        "消息队列",
+        "Docker 与部署",
+        "设计模式"
+      ],
+      "competitions": [
+        "互联网+创新创业大赛",
+        "数学建模竞赛"
+      ],
+      "tips": "大三的实习经历是校招最重要的加分项，务必在暑假前拿到。秋招提前批通常 7 月就开始了。"
+    },
+    "senior": {
+      "theme": "收获成果",
+      "goals": [
+        "完成秋招并签约",
+        "完成毕业设计",
+        "完成从学生到职场人的心态转变"
+      ],
+      "courses": [
+        "毕业设计"
+      ],
+      "skills": [
+        "简历与面试表达",
+        "职业素养",
+        "技术复盘能力"
+      ],
+      "competitions": [],
+      "tips": "第一份工作优先选择能让你快速成长的团队，而不是只看薪资。"
+    },
+    "risks": [
+      "数据结构与算法是校招笔试的硬门槛，大二不补，大三会非常被动",
+      "没有实习经历会让简历在初筛阶段就被过滤",
+      "英语六级未通过会直接影响部分大厂的简历筛选"
+    ],
+    "certificates": [
+      "大学英语四级 / 六级（CET-4/6）",
+      "软件设计师（软考中级）",
+      "计算机等级考试二级/三级"
+    ]
+  },
+  "resume": {
+    "name": "林知途",
+    "education": {
+      "school": "华中科技大学",
+      "major": "计算机科学与技术",
+      "grade": "大二"
+    },
+    "skills": [
+      "Java / Spring Boot",
+      "MySQL 与索引优化",
+      "Vue 3 / Vite",
+      "Git 协作开发",
+      "Linux 常用命令"
+    ],
+    "courses": [
+      "数据结构",
+      "数据库原理",
+      "Java程序设计",
+      "Web前端开发",
+      "Spring Boot框架"
+    ],
+    "projects": [
+      "校园二手交易平台 — Spring Boot + Vue 3 前后端分离，独立完成数据库设计与后端接口开发",
+      "个人博客系统 — Vue 3 + Vite 实现 Markdown 渲染与标签检索，已部署上线"
+    ],
+    "competitions": [
+      "蓝桥杯省赛三等奖"
+    ],
+    "certificates": [
+      "大学英语四级（CET-4）538分",
+      "校级一等奖学金"
+    ],
+    "advantages": "具备扎实的 Java 与数据库基础，有两个完整的前后端分离项目经验，学习能力强，能快速上手新框架。",
+    "targetPosition": "Java 后端开发工程师（实习）"
+  },
+  "chat": {
+    "chatType": "GENERAL",
+    "question": "我下学期该重点学什么？有什么适合我的比赛？",
+    "answer": "结合你的档案（华中科技大学 · 计算机科学与技术 · 大二 · 目标就业），下学期建议把**数据结构**放在第一位：它是你当前进度 60% 且唯一未完成的必修课，也是蓝桥杯、传智杯笔试的硬门槛。\n\n比赛方面推荐两场：\n1. **蓝桥杯全国软件和信息技术专业人才大赛**——Java 组个人赛，与你的方向直接对口，报名进行中，适合作为第一个正式奖项 [1]；\n2. **传智杯全国大学生IT技能大赛**——同样面向 Java 后端方向，难度与你的当前水平匹配 [2]。\n\n以上推荐均来自竞赛库的真实数据，报名入口可在竞赛中心一键直达。",
+    "mode": "LLM_DRIVEN",
+    "real": true,
+    "toolCalls": [
+      {
+        "step": 1,
+        "name": "get_student_profile",
+        "dataDomain": "private:student_profile",
+        "arguments": {},
+        "preview": "{\"school\":\"华中科技大学\",\"major\":\"计算机科学与技术\",\"grade\":\"大二\",\"careerGoal\":\"就业\"}",
+        "ok": true
+      },
+      {
+        "step": 1,
+        "name": "list_courses_with_progress",
+        "dataDomain": "private:course",
+        "arguments": {},
+        "preview": "{\"courses\":[{\"name\":\"数据结构\",\"progress\":60},{\"name\":\"Java程序设计\",\"progress\":80}]}",
+        "ok": true
+      },
+      {
+        "step": 2,
+        "name": "find_competitions",
+        "dataDomain": "private:competition",
+        "arguments": {
+          "major": "计算机科学与技术",
+          "grade": "大二"
+        },
+        "preview": "{\"items\":[{\"title\":\"蓝桥杯全国软件和信息技术专业人才大赛\"},{\"title\":\"传智杯全国大学生IT技能大赛\"}]}",
+        "ok": true
+      }
+    ],
+    "citations": [
+      {
+        "id": "c1",
+        "source": "competition",
+        "title": "蓝桥杯全国软件和信息技术专业人才大赛",
+        "score": 0.92,
+        "excerpt": "工业和信息化部人才交流中心主办的全国性IT学科赛事，个人赛，适合作为第一个正式比赛。"
+      },
+      {
+        "id": "c2",
+        "source": "competition",
+        "title": "传智杯全国大学生IT技能大赛",
+        "score": 0.88,
+        "excerpt": "面向高校学生的 IT 技能赛事，Java 后端方向可直接参赛。"
+      }
+    ],
+    "suspects": []
+  }
+}

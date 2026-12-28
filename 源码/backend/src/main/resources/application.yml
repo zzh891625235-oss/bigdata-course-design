@@ -1,0 +1,75 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: zhitu-ai
+  # ------------------------------------------------------------
+  # 关系型主库：TiDB（兼容 MySQL 协议，直接复用 mysql-connector-java）
+  # 默认端口 4000，root 初始密码为空；用环境变量覆盖即可接其它实例。
+  # 建库建表脚本见 database/*.sql，可用 scripts/init-db.sh 或 docker compose 初始化。
+  # ------------------------------------------------------------
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:4000}/${DB_NAME:zhitu_ai}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+      connection-timeout: 30000
+  # ------------------------------------------------------------
+  # 文档库：MongoDB
+  # 只承载「AI 产物」—— 对话记录（含工具调用轨迹与引用来源）、四年规划、简历。
+  # 关系型业务数据（用户/档案/课程/竞赛/打卡/成长档案/通知）仍在 TiDB。
+  # ------------------------------------------------------------
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://127.0.0.1:27017/zhitu_ai}
+      # 文档上的 @Indexed / @CompoundIndex 在启动时自动建好，省掉手工建索引
+      auto-index-creation: true
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # 生产环境建议改为 org.apache.ibatis.logging.nologging.NoLoggingImpl 关闭 SQL 日志
+    log-impl: ${SQL_LOG_IMPL:org.apache.ibatis.logging.stdout.StdOutImpl}
+  global-config:
+    db-config:
+      id-type: auto
+
+# ------------------------------------------------------------
+# AI 服务配置
+# 支持任何兼容 OpenAI Chat Completions 协议的服务：
+#   DeepSeek    https://api.deepseek.com/v1                       deepseek-chat
+#   OpenAI      https://api.openai.com/v1                         gpt-4o-mini
+#   通义千问    https://dashscope.aliyuncs.com/compatible-mode/v1  qwen-plus
+#
+# api-key 留空时后端会降级为「离线模板模式」：功能仍可用（基于规则生成
+# 画像/规划），但前端会明确标注结果不是真实大模型输出，不会伪装成 AI 结果。
+# 每位用户也可以在「API 设置」页填写自己的 Key，其优先级高于此处配置。
+# ------------------------------------------------------------
+ai:
+  provider: ${AI_PROVIDER:deepseek}
+  api-key: ${AI_API_KEY:}
+  api-url: ${AI_API_URL:https://api.deepseek.com/v1}
+  model: ${AI_MODEL:deepseek-chat}
+  # 视觉理解使用的模型（图片自动录入成长档案）。留空时回退到 ai.model；
+  # 若模型不支持视觉输入，会自动降级为「手动填写」，不会伪造识别结果。
+  vision-model: ${AI_VISION_MODEL:}
+  max-image-mb: ${AI_MAX_IMAGE_MB:5}
+  timeout: ${AI_TIMEOUT:60000}
+  max-retries: ${AI_MAX_RETRIES:2}
+
+# JWT 配置（生产环境请务必替换 secret）
+jwt:
+  secret: ${JWT_SECRET:zhitu-ai-jwt-secret-key-2024-please-change-in-production}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+# 演示数据：启动时为演示账号补齐 MongoDB 里的规划 / 简历 / 对话（幂等，已存在则跳过）
+# 生产环境设为 false 关闭
+zhitu:
+  demo-seed:
+    enabled: ${ZHITU_DEMO_SEED_ENABLED:true}
