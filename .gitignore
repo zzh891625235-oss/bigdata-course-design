@@ -21,3 +21,6 @@ data-sources/oulad/extracted/*.csv.zip
 Thumbs.db
 __pycache__/
 *.pyc
+
+# 报告与 PPT 的本地构建中间产物（正式交付文件在「报告与答辩/」目录）
+/output/

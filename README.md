@@ -34,7 +34,7 @@
 │  ┌─ TiDB v7.5.1 SQL 层 (:4000)                                        │
 │  ├─ PD v7.5.1 × 3  (pd1 / pd2 / pd3，Raft 元数据与调度，:2379)         │
 │  ├─ TiKV × 3      (tikv1 / tikv2 / tikv3，数据 3 副本，:20160)         │
-│  └─ MongoDB 8.0   (zhitu-mongo，WiredTiger cache 上限 1GB，:27017)     │
+│  └─ MongoDB 8.0 副本集 rs0 (mongo / mongo2 / mongo3，:27017/27018/27019)│
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -81,7 +81,14 @@
 | **M2 跨库核心功能** | ① 海量学习行为分析（TiDB 指标聚合 + Mongo 原始上下文回查）；② AI 动态学习规划（读取 TiDB 档案 + Mongo 历史规划/对话，**保留历史版本**）；③ 成长档案生成（TiDB 五类记录聚合 → Mongo 简历/总结，**保留版本**） | ✅ 已完成并实测（报告见 `experiments/m2-verify/`） |
 | **M3 存储性能测试模块** | 独立的「存储性能测试」前端页面 + 后端接口：批量写、单查询延迟、并发 10/50/100、热点读写、大文档读写、空间统计、P50/P99 汇总表与图表 | ✅ 已完成并实跑（报告与 SVG 图表见 `experiments/bench-m3/`） |
 | **M4 故障与降级演练** | ① TiKV Raft leader 故障切换（0 写失败，最大跨 Region 尾延迟 15.18s，约 4.07s 起选出新 Leader）；② MongoDB 3 节点副本集 `rs0` 选举（SIGKILL 硬杀写中断约 9.31s、263 次确认写入三节点零丢失；优雅停机交接 0 失败）；③ AI 服务降级（`LLM → OFFLINE_RULE → LLM`，接口全程 200，历史版本全保留） | ✅ 已完成并实跑（总报告与原始日志见 `experiments/m4-report/`） |
-| **课程设计报告** | 按实训指导书模板撰写课程设计报告与演示材料 | 📋 待实施 |
+| **课程设计报告与答辩材料** | 按实训指导书格式规范撰写约 20 页课程设计报告、20 页学术蓝答辩 PPT、系统演示说明与问答预演 | ✅ 已完成（见 `报告与答辩/`） |
+
+### 4.1 最终交付文件（`报告与答辩/`）
+
+- [课程设计报告（.docx）](报告与答辩/课程设计报告-基于TiDB与MongoDB的大学生成长行为异构数据存储与分析平台.docx)：封面、自动目录（三级标题 47 条带页码）、摘要与关键词、八章正文（含七维度分工论证表、三个跨库功能、M3 全量压测表图、M4 三组演练及 7.4 节分布式协议专节）、10 条真实参考文献与附录。
+- [答辩 PPT（.pptx）](报告与答辩/答辩PPT-基于TiDB与MongoDB的大学生成长行为异构数据存储与分析平台.pptx)：20 页学术蓝风格，含分工论证表、跨机部署架构、原生数据图表、Raft 选举时间轴与协议-现象对应表。
+- [系统运行及演示说明](报告与答辩/系统运行及演示说明.md)：从 10 个容器状态检查、后端/前端启动到四个跨库/压测页面演示及三组故障现场重演的完整脚本。
+- [答辩问答预演](报告与答辩/答辩问答预演.md)：覆盖选型不可替代性、数据真实性、倾斜验证、P50/P99 与 AUTO_RANDOM 短窗口解读、Raft 长尾延迟、Mongo 硬杀 vs 优雅停机、AI 降级退避等高频问题的参考答案。
 
 ---
 
@@ -99,7 +106,7 @@
 │   ├── verify/                      ← M1 全量数据验证报告（Markdown + JSON）
 │   └── m1-export/                   ← 各表真实抽样 CSV、跨库关联核对 JSON 与 20-Sheet Excel 汇总
 └── 源码/
-    ├── docker-compose-cluster.yml   ← 3PD + 3TiKV + TiDB + MongoDB 容器编排
+    ├── docker-compose-cluster.yml   ← 3PD + 3TiKV + TiDB + MongoDB×3 副本集容器编排
     ├── tikv.toml                    ← TiKV block-cache / write-buffer 内存限制配置
     ├── database/                    ← 12 张基础表 SQL + 课设事件表与日志表 SQL（course-tables.sql）
     ├── scripts/                     ← import-oulad.py / gen-bigdata.py / verify-data.py / bench.py 等

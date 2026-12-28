@@ -57,12 +57,12 @@
 
 ```bash
 cd ~/大数据存储课程设计/源码
-docker compose -f docker-compose-cluster.yml up -d pd1 pd2 pd3 tikv1 tikv2 tikv3 tidb mongo
+docker compose -f docker-compose-cluster.yml up -d pd1 pd2 pd3 tikv1 tikv2 tikv3 tidb mongo mongo2 mongo3
 sleep 35
 docker compose -f docker-compose-cluster.yml ps
 ```
 
-预期 `zhitu-pd1/2/3`、`zhitu-tikv1/2/3`、`zhitu-tidb`、`zhitu-mongo` 共 8 个容器均为 `Up`。
+预期 `zhitu-pd1/2/3`、`zhitu-tikv1/2/3`、`zhitu-tidb`、`zhitu-mongo`、`zhitu-mongo2`、`zhitu-mongo3` 共 10 个数据库容器均为 `Up`（M4 起 MongoDB 为 3 节点副本集 `rs0`，端口 27017/27018/27019）。
 
 检查 PD 中 3 个 TiKV store 是否全部在线：
 
