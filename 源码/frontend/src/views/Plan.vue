@@ -6,6 +6,25 @@
       <el-button v-if="!plan" type="primary" size="large" @click="handleGenerate" :loading="generating">{{generating?'AI正在生成...':'生成我的四年规划'}}</el-button>
     </div>
     <div v-if="plan" class="plan-intro"><p>{{ plan.overview }}</p></div>
+    <el-card v-if="versions.length" shadow="never" class="ver-card">
+      <template #header>
+        <div class="ver-head">
+          <span>规划历史版本（MongoDB 全量保留，共 {{ versions.length }} 个版本）</span>
+          <div class="ver-ops">
+            <el-button v-if="viewingVersion !== null" size="small" text type="primary" @click="viewLatest">返回最新规划</el-button>
+            <el-button size="small" type="primary" plain round @click="handleGenerate" :loading="generating">{{generating?'生成中...':'生成新版本（保留旧版本）'}}</el-button>
+          </div>
+        </div>
+      </template>
+      <div class="ver-tags">
+        <el-tag v-for="v in versions" :key="v.version" size="small" class="ver-tag"
+          :type="viewingVersion === v.version ? 'success' : (v.mode === 'OFFLINE_RULE' ? 'warning' : 'info')"
+          :effect="viewingVersion === v.version ? 'dark' : 'plain'" @click="selectVersion(v.version)">
+          v{{v.version}} · {{v.createdAt}} · {{v.mode === 'OFFLINE_RULE' ? '本地模板降级' : (v.mode === 'LLM' ? '大模型' : v.mode)}}
+        </el-tag>
+      </div>
+      <div v-if="contextSummaryTip" class="ver-ctx">{{ contextSummaryTip }}</div>
+    </el-card>
     <div v-if="plan" class="years">
       <div class="yc" v-for="(year,key,idx) in years" :key="key" :class="{current:isCurrentYear(key)}">
         <div class="yc-top"><span class="yc-badge" :style="{background:colors[idx]}">{{idx+1}}</span><div class="yc-head"><h3>{{labels[key]}} · {{year.theme}}</h3><el-tag v-if="isCurrentYear(key)" size="small" effect="dark" round>当前阶段</el-tag></div></div>
@@ -27,18 +46,37 @@
 </template>
 
 <script setup>
-import { ref,onMounted,computed } from 'vue'; import { generatePlanApi,getPlanApi } from '../api/plan'; import { getProfileApi } from '../api/profile'; import { ElMessage } from 'element-plus'
+import { ref,onMounted,computed } from 'vue'; import { generatePlanApi,getPlanApi,getPlanVersionsApi,getPlanVersionApi } from '../api/plan'; import { getProfileApi } from '../api/profile'; import { ElMessage } from 'element-plus'
 const plan=ref(null); const generating=ref(false)
+const versions=ref([]); const viewingVersion=ref(null); const contextSummaryTip=ref('')
 const labels={freshman:'大一',sophomore:'大二',junior:'大三',senior:'大四'}
 const colors=['var(--signal)','#66BB6A','#EF5350','#B8860B']
 const currentGrade=ref('')
 const years=computed(()=>{if(!plan.value)return{};const{overview,risks,certificates,...y}=plan.value;return y})
 function isCurrentYear(k){return labels[k]===currentGrade.value}
+async function loadVersions(){try{versions.value=(await getPlanVersionsApi()).data||[]}catch(e){}}
 onMounted(async()=>{
   try{ const profile=(await getProfileApi()).data; currentGrade.value=profile?.grade||'' }catch(e){}
   try{ plan.value=(await getPlanApi()).data }catch(e){}
+  await loadVersions()
 })
-async function handleGenerate(){generating.value=true;try{const res=await generatePlanApi();plan.value=res.data;ElMessage.success('AI四年规划生成完成')}catch(e){if(!/档案|初始化/.test(e?.message||''))ElMessage.error('生成失败，请稍后重试')}finally{generating.value=false}}
+async function handleGenerate(){
+  generating.value=true
+  try{
+    const res=await generatePlanApi()
+    plan.value=res.data; viewingVersion.value=null
+    await loadVersions()
+    ElMessage.success(`规划已生成，历史版本已全部保留（共 ${versions.value.length} 版）`)
+  }catch(e){if(!/档案|初始化/.test(e?.message||''))ElMessage.error('生成失败，请稍后重试')}
+  finally{generating.value=false}
+}
+async function selectVersion(v){
+  try{
+    const res=await getPlanVersionApi(v)
+    if(res.data){ plan.value=res.data; viewingVersion.value=v; const meta=versions.value.find(x=>x.version===v); contextSummaryTip.value=meta?.contextSummary||'' }
+  }catch(e){ElMessage.error('加载历史版本失败')}
+}
+async function viewLatest(){ try{ plan.value=(await getPlanApi()).data; viewingVersion.value=null; contextSummaryTip.value='' }catch(e){} }
 </script>
 
 <style scoped>
@@ -46,7 +84,13 @@ async function handleGenerate(){generating.value=true;try{const res=await genera
 .plan-hero{text-align:center;padding:32px 0 16px}
 .plan-hero h1{font-size:26px;font-weight:700;color:var(--ink);margin-bottom:6px}
 .plan-hero p{color:var(--mist);font-size:14px;max-width:500px;margin:0 auto 16px;line-height:1.6}
-.plan-intro{padding:14px 20px;border-radius:var(--radius);background:var(--navy-pale);border:1px solid rgba(139,195,74,.1);margin-bottom:24px;font-size:14px;color:var(--mist);line-height:1.7}
+.plan-intro{padding:14px 20px;border-radius:var(--radius);background:var(--navy-pale);border:1px solid rgba(139,195,74,.1);margin-bottom:16px;font-size:14px;color:var(--mist);line-height:1.7}
+.ver-card{margin-bottom:20px}
+.ver-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.ver-ops{display:flex;align-items:center;gap:6px}
+.ver-tags{display:flex;flex-wrap:wrap;gap:7px}
+.ver-tag{cursor:pointer}
+.ver-ctx{margin-top:10px;font-size:12px;color:var(--mist)}
 .years{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
 .yc{background:var(--glass);border-radius:var(--radius-lg);border:1px solid var(--border);padding:20px 24px;transition:box-shadow var(--transition)}
 .yc:hover{box-shadow:var(--shadow-sm)}

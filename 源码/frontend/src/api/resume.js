@@ -14,3 +14,13 @@ export function getResumeApi() {
 export function saveResumeApi(data) {
   return request.put('/resume', data)
 }
+
+/** 获取简历历史版本列表 */
+export function getResumeVersionsApi() {
+  return request.get('/resume/versions')
+}
+
+/** 查看指定版本简历 */
+export function getResumeVersionApi(version) {
+  return request.get(`/resume/versions/${version}`)
+}

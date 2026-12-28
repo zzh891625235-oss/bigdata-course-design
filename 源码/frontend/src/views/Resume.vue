@@ -14,7 +14,12 @@
     <!-- 简历预览 -->
     <div v-if="resume" class="resume-preview">
       <div class="resume-toolbar">
-        <el-button size="small" round @click="handleGenerate" :loading="genLoading">🔄 重新生成</el-button>
+        <el-select v-model="selectedVersion" size="small" style="width: 290px" @change="onVersionChange" placeholder="选择简历版本">
+          <el-option label="最新版本（当前）" value="" />
+          <el-option v-for="v in versions" :key="v.version" :label="`v${v.version} · ${v.createdAt} · ${modeLabel(v.mode)}`" :value="v.version" />
+        </el-select>
+        <el-tag v-if="versions.length" size="small" type="success">MongoDB 共保留 {{ versions.length }} 版</el-tag>
+        <el-button size="small" round @click="handleGenerate" :loading="genLoading">🔄 重新生成（存新版本）</el-button>
         <el-button size="small" type="primary" plain round @click="openEdit">✏️ 在线编辑</el-button>
         <el-button size="small" round @click="handleDownload">⬇ 下载简历文件</el-button>
         <el-button size="small" round @click="handlePrint">🖨 打印 / 导出 PDF</el-button>
@@ -113,11 +118,27 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { Document } from '@element-plus/icons-vue'
-import { generateResumeApi, getResumeApi, saveResumeApi } from '../api/resume'
+import { generateResumeApi, getResumeApi, saveResumeApi, getResumeVersionsApi, getResumeVersionApi } from '../api/resume'
 import { ElMessage } from 'element-plus'
 
 const resume = ref(null)
+const versions = ref([])
+const selectedVersion = ref('')
 const genLoading = ref(false)
+
+function modeLabel(m) { return m === 'OFFLINE_RULE' ? '本地模板降级' : (m === 'MANUAL_EDIT' ? '手动编辑' : '大模型') }
+async function loadVersions() {
+  try { versions.value = (await getResumeVersionsApi()).data || [] } catch (e) {}
+}
+async function onVersionChange(v) {
+  try {
+    if (v === '' || v == null) {
+      resume.value = (await getResumeApi()).data
+    } else {
+      resume.value = (await getResumeVersionApi(v)).data
+    }
+  } catch (e) { ElMessage.error('加载历史版本失败') }
+}
 const saving = ref(false)
 const editVisible = ref(false)
 
@@ -137,6 +158,7 @@ const form = ref(emptyForm())
 
 onMounted(async () => {
   try { resume.value = (await getResumeApi()).data } catch (e) {}
+  await loadVersions()
 })
 onUnmounted(() => document.body.classList.remove('resume-print'))
 
@@ -144,7 +166,9 @@ async function handleGenerate() {
   genLoading.value = true
   try {
     resume.value = (await generateResumeApi()).data
-    ElMessage.success('AI简历生成完成！')
+    selectedVersion.value = ''
+    await loadVersions()
+    ElMessage.success(`新简历版本已保存（共保留 ${versions.value.length} 版）`)
   } catch (e) {
     // 409「未初始化档案」已由全局拦截器弹出可跳转引导，这里不重复报错
     if (!/档案|初始化/.test(e?.message || '')) ElMessage.error('生成失败，请稍后重试')
@@ -183,6 +207,8 @@ async function handleSave() {
       certificates: splitLines(f.certificates),
     }
     resume.value = (await saveResumeApi(payload)).data
+    selectedVersion.value = ''
+    await loadVersions()
     editVisible.value = false
     ElMessage.success('简历已保存，刷新页面后依然保留')
   } catch (e) {

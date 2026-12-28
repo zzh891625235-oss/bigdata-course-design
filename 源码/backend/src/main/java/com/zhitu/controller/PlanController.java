@@ -45,4 +45,19 @@ public class PlanController {
         }
         return Result.success(plan);
     }
+
+    /** 历史规划版本列表（保留在 MongoDB，按时间倒序） */
+    @GetMapping("/plan/four-year/versions")
+    public Result<java.util.List<java.util.Map<String, Object>>> getPlanVersions(Authentication auth) {
+        Long userId = (Long) auth.getPrincipal();
+        return Result.success(planService.getPlanVersions(userId));
+    }
+
+    /** 查看指定历史版本内容 */
+    @GetMapping("/plan/four-year/versions/{version}")
+    public Result<Map<String, Object>> getPlanVersion(@PathVariable Integer version, Authentication auth) {
+        Long userId = (Long) auth.getPrincipal();
+        Map<String, Object> plan = planService.getPlanVersion(userId, version);
+        return plan == null ? Result.success("该版本不存在", null) : Result.success(plan);
+    }
 }

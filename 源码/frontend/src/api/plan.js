@@ -12,3 +12,13 @@ export function generatePlanApi() {
 export function getPlanApi() {
   return request.get('/plan/four-year')
 }
+
+/** 获取规划历史版本列表（MongoDB 全量保留） */
+export function getPlanVersionsApi() {
+  return request.get('/plan/four-year/versions')
+}
+
+/** 查看指定历史版本规划内容 */
+export function getPlanVersionApi(version) {
+  return request.get(`/plan/four-year/versions/${version}`)
+}

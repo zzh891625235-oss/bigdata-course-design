@@ -19,6 +19,7 @@
           <router-link to="/home/assistant" class="nav-item" active-class="active">AI助手</router-link>
           <router-link to="/home/growth" class="nav-item" active-class="active">成长档案</router-link>
           <router-link to="/home/resume" class="nav-item" active-class="active">AI简历</router-link>
+          <router-link to="/home/behavior" class="nav-item" active-class="active">行为分析</router-link>
         </nav>
 
         <div class="header-right">

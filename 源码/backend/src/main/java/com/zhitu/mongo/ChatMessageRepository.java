@@ -15,6 +15,9 @@ public interface ChatMessageRepository extends MongoRepository<ChatMessage, Stri
     /** 按时间倒序取某场景下的最近若干条，条数由 Pageable 控制 */
     List<ChatMessage> findByUserIdAndChatType(Long userId, String chatType, Pageable pageable);
 
+    /** 跨场景取该用户最近 5 条对话，供 AI 规划读取历史对话上下文 */
+    List<ChatMessage> findTop5ByUserIdOrderByCreatedAtDesc(Long userId);
+
     /** 清空某场景的对话历史 */
     void deleteByUserIdAndChatType(Long userId, String chatType);
 

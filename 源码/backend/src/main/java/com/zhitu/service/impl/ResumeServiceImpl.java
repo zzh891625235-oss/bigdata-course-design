@@ -29,6 +29,10 @@ public class ResumeServiceImpl implements ResumeService {
     private final AIService aiService;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
+    /** 用字段注入避免改动原 7 参构造器签名（兼容已有单元测试的纯 Mockito 实例化） */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private org.springframework.jdbc.core.JdbcTemplate jdbcTemplate;
+
     public ResumeServiceImpl(StudentProfileMapper profileMapper, UserMapper userMapper,
                               LearningRecordMapper learnMapper, GrowthRecordMapper growthMapper,
                               ResumeRepository resumeRepository, MajorMapper majorMapper,
@@ -54,9 +58,13 @@ public class ResumeServiceImpl implements ResumeService {
         List<GrowthRecord> growthRecords = growthMapper.selectList(
             new LambdaQueryWrapper<GrowthRecord>().eq(GrowthRecord::getUserId, userId));
 
+        // 课设 M2：TiDB 五类记录聚合统计
+        Map<String, Object> stats = collectFiveRecordStats(userId, profile, learnRecords, growthRecords);
+        String summary = buildSummary(profile, user, stats);
+
         try {
             String prompt = buildPrompt();
-            String msg = buildUserMessage(profile, user, learnRecords, growthRecords);
+            String msg = buildUserMessage(profile, user, learnRecords, growthRecords) + "\n五类记录统计：" + stats;
             String aiResp = aiService.chatForUser(userId, prompt, msg);
             String json = extractJson(aiResp);
             Map<String, Object> resume = objectMapper.readValue(json,
@@ -65,21 +73,58 @@ public class ResumeServiceImpl implements ResumeService {
             // AI 降级时返回离线模板文本，extractJson 会退化成 "{}"，
             // 直接保存会导致简历页显示一张空白 A4 纸
             if (resume.isEmpty() || resume.get("name") == null) {
-                return buildFallbackResume(profile, user, learnRecords, growthRecords, userId);
+                return buildFallbackResume(profile, user, learnRecords, growthRecords, userId, stats, summary);
             }
 
-            persistResume(userId, resume);
+            persistResume(userId, resume, resolveMode(userId, true), summary, stats);
             return resume;
         } catch (Exception e) {
-            return buildFallbackResume(profile, user, learnRecords, growthRecords, userId);
+            return buildFallbackResume(profile, user, learnRecords, growthRecords, userId, stats, summary);
         }
     }
 
     @Override
     public Map<String, Object> getResume(Long userId) {
-        ResumeDoc doc = resumeRepository.findFirstByUserId(userId).orElse(null);
+        ResumeDoc doc = resumeRepository.findFirstByUserIdOrderByCreatedAtDesc(userId).orElse(null);
         if (doc == null || doc.getContent() == null || doc.getContent().isEmpty()) return null;
         return doc.getContent();
+    }
+
+    @Override
+    public List<Map<String, Object>> getResumeVersions(Long userId) {
+        List<ResumeDoc> docs = resumeRepository.findByUserIdOrderByCreatedAtDesc(userId);
+        java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        List<Map<String, Object>> out = new ArrayList<>();
+        int size = docs.size();
+        for (int i = 0; i < docs.size(); i++) {
+            ResumeDoc d = docs.get(i);
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("version", d.getVersion() != null ? d.getVersion() : (size - i));
+            m.put("mode", d.getMode() != null ? d.getMode() : "LLM");
+            m.put("createdAt", d.getCreatedAt() != null ? d.getCreatedAt().format(fmt) : "");
+            m.put("summary", d.getSummary() != null ? d.getSummary() : "");
+            m.put("recordStats", d.getRecordStats() != null ? d.getRecordStats() : Collections.emptyMap());
+            m.put("targetPosition", d.getContent() != null ? String.valueOf(d.getContent().getOrDefault("targetPosition", "")) : "");
+            out.add(m);
+        }
+        return out;
+    }
+
+    @Override
+    public Map<String, Object> getResumeVersion(Long userId, Integer version) {
+        if (version == null) return getResume(userId);
+        List<ResumeDoc> docs = resumeRepository.findByUserIdOrderByCreatedAtDesc(userId);
+        int size = docs.size();
+        for (int i = 0; i < docs.size(); i++) {
+            ResumeDoc d = docs.get(i);
+            Integer v = d.getVersion() != null ? d.getVersion() : (size - i);
+            if (version.equals(v) && d.getContent() != null) {
+                Map<String, Object> view = new LinkedHashMap<>(d.getContent());
+                if (d.getSummary() != null) view.put("summary", d.getSummary());
+                return view;
+            }
+        }
+        return null;
     }
 
     /** 在线编辑时允许写入的字段，其余一律忽略 */
@@ -115,7 +160,7 @@ public class ResumeServiceImpl implements ResumeService {
             clean.put(key, textList(input.get(key)));
         }
 
-        persistResume(userId, clean);
+        persistResume(userId, clean, "MANUAL_EDIT", null, null);
         return clean;
     }
 
@@ -138,21 +183,88 @@ public class ResumeServiceImpl implements ResumeService {
     }
 
     /**
-     * 落库：每个用户一份简历，重新生成或在线保存都整体覆盖。
-     *
-     * <p>content 以文档形式存进 MongoDB（而不是一列 JSON 字符串），
-     * 因此这里不再需要「序列化成字符串、读取时再反序列化」这一步，
-     * 也就不会出现「JSON 被写坏 → 简历退化成空白 A4 纸」这类故障。
+     * 落库（保留历史版本）：每次生成或在线修改都新增一条带递增 version 的文档，
+     * 不再删除旧版本，便于在 MongoDB 中回溯任意一次成长档案快照。
      */
-    private void persistResume(Long userId, Map<String, Object> resume) {
-        resumeRepository.deleteByUserId(userId);
+    private void persistResume(Long userId, Map<String, Object> resume, String mode,
+                               String summary, Map<String, Object> recordStats) {
+        int maxV = 0;
+        List<ResumeDoc> existing = resumeRepository.findByUserIdOrderByCreatedAtDesc(userId);
+        for (ResumeDoc d : existing) {
+            if (d.getVersion() != null && d.getVersion() > maxV) maxV = d.getVersion();
+        }
         ResumeDoc doc = new ResumeDoc();
         doc.setUserId(userId);
+        doc.setVersion(maxV + 1);
+        doc.setMode(mode);
+        doc.setSummary(summary);
+        doc.setRecordStats(recordStats != null ? new LinkedHashMap<>(recordStats) : new LinkedHashMap<>());
         doc.setContent(MongoMaps.sanitize(resume));
         doc.setTemplate("DEFAULT");
         doc.setCreatedAt(LocalDateTime.now());
         doc.setUpdatedAt(LocalDateTime.now());
         resumeRepository.save(doc);
+    }
+
+    private String resolveMode(Long userId, boolean aiParsedOk) {
+        if (!aiParsedOk) return "OFFLINE_RULE";
+        try {
+            Map<String, Object> st = aiService.status(userId);
+            if (st != null && st.get("lastCallReal") instanceof Boolean) {
+                return (Boolean) st.get("lastCallReal") ? "LLM" : "OFFLINE_RULE";
+            }
+        } catch (Exception ignored) {
+        }
+        return "LLM";
+    }
+
+    /** 聚合 TiDB 五类记录：1档案 2学习计划 3学习行为事件 4学习记录 5成长记录 */
+    private Map<String, Object> collectFiveRecordStats(Long userId, StudentProfile p,
+                                                        List<LearningRecord> lr, List<GrowthRecord> gr) {
+        Map<String, Object> s = new LinkedHashMap<>();
+        s.put("profileSchool", p.getSchool() == null ? "" : p.getSchool());
+        s.put("profileGrade", p.getGrade() == null ? "" : p.getGrade());
+
+        long planTotal = 0, planDone = 0, eventTotal = 0, eventSec = 0;
+        if (jdbcTemplate != null) {
+            try {
+                Map<String, Object> r = jdbcTemplate.queryForMap(
+                    "SELECT COUNT(*) AS total, COALESCE(SUM(is_completed),0) AS done FROM study_plan WHERE user_id = ?", userId);
+                planTotal = ((Number) r.get("total")).longValue();
+                planDone = ((Number) r.get("done")).longValue();
+            } catch (Exception ignored) {}
+            try {
+                Map<String, Object> r = jdbcTemplate.queryForMap(
+                    "SELECT COUNT(*) AS total, COALESCE(SUM(duration),0) AS total_sec FROM learning_behavior_event WHERE user_id = ?", userId);
+                eventTotal = ((Number) r.get("total")).longValue();
+                eventSec = ((Number) r.get("total_sec")).longValue();
+            } catch (Exception ignored) {}
+        }
+        long learnMinutes = lr.stream().mapToLong(x -> x.getStudyMinutes() == null ? 0 : x.getStudyMinutes()).sum();
+        Map<String, Integer> grByType = new LinkedHashMap<>();
+        for (GrowthRecord g : gr) {
+            String t = g.getRecordType() == null ? "OTHER" : g.getRecordType();
+            grByType.put(t, grByType.getOrDefault(t, 0) + 1);
+        }
+        s.put("studyPlanTotal", planTotal);
+        s.put("studyPlanCompleted", planDone);
+        s.put("behaviorEventCount", eventTotal);
+        s.put("behaviorTotalMinutes", eventSec / 60);
+        s.put("learningRecordCount", lr.size());
+        s.put("learningRecordMinutes", learnMinutes);
+        s.put("growthRecordCount", gr.size());
+        s.put("growthRecordByType", grByType);
+        return s;
+    }
+
+    private String buildSummary(StudentProfile p, User u, Map<String, Object> s) {
+        Object school = s.getOrDefault("profileSchool", "");
+        Object grade = s.getOrDefault("profileGrade", "");
+        return String.format(
+            "成长档案总结：%s %s（%s），累计学习计划 %s 项（已完成 %s 项），学习行为事件 %s 次、行为累计时长 %s 分钟，学习记录 %s 条，成长档案记录 %s 项。",
+            school, resolveMajorName(p.getMajorId()), grade,
+            s.get("studyPlanTotal"), s.get("studyPlanCompleted"), s.get("behaviorEventCount"),
+            s.get("behaviorTotalMinutes"), s.get("learningRecordCount"), s.get("growthRecordCount"));
     }
 
     private String buildPrompt() {
@@ -181,7 +293,11 @@ public class ResumeServiceImpl implements ResumeService {
         }
         if (!gr.isEmpty()) {
             sb.append("成长记录:\n");
-            for (GrowthRecord g : gr) sb.append("- [").append(g.getRecordType()).append("] ").append(g.getTitle()).append("\n");
+            int lim = Math.min(30, gr.size());
+            for (int i = 0; i < lim; i++) {
+                GrowthRecord g = gr.get(i);
+                sb.append("- [").append(g.getRecordType()).append("] ").append(g.getTitle()).append("\n");
+            }
         }
         return sb.toString();
     }
@@ -192,7 +308,8 @@ public class ResumeServiceImpl implements ResumeService {
     }
 
     private Map<String, Object> buildFallbackResume(StudentProfile p, User u,
-                                                     List<LearningRecord> lr, List<GrowthRecord> gr, Long userId) {
+                                                     List<LearningRecord> lr, List<GrowthRecord> gr, Long userId,
+                                                     Map<String, Object> stats, String summary) {
         String majorName = resolveMajorName(p.getMajorId());
         MajorDirection dir = MajorDirection.resolve(majorName);
         boolean it = MajorDirection.isIT(majorName);
@@ -248,7 +365,7 @@ public class ResumeServiceImpl implements ResumeService {
         resume.put("advantages", fallbackAdvantages(p, dir, it));
         resume.put("targetPosition", dir.positions().get(0));
 
-        persistResume(userId, resume);
+        persistResume(userId, resume, "OFFLINE_RULE", summary, stats);
         return resume;
     }
 

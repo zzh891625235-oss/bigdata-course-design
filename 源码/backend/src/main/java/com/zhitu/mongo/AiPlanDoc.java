@@ -39,6 +39,15 @@ public class AiPlanDoc {
 
     private String status;
 
+    /** 版本号：每次生成规划递增追加，历史版本全部保留（课设 M2 要求） */
+    private Integer version;
+
+    /** 生成模式：LLM（真实大模型）或 OFFLINE_RULE（离线模板降级） */
+    private String mode;
+
+    /** 本次规划参考的跨库上下文摘要（TiDB 档案 + Mongo 历史规划与历史对话） */
+    private String contextSummary;
+
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;

@@ -14,12 +14,15 @@ import com.zhitu.mapper.StudentProfileMapper;
 import com.zhitu.mapper.UserMapper;
 import com.zhitu.mongo.AiPlanDoc;
 import com.zhitu.mongo.AiPlanRepository;
+import com.zhitu.mongo.ChatMessage;
+import com.zhitu.mongo.ChatMessageRepository;
 import com.zhitu.mongo.MongoMaps;
 import com.zhitu.service.FourYearPlanService;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @Service
@@ -30,16 +33,18 @@ public class FourYearPlanServiceImpl implements FourYearPlanService {
     private final AiPlanRepository aiPlanRepository;
     private final MajorMapper majorMapper;
     private final AIService aiService;
+    private final ChatMessageRepository chatMessageRepository;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     public FourYearPlanServiceImpl(StudentProfileMapper profileMapper, UserMapper userMapper,
                                     AiPlanRepository aiPlanRepository, MajorMapper majorMapper,
-                                    AIService aiService) {
+                                    AIService aiService, ChatMessageRepository chatMessageRepository) {
         this.profileMapper = profileMapper;
         this.userMapper = userMapper;
         this.aiPlanRepository = aiPlanRepository;
         this.majorMapper = majorMapper;
         this.aiService = aiService;
+        this.chatMessageRepository = chatMessageRepository;
     }
 
     @Override
@@ -50,7 +55,15 @@ public class FourYearPlanServiceImpl implements FourYearPlanService {
 
         User user = userMapper.selectById(userId);
         String systemPrompt = buildSystemPrompt();
-        String userMessage = buildUserMessage(profile, user);
+
+        // 课设跨库读取：TiDB 学生档案 + MongoDB 历史规划版本 + MongoDB 历史对话
+        List<AiPlanDoc> historyPlans = safeFindHistoryPlans(userId);
+        List<ChatMessage> recentChats = safeFindRecentChats(userId);
+        String historyText = buildHistoryContext(historyPlans, recentChats);
+        String contextSummary = String.format("参考 MongoDB 历史规划 %d 份、近期对话 %d 条 + TiDB 学生档案",
+                historyPlans.size(), recentChats.size());
+
+        String userMessage = buildUserMessage(profile, user) + historyText;
 
         try {
             String aiResponse = aiService.chatForUser(userId, systemPrompt, userMessage);
@@ -62,16 +75,15 @@ public class FourYearPlanServiceImpl implements FourYearPlanService {
             // 这里必须校验，否则会把一份空规划存进数据库
             if (plan.isEmpty() || plan.get("freshman") == null) {
                 Map<String, Object> fallback = buildFallbackPlan(profile);
-                savePlan(userId, fallback);
+                savePlan(userId, fallback, contextSummary, "OFFLINE_RULE");
                 return fallback;
             }
 
-            // 保存到数据库
-            savePlan(userId, plan);
+            savePlan(userId, plan, contextSummary, resolveMode(userId, true));
             return plan;
         } catch (Exception e) {
             Map<String, Object> fallback = buildFallbackPlan(profile);
-            savePlan(userId, fallback);
+            savePlan(userId, fallback, contextSummary, "OFFLINE_RULE");
             return fallback;
         }
     }
@@ -85,12 +97,105 @@ public class FourYearPlanServiceImpl implements FourYearPlanService {
         return doc.getContent();
     }
 
-    private void savePlan(Long userId, Map<String, Object> plan) {
-        // 先删除旧规划：每个学生只保留最新一份
-        aiPlanRepository.deleteByUserIdAndPlanType(userId, "FOUR_YEAR");
+    @Override
+    public List<Map<String, Object>> getPlanVersions(Long userId) {
+        List<AiPlanDoc> docs = safeFindHistoryPlans(userId);
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        List<Map<String, Object>> out = new ArrayList<>();
+        int size = docs.size();
+        for (int i = 0; i < docs.size(); i++) {
+            AiPlanDoc d = docs.get(i);
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("version", d.getVersion() != null ? d.getVersion() : (size - i));
+            m.put("mode", d.getMode() != null ? d.getMode() : "LLM");
+            m.put("createdAt", d.getCreatedAt() != null ? d.getCreatedAt().format(fmt) : "");
+            m.put("overview", d.getContent() != null ? String.valueOf(d.getContent().getOrDefault("overview", "")) : "");
+            m.put("contextSummary", d.getContextSummary() != null ? d.getContextSummary() : "");
+            out.add(m);
+        }
+        return out;
+    }
+
+    @Override
+    public Map<String, Object> getPlanVersion(Long userId, Integer version) {
+        if (version == null) return getPlan(userId);
+        for (AiPlanDoc d : safeFindHistoryPlans(userId)) {
+            if (version.equals(d.getVersion()) && d.getContent() != null) {
+                return d.getContent();
+            }
+        }
+        return null;
+    }
+
+    private List<AiPlanDoc> safeFindHistoryPlans(Long userId) {
+        try {
+            return aiPlanRepository.findByUserIdAndPlanTypeOrderByCreatedAtDesc(userId, "FOUR_YEAR");
+        } catch (Exception e) {
+            return Collections.emptyList();
+        }
+    }
+
+    private List<ChatMessage> safeFindRecentChats(Long userId) {
+        try {
+            if (chatMessageRepository == null) return Collections.emptyList();
+            List<ChatMessage> list = chatMessageRepository.findTop5ByUserIdOrderByCreatedAtDesc(userId);
+            return list == null ? Collections.emptyList() : list;
+        } catch (Exception e) {
+            return Collections.emptyList();
+        }
+    }
+
+    private String buildHistoryContext(List<AiPlanDoc> plans, List<ChatMessage> chats) {
+        StringBuilder sb = new StringBuilder();
+        if (!plans.isEmpty()) {
+            sb.append("\n该生此前已生成过 ").append(plans.size()).append(" 版规划，最近版本要点（供本次动态调整参考，不要简单照抄）：\n");
+            int limit = Math.min(3, plans.size());
+            for (int i = 0; i < limit; i++) {
+                AiPlanDoc d = plans.get(i);
+                Object ov = d.getContent() == null ? null : d.getContent().get("overview");
+                sb.append("- 第 ").append(d.getVersion() != null ? d.getVersion() : (plans.size() - i))
+                  .append(" 版：").append(ov == null ? "" : ov.toString()).append("\n");
+            }
+        }
+        if (!chats.isEmpty()) {
+            sb.append("\n该生近期在平台上的对话关注点（可融入规划建议）：\n");
+            for (ChatMessage c : chats) {
+                String q = c.getQuestion() == null ? "" : c.getQuestion().replaceAll("\\s+", " ");
+                if (q.length() > 80) q = q.substring(0, 80) + "...";
+                sb.append("- 问：").append(q).append("\n");
+            }
+        }
+        return sb.toString();
+    }
+
+    private String resolveMode(Long userId, boolean aiParsedOk) {
+        if (!aiParsedOk) return "OFFLINE_RULE";
+        try {
+            Map<String, Object> st = aiService.status(userId);
+            if (st != null) {
+                Object lastReal = st.get("lastCallReal");
+                if (lastReal instanceof Boolean) return (Boolean) lastReal ? "LLM" : "OFFLINE_RULE";
+            }
+        } catch (Exception ignored) {
+        }
+        String key = null;
+        try { key = aiService.getUserApiKey(userId); } catch (Exception ignored) {}
+        return (key != null && !key.trim().isEmpty()) ? "LLM" : "OFFLINE_RULE";
+    }
+
+    private void savePlan(Long userId, Map<String, Object> plan, String contextSummary, String mode) {
+        // 课设要求：保留历史版本，绝不删除旧规划。每次生成 version 递增追加。
+        List<AiPlanDoc> existing = safeFindHistoryPlans(userId);
+        int maxV = existing.size();
+        for (AiPlanDoc d : existing) {
+            if (d.getVersion() != null && d.getVersion() > maxV) maxV = d.getVersion();
+        }
         AiPlanDoc doc = new AiPlanDoc();
         doc.setUserId(userId);
         doc.setPlanType("FOUR_YEAR");
+        doc.setVersion(maxV + 1);
+        doc.setMode(mode);
+        doc.setContextSummary(contextSummary);
         doc.setContent(MongoMaps.sanitize(plan));
         doc.setStartDate(LocalDate.now());
         doc.setEndDate(LocalDate.now().plusYears(4));

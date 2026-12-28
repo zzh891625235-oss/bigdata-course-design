@@ -1,0 +1,1195 @@
+{
+  "executedAt": "2026-12-28 13:11:39",
+  "overview_global": {
+    "httpMs": 157.2,
+    "data": {
+      "scope": "GLOBAL",
+      "userId": null,
+      "summary": {
+        "total_events": 1000000,
+        "total_duration_sec": 1211796722,
+        "avg_duration_sec": 1211.8,
+        "plan_complete_count": 90116,
+        "completed_flag_count": 192049,
+        "planCompleteRate": 9.0116,
+        "completedFlagRate": 19.2049
+      },
+      "eventTypes": [
+        {
+          "event_type": "COURSE_STUDY",
+          "cnt": 319555,
+          "avg_duration_sec": 2848.7,
+          "total_duration_sec": 910320246,
+          "pct": 31.9555
+        },
+        {
+          "event_type": "VIEW_COURSE",
+          "cnt": 239573,
+          "avg_duration_sec": 304.8,
+          "total_duration_sec": 73014647,
+          "pct": 23.9573
+        },
+        {
+          "event_type": "CHECK_IN",
+          "cnt": 120165,
+          "avg_duration_sec": 0.0,
+          "total_duration_sec": 0,
+          "pct": 12.0165
+        },
+        {
+          "event_type": "QUIZ_SUBMIT",
+          "cnt": 100385,
+          "avg_duration_sec": 1944.9,
+          "total_duration_sec": 195241929,
+          "pct": 10.0385
+        },
+        {
+          "event_type": "PLAN_COMPLETE",
+          "cnt": 90116,
+          "avg_duration_sec": 0.0,
+          "total_duration_sec": 0,
+          "pct": 9.0116
+        },
+        {
+          "event_type": "COMPETITION_VIEW",
+          "cnt": 70472,
+          "avg_duration_sec": 464.6,
+          "total_duration_sec": 32741759,
+          "pct": 7.0472
+        },
+        {
+          "event_type": "FAVORITE",
+          "cnt": 59734,
+          "avg_duration_sec": 8.0,
+          "total_duration_sec": 478141,
+          "pct": 5.9734
+        }
+      ],
+      "topCourses": [
+        {
+          "course_id": 3,
+          "course_name": "数据结构",
+          "cnt": 74851,
+          "total_duration_sec": 94626018
+        },
+        {
+          "course_id": 5,
+          "course_name": "数据库原理",
+          "cnt": 74667,
+          "total_duration_sec": 94527334
+        },
+        {
+          "course_id": 4,
+          "course_name": "算法设计与分析",
+          "cnt": 74529,
+          "total_duration_sec": 94724217
+        },
+        {
+          "course_id": 1,
+          "course_name": "C语言程序设计",
+          "cnt": 74271,
+          "total_duration_sec": 93524267
+        },
+        {
+          "course_id": 2,
+          "course_name": "Python程序设计",
+          "cnt": 73902,
+          "total_duration_sec": 93504615
+        },
+        {
+          "course_id": null,
+          "course_name": null,
+          "cnt": 70472,
+          "total_duration_sec": 32741759
+        },
+        {
+          "course_id": 8,
+          "course_name": "Spring Boot框架",
+          "cnt": 2066,
+          "total_duration_sec": 2677739
+        },
+        {
+          "course_id": 13,
+          "course_name": "程序设计基础",
+          "cnt": 2049,
+          "total_duration_sec": 2497321
+        },
+        {
+          "course_id": 396,
+          "course_name": "大学生职业发展与就业指导",
+          "cnt": 2040,
+          "total_duration_sec": 2650144
+        },
+        {
+          "course_id": 46,
+          "course_name": "模拟电子技术",
+          "cnt": 2040,
+          "total_duration_sec": 2436708
+        }
+      ],
+      "monthlyTrend": [
+        {
+          "month": "2025-01",
+          "cnt": 47180,
+          "total_duration_sec": 57489539
+        },
+        {
+          "month": "2025-02",
+          "cnt": 43077,
+          "total_duration_sec": 51737838
+        },
+        {
+          "month": "2025-03",
+          "cnt": 47692,
+          "total_duration_sec": 57547592
+        },
+        {
+          "month": "2025-04",
+          "cnt": 46154,
+          "total_duration_sec": 56160016
+        },
+        {
+          "month": "2025-05",
+          "cnt": 47692,
+          "total_duration_sec": 58029063
+        },
+        {
+          "month": "2025-06",
+          "cnt": 46154,
+          "total_duration_sec": 55617847
+        },
+        {
+          "month": "2025-07",
+          "cnt": 47693,
+          "total_duration_sec": 57648322
+        },
+        {
+          "month": "2025-08",
+          "cnt": 47692,
+          "total_duration_sec": 57483723
+        },
+        {
+          "month": "2025-09",
+          "cnt": 46154,
+          "total_duration_sec": 55813989
+        },
+        {
+          "month": "2025-10",
+          "cnt": 47692,
+          "total_duration_sec": 57662084
+        },
+        {
+          "month": "2025-11",
+          "cnt": 46154,
+          "total_duration_sec": 55938232
+        },
+        {
+          "month": "2025-12",
+          "cnt": 47692,
+          "total_duration_sec": 58003830
+        },
+        {
+          "month": "2026-01",
+          "cnt": 47692,
+          "total_duration_sec": 58683331
+        },
+        {
+          "month": "2026-02",
+          "cnt": 43077,
+          "total_duration_sec": 52007406
+        },
+        {
+          "month": "2026-03",
+          "cnt": 47693,
+          "total_duration_sec": 56998046
+        },
+        {
+          "month": "2026-04",
+          "cnt": 46154,
+          "total_duration_sec": 55512498
+        },
+        {
+          "month": "2026-05",
+          "cnt": 47692,
+          "total_duration_sec": 58132284
+        },
+        {
+          "month": "2026-06",
+          "cnt": 46154,
+          "total_duration_sec": 56402452
+        },
+        {
+          "month": "2026-07",
+          "cnt": 47692,
+          "total_duration_sec": 58416381
+        },
+        {
+          "month": "2026-08",
+          "cnt": 47692,
+          "total_duration_sec": 57517098
+        },
+        {
+          "month": "2026-09",
+          "cnt": 46154,
+          "total_duration_sec": 56131312
+        },
+        {
+          "month": "2026-10",
+          "cnt": 18974,
+          "total_duration_sec": 22863839
+        }
+      ],
+      "devices": [
+        {
+          "device_type": "PC",
+          "cnt": 499845
+        },
+        {
+          "device_type": "ANDROID",
+          "cnt": 250680
+        },
+        {
+          "device_type": "IOS",
+          "cnt": 180148
+        },
+        {
+          "device_type": "TABLET",
+          "cnt": 69327
+        }
+      ],
+      "cost": {
+        "summaryQueryMs": 2,
+        "totalBackendMs": 152
+      }
+    }
+  },
+  "overview_hot_user_3": {
+    "httpMs": 42.0,
+    "data": {
+      "scope": "USER",
+      "userId": 3,
+      "summary": {
+        "total_events": 60194,
+        "total_duration_sec": 73091414,
+        "avg_duration_sec": 1214.3,
+        "plan_complete_count": 5408,
+        "completed_flag_count": 11573,
+        "planCompleteRate": 8.9843,
+        "completedFlagRate": 19.2262
+      },
+      "eventTypes": [
+        {
+          "event_type": "COURSE_STUDY",
+          "cnt": 19160,
+          "avg_duration_sec": 2846.7,
+          "total_duration_sec": 54542218,
+          "pct": 31.8304
+        },
+        {
+          "event_type": "VIEW_COURSE",
+          "cnt": 14300,
+          "avg_duration_sec": 304.3,
+          "total_duration_sec": 4351650,
+          "pct": 23.7565
+        },
+        {
+          "event_type": "CHECK_IN",
+          "cnt": 7234,
+          "avg_duration_sec": 0.0,
+          "total_duration_sec": 0,
+          "pct": 12.0178
+        },
+        {
+          "event_type": "QUIZ_SUBMIT",
+          "cnt": 6251,
+          "avg_duration_sec": 1948.4,
+          "total_duration_sec": 12179587,
+          "pct": 10.3848
+        },
+        {
+          "event_type": "PLAN_COMPLETE",
+          "cnt": 5408,
+          "avg_duration_sec": 0.0,
+          "total_duration_sec": 0,
+          "pct": 8.9843
+        },
+        {
+          "event_type": "COMPETITION_VIEW",
+          "cnt": 4265,
+          "avg_duration_sec": 466.4,
+          "total_duration_sec": 1989249,
+          "pct": 7.0854
+        },
+        {
+          "event_type": "FAVORITE",
+          "cnt": 3576,
+          "avg_duration_sec": 8.0,
+          "total_duration_sec": 28710,
+          "pct": 5.9408
+        }
+      ],
+      "topCourses": [
+        {
+          "course_id": 3,
+          "course_name": "数据结构",
+          "cnt": 4534,
+          "total_duration_sec": 5696864
+        },
+        {
+          "course_id": 5,
+          "course_name": "数据库原理",
+          "cnt": 4467,
+          "total_duration_sec": 5685084
+        },
+        {
+          "course_id": 2,
+          "course_name": "Python程序设计",
+          "cnt": 4464,
+          "total_duration_sec": 5702156
+        },
+        {
+          "course_id": 1,
+          "course_name": "C语言程序设计",
+          "cnt": 4459,
+          "total_duration_sec": 5424704
+        },
+        {
+          "course_id": 4,
+          "course_name": "算法设计与分析",
+          "cnt": 4432,
+          "total_duration_sec": 5565703
+        },
+        {
+          "course_id": null,
+          "course_name": null,
+          "cnt": 4265,
+          "total_duration_sec": 1989249
+        },
+        {
+          "course_id": 402,
+          "course_name": "思想道德与法治",
+          "cnt": 142,
+          "total_duration_sec": 188064
+        },
+        {
+          "course_id": 394,
+          "course_name": "中国近现代史纲要",
+          "cnt": 138,
+          "total_duration_sec": 215678
+        },
+        {
+          "course_id": 13,
+          "course_name": "程序设计基础",
+          "cnt": 136,
+          "total_duration_sec": 157668
+        },
+        {
+          "course_id": 33,
+          "course_name": "大模型与提示工程",
+          "cnt": 135,
+          "total_duration_sec": 190850
+        }
+      ],
+      "monthlyTrend": [
+        {
+          "month": "2025-01",
+          "cnt": 2936,
+          "total_duration_sec": 3665161
+        },
+        {
+          "month": "2025-02",
+          "cnt": 2615,
+          "total_duration_sec": 3097927
+        },
+        {
+          "month": "2025-03",
+          "cnt": 2966,
+          "total_duration_sec": 3668286
+        },
+        {
+          "month": "2025-04",
+          "cnt": 2724,
+          "total_duration_sec": 3243657
+        },
+        {
+          "month": "2025-05",
+          "cnt": 2818,
+          "total_duration_sec": 3391192
+        },
+        {
+          "month": "2025-06",
+          "cnt": 2721,
+          "total_duration_sec": 3279243
+        },
+        {
+          "month": "2025-07",
+          "cnt": 2897,
+          "total_duration_sec": 3498961
+        },
+        {
+          "month": "2025-08",
+          "cnt": 2935,
+          "total_duration_sec": 3481604
+        },
+        {
+          "month": "2025-09",
+          "cnt": 2791,
+          "total_duration_sec": 3296831
+        },
+        {
+          "month": "2025-10",
+          "cnt": 2927,
+          "total_duration_sec": 3594245
+        },
+        {
+          "month": "2025-11",
+          "cnt": 2752,
+          "total_duration_sec": 3386700
+        },
+        {
+          "month": "2025-12",
+          "cnt": 2823,
+          "total_duration_sec": 3338060
+        },
+        {
+          "month": "2026-01",
+          "cnt": 2879,
+          "total_duration_sec": 3519941
+        },
+        {
+          "month": "2026-02",
+          "cnt": 2517,
+          "total_duration_sec": 2942230
+        },
+        {
+          "month": "2026-03",
+          "cnt": 2784,
+          "total_duration_sec": 3250768
+        },
+        {
+          "month": "2026-04",
+          "cnt": 2826,
+          "total_duration_sec": 3464549
+        },
+        {
+          "month": "2026-05",
+          "cnt": 2859,
+          "total_duration_sec": 3592487
+        },
+        {
+          "month": "2026-06",
+          "cnt": 2676,
+          "total_duration_sec": 3383736
+        },
+        {
+          "month": "2026-07",
+          "cnt": 2880,
+          "total_duration_sec": 3560928
+        },
+        {
+          "month": "2026-08",
+          "cnt": 2926,
+          "total_duration_sec": 3602700
+        },
+        {
+          "month": "2026-09",
+          "cnt": 2760,
+          "total_duration_sec": 3417992
+        },
+        {
+          "month": "2026-10",
+          "cnt": 1182,
+          "total_duration_sec": 1414216
+        }
+      ],
+      "devices": [
+        {
+          "device_type": "PC",
+          "cnt": 29967
+        },
+        {
+          "device_type": "ANDROID",
+          "cnt": 14981
+        },
+        {
+          "device_type": "IOS",
+          "cnt": 11027
+        },
+        {
+          "device_type": "TABLET",
+          "cnt": 4219
+        }
+      ],
+      "cost": {
+        "summaryQueryMs": 2,
+        "totalBackendMs": 27
+      }
+    }
+  },
+  "cross_contexts": {
+    "httpMs": 27.0,
+    "data": {
+      "totalContexts": 12,
+      "matchedCount": 12,
+      "costMs": 22,
+      "items": [
+        {
+          "matched": true,
+          "tidb": {
+            "event_id": 3,
+            "user_id": 28,
+            "course_id": 422,
+            "event_type": "COURSE_STUDY",
+            "event_time": "2025-01-01 08:01:52",
+            "duration": 4141,
+            "device_type": "PC"
+          },
+          "mongo": {
+            "eventId": 3,
+            "sessionId": "sess-28-964272",
+            "context": {
+              "page": "/course/study",
+              "referrer": "/study-plan",
+              "clientVersion": "1.7.2",
+              "chapter": 12,
+              "studyMode": "exercise",
+              "resourceType": null,
+              "extra": {
+                "chapter": 12,
+                "completed": false,
+                "studyMode": "exercise"
+              }
+            },
+            "payloadPreview": "Document{{traceId=6b31de455482828b0532c990, summary=事件回放：COURSE_STUDY, steps=[Document{{t=0, action=open, page=/course/s...",
+            "payloadChars": 188
+          }
+        },
+        {
+          "matched": true,
+          "tidb": {
+            "event_id": 17,
+            "user_id": 238,
+            "course_id": 414,
+            "event_type": "PLAN_COMPLETE",
+            "event_time": "2025-01-01 08:14:58",
+            "duration": 0,
+            "device_type": "PC"
+          },
+          "mongo": {
+            "eventId": 17,
+            "sessionId": "sess-238-964272",
+            "context": {
+              "page": "/study-plan",
+              "referrer": "/competitions",
+              "clientVersion": "1.8.3",
+              "chapter": null,
+              "studyMode": null,
+              "resourceType": null,
+              "extra": {
+                "onTime": true,
+                "planId": 358612
+              }
+            },
+            "payloadPreview": "Document{{traceId=6b31de455482828b0532c992, summary=事件回放：PLAN_COMPLETE, steps=[Document{{t=0, action=open, page=/study-p...",
+            "payloadChars": 178
+          }
+        },
+        {
+          "matched": true,
+          "tidb": {
+            "event_id": 23,
+            "user_id": 3,
+            "course_id": 5,
+            "event_type": "VIEW_COURSE",
+            "event_time": "2025-01-01 08:20:35",
+            "duration": 323,
+            "device_type": "ANDROID"
+          },
+          "mongo": {
+            "eventId": 23,
+            "sessionId": "sess-3-964272",
+            "context": {
+              "page": "/course/detail",
+              "referrer": "/competitions",
+              "clientVersion": "1.8.0",
+              "chapter": 9,
+              "studyMode": null,
+              "resourceType": "slides",
+              "extra": {
+                "chapter": 9,
+                "progress": 0.25,
+                "resourceType": "slides"
+              }
+            },
+            "payloadPreview": "Document{{traceId=6b31de455482828b0532c994, summary=事件回放：VIEW_COURSE, steps=[Document{{t=0, action=open, page=/course/de...",
+            "payloadChars": 186
+          }
+        },
+        {
+          "matched": true,
+          "tidb": {
+            "event_id": 30,
+            "user_id": 37052,
+            "course_id": 1767,
+            "event_type": "CHECK_IN",
+            "event_time": "2025-01-01 08:27:08",
+            "duration": 0,
+            "device_type": "IOS"
+          },
+          "mongo": {
+            "eventId": 30,
+            "sessionId": "sess-37052-964272",
+            "context": {
+              "page": "/study-plan",
+              "referrer": "/courses",
+              "clientVersion": "1.8.3",
+              "chapter": null,
+              "studyMode": null,
+              "resourceType": null,
+              "extra": {
+                "minutes": 55,
+                "streakDays": 22
+              }
+            },
+            "payloadPreview": "Document{{traceId=6b31de455482828b0532c996, summary=事件回放：CHECK_IN, steps=[Document{{t=0, action=open, page=/study-plan}}...",
+            "payloadChars": 173
+          }
+        },
+        {
+          "matched": true,
+          "tidb": {
+            "event_id": 41,
+            "user_id": 82039,
+            "course_id": 3,
+            "event_type": "CHECK_IN",
+            "event_time": "2025-01-01 08:37:26",
+            "duration": 0,
+            "device_type": "PC"
+          },
+          "mongo": {
+            "eventId": 41,
+            "sessionId": "sess-82039-964273",
+            "context": {
+              "page": "/study-plan",
+              "referrer": "/home",
+              "clientVersion": "1.7.2",
+              "chapter": null,
+              "studyMode": null,
+              "resourceType": null,
+              "extra": {
+                "minutes": 178,
+                "streakDays": 9
+              }
+            },
+            "payloadPreview": "Document{{traceId=6b31de455482828b0532c998, summary=事件回放：CHECK_IN, steps=[Document{{t=0, action=open, page=/study-plan}}...",
+            "payloadChars": 173
+          }
+        },
+        {
+          "matched": true,
+          "tidb": {
+            "event_id": 45,
+            "user_id": 7,
+            "course_id": 1026,
+            "event_type": "COURSE_STUDY",
+            "event_time": "2025-01-01 08:41:11",
+            "duration": 5169,
+            "device_type": "IOS"
+          },
+          "mongo": {
+            "eventId": 45,
+            "sessionId": "sess-7-964273",
+            "context": {
+              "page": "/course/study",
+              "referrer": "/competitions",
+              "clientVersion": "1.8.0",
+              "chapter": 7,
+              "studyMode": "exercise",
+              "resourceType": null,
+              "extra": {
+                "chapter": 7,
+                "completed": true,
+                "studyMode": "exercise"
+              }
+            },
+            "payloadPreview": "Document{{traceId=6b31de455482828b0532c99a, summary=事件回放：COURSE_STUDY, steps=[Document{{t=0, action=open, page=/course/s...",
+            "payloadChars": 188
+          }
+        },
+        {
+          "matched": true,
+          "tidb": {
+            "event_id": 46,
+            "user_id": 7,
+            "course_id": 1,
+            "event_type": "FAVORITE",
+            "event_time": "2025-01-01 08:42:07",
+            "duration": 15,
+            "device_type": "TABLET"
+          },
+          "mongo": {
+            "eventId": 46,
+            "sessionId": "sess-7-964273",
+            "context": {
+              "page": "/courses",
+              "referrer": "/study-plan",
+              "clientVersion": "1.8.0",
+              "chapter": 8,
+              "studyMode": null,
+              "resourceType": null,
+              "extra": {
+                "chapter": 8,
+                "from": "list"
+              }
+            },
+            "payloadPreview": "Document{{traceId=6b31de455482828b0532c99c, summary=事件回放：FAVORITE, steps=[Document{{t=0, action=open, page=/courses}}, D...",
+            "payloadChars": 175
+          }
+        },
+        {
+          "matched": true,
+          "tidb": {
+            "event_id": 65,
+            "user_id": 22969,
+            "course_id": null,
+            "event_type": "COMPETITION_VIEW",
+            "event_time": "2025-01-01 08:59:54",
+            "duration": 372,
+            "device_type": "PC"
+          },
+          "mongo": {
+            "eventId": 65,
+            "sessionId": "sess-22969-964273",
+            "context": {
+              "page": "/competitions",
+              "referrer": "/competitions",
+              "clientVersion": "1.7.2",
+              "chapter": null,
+              "studyMode": null,
+              "resourceType": null,
+              "extra": {
+                "competitionId": 59,
+                "source": "recommend"
+              }
+            },
+            "payloadPreview": "Document{{traceId=6b31de455482828b0532c99e, summary=事件回放：COMPETITION_VIEW, steps=[Document{{t=0, action=open, page=/comp...",
+            "payloadChars": 190
+          }
+        },
+        {
+          "matched": true,
+          "tidb": {
+            "event_id": 78,
+            "user_id": 44067,
+            "course_id": 47,
+            "event_type": "VIEW_COURSE",
+            "event_time": "2025-01-01 09:12:04",
+            "duration": 251,
+            "device_type": "PC"
+          },
+          "mongo": {
+            "eventId": 78,
+            "sessionId": "sess-44067-964274",
+            "context": {
+              "page": "/course/detail",
+              "referrer": "/courses",
+              "clientVersion": "1.8.0",
+              "chapter": 10,
+              "studyMode": null,
+              "resourceType": "doc",
+              "extra": {
+                "chapter": 10,
+                "progress": 0.07,
+                "resourceType": "doc"
+              }
+            },
+            "payloadPreview": "Document{{traceId=6b31de455482828b0532c9a0, summary=事件回放：VIEW_COURSE, steps=[Document{{t=0, action=open, page=/course/de...",
+            "payloadChars": 186
+          }
+        },
+        {
+          "matched": true,
+          "tidb": {
+            "event_id": 87,
+            "user_id": 6,
+            "course_id": null,
+            "event_type": "COMPETITION_VIEW",
+            "event_time": "2025-01-01 09:20:29",
+            "duration": 77,
+            "device_type": "PC"
+          },
+          "mongo": {
+            "eventId": 87,
+            "sessionId": "sess-6-964274",
+            "context": {
+              "page": "/competitions",
+              "referrer": "/home",
+              "clientVersion": "1.8.3",
+              "chapter": null,
+              "studyMode": null,
+              "resourceType": null,
+              "extra": {
+                "competitionId": 81,
+                "source": "list"
+              }
+            },
+            "payloadPreview": "Document{{traceId=6b31de455482828b0532c9a2, summary=事件回放：COMPETITION_VIEW, steps=[Document{{t=0, action=open, page=/comp...",
+            "payloadChars": 188
+          }
+        },
+        {
+          "matched": true,
+          "tidb": {
+            "event_id": 104,
+            "user_id": 20144,
+            "course_id": 439,
+            "event_type": "CHECK_IN",
+            "event_time": "2025-01-01 09:36:24",
+            "duration": 0,
+            "device_type": "IOS"
+          },
+          "mongo": {
+            "eventId": 104,
+            "sessionId": "sess-20144-964275",
+            "context": {
+              "page": "/study-plan",
+              "referrer": "/courses",
+              "clientVersion": "1.8.0",
+              "chapter": null,
+              "studyMode": null,
+              "resourceType": null,
+              "extra": {
+                "minutes": 50,
+                "streakDays": 41
+              }
+            },
+            "payloadPreview": "Document{{traceId=6b31de455482828b0532c9a4, summary=事件回放：CHECK_IN, steps=[Document{{t=0, action=open, page=/study-plan}}...",
+            "payloadChars": 173
+          }
+        },
+        {
+          "matched": true,
+          "tidb": {
+            "event_id": 115,
+            "user_id": 22820,
+            "course_id": 5,
+            "event_type": "VIEW_COURSE",
+            "event_time": "2025-01-01 09:46:42",
+            "duration": 557,
+            "device_type": "PC"
+          },
+          "mongo": {
+            "eventId": 115,
+            "sessionId": "sess-22820-964275",
+            "context": {
+              "page": "/course/detail",
+              "referrer": "/courses",
+              "clientVersion": "1.8.3",
+              "chapter": 1,
+              "studyMode": null,
+              "resourceType": "video",
+              "extra": {
+                "chapter": 1,
+                "progress": 0.37,
+                "resourceType": "video"
+              }
+            },
+            "payloadPreview": "Document{{traceId=6b31de455482828b0532c9a6, summary=事件回放：VIEW_COURSE, steps=[Document{{t=0, action=open, page=/course/de...",
+            "payloadChars": 186
+          }
+        }
+      ]
+    }
+  },
+  "baseline": {
+    "planVersionsBefore": 3,
+    "resumeVersionsBefore": 2
+  },
+  "plan_generation": {
+    "versions": [
+      {
+        "version": 6,
+        "mode": "OFFLINE_RULE",
+        "createdAt": "2026-12-28 13:11:40",
+        "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+        "contextSummary": "参考 MongoDB 历史规划 5 份、近期对话 5 条 + TiDB 学生档案"
+      },
+      {
+        "version": 5,
+        "mode": "OFFLINE_RULE",
+        "createdAt": "2026-12-28 13:11:40",
+        "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+        "contextSummary": "参考 MongoDB 历史规划 4 份、近期对话 5 条 + TiDB 学生档案"
+      },
+      {
+        "version": 4,
+        "mode": "OFFLINE_RULE",
+        "createdAt": "2026-12-28 13:11:40",
+        "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+        "contextSummary": "参考 MongoDB 历史规划 3 份、近期对话 5 条 + TiDB 学生档案"
+      },
+      {
+        "version": 3,
+        "mode": "OFFLINE_RULE",
+        "createdAt": "2026-12-28 13:11:21",
+        "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+        "contextSummary": "参考 MongoDB 历史规划 2 份、近期对话 5 条 + TiDB 学生档案"
+      },
+      {
+        "version": 2,
+        "mode": "OFFLINE_RULE",
+        "createdAt": "2026-12-28 13:11:21",
+        "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+        "contextSummary": "参考 MongoDB 历史规划 1 份、近期对话 5 条 + TiDB 学生档案"
+      },
+      {
+        "version": 1,
+        "mode": "OFFLINE_RULE",
+        "createdAt": "2026-12-28 13:11:21",
+        "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+        "contextSummary": "参考 MongoDB 历史规划 0 份、近期对话 5 条 + TiDB 学生档案"
+      }
+    ],
+    "oldestVersionFetched": {
+      "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+      "freshman": {
+        "theme": "数理与工程基础",
+        "goals": [
+          "打好高等数学与大学物理基础",
+          "掌握工程制图",
+          "通过英语四级"
+        ],
+        "courses": [
+          "高等数学",
+          "大学物理",
+          "工程制图",
+          "C语言程序设计"
+        ],
+        "skills": [
+          "SolidWorks / AutoCAD",
+          "基础电路搭建"
+        ],
+        "competitions": [
+          "校级机械设计大赛",
+          "数学建模竞赛"
+        ],
+        "tips": "工科的底子是数学和物理，这两门课学得怎么样，直接决定后面专业课的上限。"
+      },
+      "sophomore": {
+        "theme": "专业核心与动手实践",
+        "goals": [
+          "掌握专业核心课",
+          "进实验室参与一个项目",
+          "通过英语六级"
+        ],
+        "courses": [
+          "理论力学",
+          "电工电子技术",
+          "控制工程基础",
+          "机械设计"
+        ],
+        "skills": [
+          "MATLAB 仿真",
+          "单片机 / PLC 编程"
+        ],
+        "competitions": [
+          "全国大学生机械创新设计大赛",
+          "全国大学生电子设计竞赛"
+        ],
+        "tips": "大二一定要进一次实验室，哪怕只是打杂，你看到的工程问题会和课本完全不同。"
+      },
+      "junior": {
+        "theme": "项目实战与实习",
+        "goals": [
+          "完成一个完整的工程项目或竞赛作品",
+          "完成企业实习",
+          "确定考研或就业",
+          "争取一份对口实习",
+          "提前准备秋招"
+        ],
+        "courses": [
+          "专业方向课",
+          "工程测试技术",
+          "先进制造技术"
+        ],
+        "skills": [
+          "项目文档与专利撰写",
+          "团队协作与分工"
+        ],
+        "competitions": [
+          "中国大学生工程实践与创新能力大赛",
+          "互联网+创新创业大赛"
+        ],
+        "tips": "把大二进实验室的成果做深，形成一件能讲清楚的完整作品，比什么都重要。"
+      },
+      "senior": {
+        "theme": "毕业设计与发展",
+        "goals": [
+          "完成毕业设计",
+          "完成就业或升学",
+          "确定职业方向",
+          "完成秋招签约"
+        ],
+        "courses": [
+          "毕业设计",
+          "工程管理与法规"
+        ],
+        "skills": [
+          "技术汇报与答辩",
+          "工程伦理意识"
+        ],
+        "competitions": [],
+        "tips": "制造业的分支很宽（研发、工艺、设备、质量、销售），提前了解各岗位差别。"
+      },
+      "risks": [
+        "只学理论不动手，工科生的竞争力会大打折扣",
+        "没有实验室或竞赛经历，简历会显得很空",
+        "对行业岗位分工不了解，就业时容易选错方向"
+      ],
+      "certificates": [
+        "大学英语四级 / 六级",
+        "全国计算机等级考试",
+        "相关专业的职业技能等级证书"
+      ]
+    }
+  },
+  "resume_generation": {
+    "versions": [
+      {
+        "version": 4,
+        "mode": "OFFLINE_RULE",
+        "createdAt": "2026-12-28 13:11:43",
+        "summary": "成长档案总结：智途大学 交通运输（2024），累计学习计划 280101 项（已完成 140231 项），学习行为事件 60194 次、行为累计时长 1218190 分钟，学习记录 0 条，成长档案记录 140077 项。",
+        "recordStats": {
+          "profileSchool": "智途大学",
+          "profileGrade": "2024",
+          "studyPlanTotal": 280101,
+          "studyPlanCompleted": 140231,
+          "behaviorEventCount": 60194,
+          "behaviorTotalMinutes": 1218190,
+          "learningRecordCount": 0,
+          "learningRecordMinutes": 0,
+          "growthRecordCount": 140077,
+          "growthRecordByType": {
+            "PROJECT": 27907,
+            "CERTIFICATE": 27880,
+            "INTERNSHIP": 28051,
+            "HONOR": 28011,
+            "COMPETITION": 28228
+          }
+        },
+        "targetPosition": "电气工程师"
+      },
+      {
+        "version": 3,
+        "mode": "OFFLINE_RULE",
+        "createdAt": "2026-12-28 13:11:41",
+        "summary": "成长档案总结：智途大学 交通运输（2024），累计学习计划 280101 项（已完成 140231 项），学习行为事件 60194 次、行为累计时长 1218190 分钟，学习记录 0 条，成长档案记录 140077 项。",
+        "recordStats": {
+          "profileSchool": "智途大学",
+          "profileGrade": "2024",
+          "studyPlanTotal": 280101,
+          "studyPlanCompleted": 140231,
+          "behaviorEventCount": 60194,
+          "behaviorTotalMinutes": 1218190,
+          "learningRecordCount": 0,
+          "learningRecordMinutes": 0,
+          "growthRecordCount": 140077,
+          "growthRecordByType": {
+            "PROJECT": 27907,
+            "CERTIFICATE": 27880,
+            "INTERNSHIP": 28051,
+            "HONOR": 28011,
+            "COMPETITION": 28228
+          }
+        },
+        "targetPosition": "电气工程师"
+      },
+      {
+        "version": 2,
+        "mode": "OFFLINE_RULE",
+        "createdAt": "2026-12-28 13:11:24",
+        "summary": "成长档案总结：智途大学 交通运输（2024），累计学习计划 280101 项（已完成 140231 项），学习行为事件 60194 次、行为累计时长 1218190 分钟，学习记录 0 条，成长档案记录 140077 项。",
+        "recordStats": {
+          "profileSchool": "智途大学",
+          "profileGrade": "2024",
+          "studyPlanTotal": 280101,
+          "studyPlanCompleted": 140231,
+          "behaviorEventCount": 60194,
+          "behaviorTotalMinutes": 1218190,
+          "learningRecordCount": 0,
+          "learningRecordMinutes": 0,
+          "growthRecordCount": 140077,
+          "growthRecordByType": {
+            "PROJECT": 27907,
+            "CERTIFICATE": 27880,
+            "INTERNSHIP": 28051,
+            "HONOR": 28011,
+            "COMPETITION": 28228
+          }
+        },
+        "targetPosition": "电气工程师"
+      },
+      {
+        "version": 1,
+        "mode": "OFFLINE_RULE",
+        "createdAt": "2026-12-28 13:11:22",
+        "summary": "成长档案总结：智途大学 交通运输（2024），累计学习计划 280101 项（已完成 140231 项），学习行为事件 60194 次、行为累计时长 1218190 分钟，学习记录 0 条，成长档案记录 140077 项。",
+        "recordStats": {
+          "profileSchool": "智途大学",
+          "profileGrade": "2024",
+          "studyPlanTotal": 280101,
+          "studyPlanCompleted": 140231,
+          "behaviorEventCount": 60194,
+          "behaviorTotalMinutes": 1218190,
+          "learningRecordCount": 0,
+          "learningRecordMinutes": 0,
+          "growthRecordCount": 140077,
+          "growthRecordByType": {
+            "PROJECT": 27907,
+            "CERTIFICATE": 27880,
+            "INTERNSHIP": 28051,
+            "HONOR": 28011,
+            "COMPETITION": 28228
+          }
+        },
+        "targetPosition": "电气工程师"
+      }
+    ]
+  },
+  "mongo_direct_verification": {
+    "ai_plan_user3_count": 6,
+    "ai_plan_user3_versions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "ai_plan_user3_modes": [
+      "OFFLINE_RULE"
+    ],
+    "resume_user3_count": 4,
+    "resume_user3_versions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "resume_indexes": [
+      [
+        "_id_",
+        false
+      ],
+      [
+        "resume_user_created_v2",
+        false
+      ],
+      [
+        "resume_user_idx",
+        false
+      ]
+    ]
+  }
+}

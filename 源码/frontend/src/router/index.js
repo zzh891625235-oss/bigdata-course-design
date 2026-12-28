@@ -18,6 +18,7 @@ const routes = [
       { path: 'assistant', name: 'Assistant', component: () => import('../views/Assistant.vue'), meta: { title: 'AI助手' } },
       { path: 'growth', name: 'Growth', component: () => import('../views/Growth.vue'), meta: { title: '成长档案' } },
       { path: 'resume', name: 'Resume', component: () => import('../views/Resume.vue'), meta: { title: 'AI简历' } },
+      { path: 'behavior', name: 'BehaviorAnalytics', component: () => import('../views/BehaviorAnalytics.vue'), meta: { title: '学习行为分析' } },
       { path: 'settings', name: 'Settings', component: () => import('../views/Settings.vue'), meta: { title: 'API设置' } },
       { path: 'admin', name: 'Admin', component: () => import('../views/Admin.vue'), meta: { title: '管理后台', requiresAdmin: true } },
     ]
