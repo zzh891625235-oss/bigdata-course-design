@@ -381,7 +381,14 @@
             <el-table-column label="状态" width="90">
               <template #default="{ row }"><el-tag size="small" :type="row.status === 'SUCCESS' ? 'success' : 'warning'">{{ row.status }}</el-tag></template>
             </el-table-column>
-            <el-table-column label="窗口探针成功/总数" width="135"><template #default="{ row }">{{ row.probe_ok }}/{{ row.probe_total }}</template></el-table-column>
+            <el-table-column width="155">
+              <template #header>
+                <el-tooltip content="TiKV/Mongo 实验统计故障窗口内业务探针成功数；AI 降级实验统计注入故障期间 AI 端点探测成功数（503/超时下预期接近 0，离线规则规划兜底成功率见「跨库详情」）" placement="top">
+                  <span style="cursor:help;border-bottom:1px dashed currentColor">窗口探针成功/总数</span>
+                </el-tooltip>
+              </template>
+              <template #default="{ row }">{{ row.probe_ok }}/{{ row.probe_total }}</template>
+            </el-table-column>
             <el-table-column label="操作" width="190" fixed="right">
               <template #default="{ row }">
                 <el-button size="small" text type="primary" @click="openDetail(row.id)">跨库详情</el-button>

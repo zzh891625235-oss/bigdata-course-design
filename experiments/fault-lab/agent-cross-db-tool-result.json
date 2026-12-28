@@ -1,0 +1,110 @@
+{
+  "studentId": 3,
+  "tidb": {
+    "database": "TiDB (zhitu_ai)",
+    "tables": [
+      "learning_behavior_event",
+      "study_plan",
+      "growth_record"
+    ],
+    "behaviorWindow": {
+      "totalEvents": 2827,
+      "totalDurationSec": 3442496,
+      "activeDays": 31,
+      "windowStart": "2026-09-13T08:16:42",
+      "windowEnd": "2026-10-13T07:53:26"
+    },
+    "behaviorByType": [
+      {
+        "eventType": "COURSE_STUDY",
+        "cnt": 910
+      },
+      {
+        "eventType": "VIEW_COURSE",
+        "cnt": 668
+      },
+      {
+        "eventType": "CHECK_IN",
+        "cnt": 322
+      },
+      {
+        "eventType": "QUIZ_SUBMIT",
+        "cnt": 290
+      },
+      {
+        "eventType": "PLAN_COMPLETE",
+        "cnt": 286
+      },
+      {
+        "eventType": "COMPETITION_VIEW",
+        "cnt": 202
+      },
+      {
+        "eventType": "FAVORITE",
+        "cnt": 149
+      }
+    ],
+    "studyPlanDaily": {
+      "planTotal": 280101,
+      "planCompleted": 140231
+    },
+    "growthRecordTotal": 140080,
+    "available": true,
+    "queryCostMs": 26
+  },
+  "mongodb": {
+    "database": "MongoDB (zhitu_ai)",
+    "collections": [
+      "ai_plan",
+      "chat_message",
+      "resume",
+      "growth_archive"
+    ],
+    "latestAiPlans": [
+      {
+        "planType": "WEEK",
+        "version": 3,
+        "status": "ACTIVE",
+        "mode": "OFFLINE_RULE",
+        "executionRate": null,
+        "contextSummary": "参考 MongoDB 历史规划 2 份、近期对话 5 条、历史执行反馈 1 条 + TiDB 学生档案/课程进度/7日打卡/近30天学习行为",
+        "feedback": null,
+        "updatedAt": "2026-12-28T16:42:29.965"
+      },
+      {
+        "planType": "WEEK",
+        "version": 2,
+        "status": "ACTIVE",
+        "mode": "OFFLINE_RULE",
+        "executionRate": null,
+        "contextSummary": "参考 MongoDB 历史规划 1 份、近期对话 5 条、历史执行反馈 1 条 + TiDB 学生档案/课程进度/7日打卡/近30天学习行为",
+        "feedback": null,
+        "updatedAt": "2026-12-28T16:41:31.236"
+      },
+      {
+        "planType": "WEEK",
+        "version": 1,
+        "status": "ACTIVE",
+        "mode": "OFFLINE_RULE",
+        "executionRate": 60,
+        "contextSummary": "参考 MongoDB 历史规划 0 份、近期对话 5 条、历史执行反馈 0 条 + TiDB 学生档案/课程进度/7日打卡/近30天学习行为",
+        "feedback": "本周高数与英语只完成了六成，后续希望减少新任务量并加强薄弱点",
+        "updatedAt": "2026-12-28T16:41:30.947"
+      }
+    ],
+    "aiPlanCount": 12,
+    "chatMessageCount": 99469,
+    "resumeCount": 5,
+    "growthArchiveCount": 6,
+    "available": true,
+    "queryCostMs": 15
+  },
+  "crossDbSummary": {
+    "joinKey": "业务主键 user_id = studentId = Mongo userId（TiDB 存事实与统计，Mongo 存计划版本与上下文）",
+    "tidbActiveDaysInWindow": 31,
+    "tidbEventsInWindow": 2827,
+    "mongoAiPlanVersions": 12,
+    "mongoHistoryChatRounds": 99469,
+    "bothDatabasesUsed": true
+  }
+}

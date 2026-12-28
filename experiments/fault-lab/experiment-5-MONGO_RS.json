@@ -1,0 +1,636 @@
+{
+  "record" : {
+    "id" : 5,
+    "experiment_type" : "MONGO_RS",
+    "experiment_name" : "MongoDB 副本集 Primary 故障与自动选举实验（rs0）",
+    "target_container" : "zhitu-mongo",
+    "start_time" : "2026-12-28T17:23:53.823",
+    "end_time" : "2026-12-28T17:24:49.337",
+    "duration_ms" : 55514,
+    "status" : "SUCCESS",
+    "before_summary" : "故障前 PRIMARY=192.168.71.129:27017",
+    "data_verify_result" : "w:majority 确认写入 184 条，恢复后 MongoDB 全库核对到 184 条，已确认写丢失 = 0；3 个节点本地核对的本实验探针文档数分别为 [184, 184, 184]（三节点一致=true）；业务集合 chat_message/ai_plan 文档数未减少。",
+    "recovery_result" : "原故障主节点已重启并重新加入副本集（当前角色：SECONDARY），当前 Primary=192.168.71.129:27019，副本集整体恢复健康。",
+    "probe_total" : 93,
+    "probe_ok" : 85,
+    "probe_fail" : 8,
+    "mongo_log_id" : "6b322ae134bd487130662ee3",
+    "created_by" : 3,
+    "created_at" : "2026-12-28T09:24:49.738",
+    "summary" : {
+      "probeBefore" : {
+        "label" : "故障前",
+        "total" : 24,
+        "ok" : 24,
+        "fail" : 0,
+        "successRatePct" : 100.0,
+        "p50Ms" : 3.0,
+        "p95Ms" : 6.0,
+        "maxMs" : 12
+      },
+      "probeDuring" : {
+        "label" : "Primary宕机与选举窗口",
+        "total" : 93,
+        "ok" : 85,
+        "fail" : 8,
+        "successRatePct" : 91.4,
+        "p50Ms" : 2.0,
+        "p95Ms" : 5.0,
+        "maxMs" : 806
+      },
+      "probeAfter" : {
+        "label" : "恢复旧主后",
+        "total" : 75,
+        "ok" : 75,
+        "fail" : 0,
+        "successRatePct" : 100.0,
+        "p50Ms" : 3.0,
+        "p95Ms" : 5.0,
+        "maxMs" : 7
+      },
+      "electionCompleteMs" : 11053,
+      "oldPrimary" : "192.168.71.129:27017",
+      "newPrimary" : "192.168.71.129:27019",
+      "acknowledgedLost" : 0
+    }
+  },
+  "detail" : {
+    "mongoId" : "6b322ae134bd487130662ee3",
+    "recordId" : 5,
+    "experimentType" : "MONGO_RS",
+    "experimentName" : "MongoDB 副本集 Primary 故障与自动选举实验（rs0）",
+    "targetContainer" : "zhitu-mongo",
+    "status" : "SUCCESS",
+    "startTime" : "2026-12-28 17:23:53.823",
+    "endTime" : "2026-12-28 17:24:49.337",
+    "startTimeMs" : 1798449833823,
+    "endTimeMs" : 1798449889337,
+    "durationMs" : 55514,
+    "beforeState" : {
+      "capturedAt" : "2026-12-28 17:23:54.201",
+      "rsStatus" : {
+        "reachable" : true,
+        "rsName" : "rs0",
+        "myState" : 1,
+        "primary" : "192.168.71.129:27017",
+        "primaryContainer" : "zhitu-mongo",
+        "memberCount" : 3,
+        "healthyCount" : 3,
+        "primaryCount" : 1,
+        "secondaryCount" : 2,
+        "majorityRequired" : 2,
+        "faultTolerantCount" : 1,
+        "rsStatus" : "HEALTHY",
+        "members" : [ {
+          "name" : "192.168.71.129:27017",
+          "host" : "192.168.71.129",
+          "port" : "27017",
+          "container" : "zhitu-mongo",
+          "stateStr" : "PRIMARY",
+          "state" : 1,
+          "health" : 1.0,
+          "pingMs" : null,
+          "lagSec" : 0.0,
+          "optimeAt" : "2026-12-28 17:23:52.000",
+          "electionTimeAt" : "2026-12-28 13:38:54.000",
+          "configVersion" : 1,
+          "isSelf" : true
+        }, {
+          "name" : "192.168.71.129:27018",
+          "host" : "192.168.71.129",
+          "port" : "27018",
+          "container" : "zhitu-mongo2",
+          "stateStr" : "SECONDARY",
+          "state" : 2,
+          "health" : 1.0,
+          "pingMs" : 0,
+          "lagSec" : 0.0,
+          "optimeAt" : "2026-12-28 17:23:52.000",
+          "electionTimeAt" : "-",
+          "configVersion" : 1,
+          "isSelf" : false
+        }, {
+          "name" : "192.168.71.129:27019",
+          "host" : "192.168.71.129",
+          "port" : "27019",
+          "container" : "zhitu-mongo3",
+          "stateStr" : "SECONDARY",
+          "state" : 2,
+          "health" : 1.0,
+          "pingMs" : 0,
+          "lagSec" : 0.0,
+          "optimeAt" : "2026-12-28 17:23:52.000",
+          "electionTimeAt" : "-",
+          "configVersion" : 1,
+          "isSelf" : false
+        } ],
+        "electionInfo" : {
+          "helloPrimary" : "192.168.71.129:27017",
+          "electionId" : "7fffffff0000000000000003",
+          "setVersion" : 1,
+          "topologyVersion" : "Document{{processId=6b31f595c8702c1898412d1d, counter=6}}",
+          "electionTimeoutMillis" : 10000,
+          "electionCandidateMembers" : null
+        },
+        "businessDocCounts" : {
+          "chat_message" : 1000001,
+          "ai_plan" : 15
+        },
+        "costMs" : 31
+      },
+      "helloOnPrimaryBefore" : {
+        "reachable" : true,
+        "isPrimary" : true,
+        "isSecondary" : false,
+        "primary" : "192.168.71.129:27017",
+        "me" : "192.168.71.129:27017",
+        "electionId" : "7fffffff0000000000000003"
+      },
+      "safetyCheck" : {
+        "memberCount" : 3,
+        "majorityRequired" : 2,
+        "survivingNodesAfterKillPrimary" : 2,
+        "electionTimeoutMillis" : 10000,
+        "explanation" : "副本集选举需获得多数派成员（含候选者自身）投票；3 节点副本集多数派为 2，Primary 宕机后剩余 2 个 Secondary 可互相投票选出新 Primary。默认 electionTimeoutMillis 决定超时感知窗口。"
+      },
+      "chatMessageCountBefore" : 1000001,
+      "aiPlanCountBefore" : 15
+    },
+    "faultProcess" : {
+      "killTimeMs" : 1798449841259,
+      "killCommandOutput" : "zhitu-mongo",
+      "oldPrimaryContainerRunningAfterKill" : false,
+      "observedSeconds" : 26,
+      "electionTimeline" : [ {
+        "epochMs" : 1798449836258,
+        "offsetSec" : 2.4,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "PRIMARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "SECONDARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27017" ]
+      }, {
+        "epochMs" : 1798449837201,
+        "offsetSec" : 3.4,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "PRIMARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "SECONDARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27017" ]
+      }, {
+        "epochMs" : 1798449838105,
+        "offsetSec" : 4.3,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "PRIMARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "SECONDARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27017" ]
+      }, {
+        "epochMs" : 1798449839019,
+        "offsetSec" : 5.2,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "PRIMARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "SECONDARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27017" ]
+      }, {
+        "epochMs" : 1798449839935,
+        "offsetSec" : 6.1,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "PRIMARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "SECONDARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27017" ]
+      }, {
+        "epochMs" : 1798449840852,
+        "offsetSec" : 7.0,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "PRIMARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "SECONDARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27017" ]
+      }, {
+        "epochMs" : 1798449841760,
+        "offsetSec" : 7.9,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "SECONDARY"
+        },
+        "visiblePrimaries" : [ ]
+      }, {
+        "epochMs" : 1798449843862,
+        "offsetSec" : 10.0,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "SECONDARY"
+        },
+        "visiblePrimaries" : [ ]
+      }, {
+        "epochMs" : 1798449845969,
+        "offsetSec" : 12.1,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "SECONDARY"
+        },
+        "visiblePrimaries" : [ ]
+      }, {
+        "epochMs" : 1798449848094,
+        "offsetSec" : 14.3,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "SECONDARY"
+        },
+        "visiblePrimaries" : [ ]
+      }, {
+        "epochMs" : 1798449850197,
+        "offsetSec" : 16.4,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "SECONDARY"
+        },
+        "visiblePrimaries" : [ ]
+      }, {
+        "epochMs" : 1798449852312,
+        "offsetSec" : 18.5,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449854428,
+        "offsetSec" : 20.6,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449856546,
+        "offsetSec" : 22.7,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449858651,
+        "offsetSec" : 24.8,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449860778,
+        "offsetSec" : 27.0,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449862882,
+        "offsetSec" : 29.1,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449865010,
+        "offsetSec" : 31.2,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449867139,
+        "offsetSec" : 33.3,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449869241,
+        "offsetSec" : 35.4,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "UNREACHABLE",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449871349,
+        "offsetSec" : 37.5,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449872267,
+        "offsetSec" : 38.4,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449873169,
+        "offsetSec" : 39.3,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449874073,
+        "offsetSec" : 40.3,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449874990,
+        "offsetSec" : 41.2,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449875905,
+        "offsetSec" : 42.1,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449876820,
+        "offsetSec" : 43.0,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449877739,
+        "offsetSec" : 43.9,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449878643,
+        "offsetSec" : 44.8,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449879560,
+        "offsetSec" : 45.7,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449880462,
+        "offsetSec" : 46.6,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449881365,
+        "offsetSec" : 47.5,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449882282,
+        "offsetSec" : 48.5,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449883187,
+        "offsetSec" : 49.4,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449884089,
+        "offsetSec" : 50.3,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      }, {
+        "epochMs" : 1798449884991,
+        "offsetSec" : 51.2,
+        "nodeStates" : {
+          "192_168_71_129:27017" : "SECONDARY",
+          "192_168_71_129:27018" : "SECONDARY",
+          "192_168_71_129:27019" : "PRIMARY"
+        },
+        "visiblePrimaries" : [ "192.168.71.129:27019" ]
+      } ],
+      "firstNewPrimaryEpochMs" : 1798449852312,
+      "electionCompleteMsAfterKill" : 11053,
+      "writeInterruptionApproxMs" : 9041,
+      "probeStatsDuringOutage" : {
+        "label" : "Primary宕机与选举窗口",
+        "total" : 93,
+        "ok" : 85,
+        "fail" : 8,
+        "successRatePct" : 91.4,
+        "p50Ms" : 2.0,
+        "p95Ms" : 5.0,
+        "maxMs" : 806
+      },
+      "probeStatsBefore" : {
+        "label" : "故障前",
+        "total" : 24,
+        "ok" : 24,
+        "fail" : 0,
+        "successRatePct" : 100.0,
+        "p50Ms" : 3.0,
+        "p95Ms" : 6.0,
+        "maxMs" : 12
+      }
+    },
+    "afterState" : {
+      "capturedAt" : "2026-12-28 17:24:45.898",
+      "rsStatus" : {
+        "reachable" : true,
+        "rsName" : "rs0",
+        "myState" : 1,
+        "primary" : "192.168.71.129:27019",
+        "primaryContainer" : "zhitu-mongo3",
+        "memberCount" : 3,
+        "healthyCount" : 3,
+        "primaryCount" : 1,
+        "secondaryCount" : 2,
+        "majorityRequired" : 2,
+        "faultTolerantCount" : 1,
+        "rsStatus" : "HEALTHY",
+        "members" : [ {
+          "name" : "192.168.71.129:27017",
+          "host" : "192.168.71.129",
+          "port" : "27017",
+          "container" : "zhitu-mongo",
+          "stateStr" : "SECONDARY",
+          "state" : 2,
+          "health" : 1.0,
+          "pingMs" : 0,
+          "lagSec" : 1.0,
+          "optimeAt" : "2026-12-28 17:24:44.000",
+          "electionTimeAt" : "-",
+          "configVersion" : 1,
+          "isSelf" : false
+        }, {
+          "name" : "192.168.71.129:27018",
+          "host" : "192.168.71.129",
+          "port" : "27018",
+          "container" : "zhitu-mongo2",
+          "stateStr" : "SECONDARY",
+          "state" : 2,
+          "health" : 1.0,
+          "pingMs" : 0,
+          "lagSec" : 1.0,
+          "optimeAt" : "2026-12-28 17:24:44.000",
+          "electionTimeAt" : "-",
+          "configVersion" : 1,
+          "isSelf" : false
+        }, {
+          "name" : "192.168.71.129:27019",
+          "host" : "192.168.71.129",
+          "port" : "27019",
+          "container" : "zhitu-mongo3",
+          "stateStr" : "PRIMARY",
+          "state" : 1,
+          "health" : 1.0,
+          "pingMs" : null,
+          "lagSec" : 0.0,
+          "optimeAt" : "2026-12-28 17:24:45.000",
+          "electionTimeAt" : "2026-12-28 17:24:12.000",
+          "configVersion" : 1,
+          "isSelf" : true
+        } ],
+        "electionInfo" : {
+          "helloPrimary" : "192.168.71.129:27019",
+          "electionId" : "7fffffff0000000000000004",
+          "setVersion" : 1,
+          "topologyVersion" : "Document{{processId=6b31f40bc4cbe1095dfdaaf4, counter=9}}",
+          "electionTimeoutMillis" : 10000,
+          "electionCandidateMembers" : null
+        },
+        "businessDocCounts" : {
+          "chat_message" : 1000001,
+          "ai_plan" : 15
+        },
+        "costMs" : 5
+      },
+      "oldPrimaryAddress" : "192.168.71.129:27017",
+      "newPrimaryAddress" : "192.168.71.129:27019",
+      "primaryChanged" : true,
+      "targetContainerRunningAfter" : "true",
+      "convergedWithinWindow" : true
+    },
+    "dataValidation" : {
+      "acknowledgedWriteCount" : 184,
+      "acknowledgedFoundInMongo" : 184,
+      "acknowledgedLostCount" : 0,
+      "probeDocCountsPerNodeForRun" : {
+        "192_168_71_129:27017" : 184,
+        "192_168_71_129:27018" : 184,
+        "192_168_71_129:27019" : 184
+      },
+      "nodeCountsConsistent" : true,
+      "chatMessageCountBefore" : 1000001,
+      "chatMessageCountAfter" : 1000001,
+      "aiPlanCountBefore" : 15,
+      "aiPlanCountAfter" : 15,
+      "businessDocsUnchanged" : true,
+      "conclusion" : "w:majority 确认写入 184 条，恢复后 MongoDB 全库核对到 184 条，已确认写丢失 = 0；3 个节点本地核对的本实验探针文档数分别为 [184, 184, 184]（三节点一致=true）；业务集合 chat_message/ai_plan 文档数未减少。"
+    },
+    "recoveryResult" : {
+      "startCommandOutput" : "zhitu-mongo",
+      "oldPrimaryRejoinedAs" : "SECONDARY",
+      "targetContainerRunningAfter" : "true",
+      "allNodesHealthyAfter" : 3,
+      "probeStatsAfterRecover" : {
+        "label" : "恢复旧主后",
+        "total" : 75,
+        "ok" : 75,
+        "fail" : 0,
+        "successRatePct" : 100.0,
+        "p50Ms" : 3.0,
+        "p95Ms" : 5.0,
+        "maxMs" : 7
+      },
+      "conclusion" : "原故障主节点已重启并重新加入副本集（当前角色：SECONDARY），当前 Primary=192.168.71.129:27019，副本集整体恢复健康。"
+    },
+    "logs" : [ "[2026-12-28 17:23:56.249] 安全校验通过：rs0 为 1 PRIMARY + 2 SECONDARY 全健康，多数派=2，故障演练目标 PRIMARY=192.168.71.129:27017（容器 zhitu-mongo）", "[2026-12-28 17:24:01.259] >>> 执行 ssh docker kill zhitu-mongo（SIGKILL 硬杀主节点，模拟真实宕机不优雅交接）", "[2026-12-28 17:24:01.786] docker kill 返回：zhitu-mongo", "[2026-12-28 17:24:02.086] 硬杀后容器 Running=false", "[2026-12-28 17:24:29.634] >>> 执行 ssh docker start zhitu-mongo 恢复原主节点", "[2026-12-28 17:24:30.117] docker start 返回：zhitu-mongo" ],
+    "createdAt" : 1798449889346
+  },
+  "crossDbLink" : {
+    "tidbTable" : "fault_experiment_record",
+    "tidbPrimaryKey" : 5,
+    "mongoCollection" : "fault_experiment_log",
+    "mongoObjectId" : "6b322ae134bd487130662ee3",
+    "mongoRecordIdField" : 5,
+    "joinDescription" : "通过 TiDB.mongo_log_id = Mongo._id 及 Mongo.recordId = TiDB.id 双向关联：TiDB 存实验检索与摘要元数据，Mongo 存故障前/中/后完整状态快照、选举时间线与详细日志。"
+  }
+}

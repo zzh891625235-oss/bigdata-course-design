@@ -9,12 +9,16 @@
 ├── README.md                        ← 项目总览与 M1 实测结果
 ├── README-课设操作手册.md            ← 本文件
 ├── docs/数据分布设计.md              ← 热点 Key / 单调键 / 大 Value 生成设计公式
+├── docs/数据库设计说明.md            ← 分工不可替代性论证表、表/集合/索引设计、跨库数据流
 ├── data-sources/
 │   ├── README.md                    ← OULAD 数据集下载地址与放置说明
 │   └── oulad/extracted/studentVle.csv  ← 本地放置（453MB，10,655,280 行，不进 Git）
 ├── experiments/
 │   ├── verify/                      ← verify-data.py 输出的真实验证报告（.md + .json）
-│   └── m1-export/                   ← 从库中实查导出的 CSV / JSON / Excel 汇总
+│   ├── m1-export/                   ← 从库中实查导出的 CSV / JSON / Excel 汇总
+│   ├── fault-lab/                   ← 功能五受控演练导出的跨库 JSON、Agent 跨库工具证据与实跑报告
+│   ├── bench-m3/                    ← 性能压测 CSV、SVG 对比图与原始 JSON 日志
+│   └── 实验材料总索引.md            ← 课设五组必交实验材料逐项索引
 └── 源码/
     ├── database/
     │   ├── schema.sql               ← 基础业务表（12 张关系表）
@@ -146,6 +150,8 @@ $env:DB_PORT="4000"
 $env:DB_NAME="zhitu_ai"
 $env:DB_PASSWORD=""
 $env:MONGO_URI="mongodb://192.168.71.129:27017,192.168.71.129:27018,192.168.71.129:27019/zhitu_ai?replicaSet=rs0&w=majority"
+$env:PD_URL="http://192.168.71.129:2379"              # 功能五：PD 集群监控与 Region Raft 元数据接口
+$env:VM_SSH_TARGET="zzh@192.168.71.129"              # 功能五：容器状态 docker inspect 与受控停机/恢复
 mvn spring-boot:run
 ```
 
@@ -158,6 +164,17 @@ npm run dev
 ```
 
 > 说明：执行过全量合成数据重置后，`user` 表内包含 10 万个合成用户账号，抽样账号可在 `experiments/m1-export/02_user_sample.csv` 中查看。
+
+### 一键启动脚本与 SSH 免密准备
+
+1. `源码/start.bat`（Windows 双击）、`源码/scripts/start-dev.ps1` 与 `源码/scripts/start-dev.sh` 默认已指向课设 VM 环境（`DB_HOST=192.168.71.129`、Mongo 三节点 `replicaSet=rs0&w=majority`、`PD_URL=http://192.168.71.129:2379`、`VM_SSH_TARGET=zzh@192.168.71.129`），均支持在运行前用环境变量覆盖。
+2. 功能五的容器在线状态采集与受控故障演练通过本机 SSH 执行远端 `docker` 命令实现。首次使用需配置本机到 VM 的 SSH 免密登录（Git Bash 执行）：
+   ```bash
+   ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519   # 若已有密钥可跳过
+   ssh-copy-id zzh@192.168.71.129                     # 或手动将公钥追加到 VM ~/.ssh/authorized_keys
+   ssh -o BatchMode=yes zzh@192.168.71.129 "docker ps --format '{{.Names}}'"   # 验证免密且免 sudo docker 可用
+   ```
+3. 功能二与功能五新增表全部收录于 `源码/database/course-tables.sql`（`storage_bench_record`、`fault_experiment_record`、`raft_fault_probe`、`ai_call_event`），后端服务启动时也会幂等自检补表/补索引。
 
 ## 六、单元测试与代码质量
 
@@ -172,3 +189,20 @@ mvn test
 ```bash
 python3 -m py_compile scripts/import-oulad.py scripts/gen-bigdata.py scripts/verify-data.py scripts/bench.py
 ```
+
+> 全量单元测试当前为 **166 个测试用例全部通过**。注意：在运行 `mvn test` 前请先停止 `mvn spring-boot:run`，避免两者争抢 `target/classes`。
+
+## 七、五大核心功能与演示入口速查
+
+| 功能 | 页面路由 | 关键后端接口 |
+|---|---|---|
+| 首页数据库状态与核心指标 | `/home` | `GET /api/distributed/summary` |
+| 功能一：百万级学习行为分析 | `/home/behavior`（行为分析） | `GET /api/analytics/behavior/overview`、`/contexts` |
+| 功能二：存储性能测试 | `/home/storage-bench`（存储测试） | `/api/storage/bench/batch-write`、`/read-test`、`/concurrency-suite`、`/hotspot-suite`、`/bigdoc`、`/space`、`/history` |
+| 功能三：跨库 AI 动态学习规划 | `/home/plan`（AI成长规划） | `POST /api/ai/generate-plan`、`/api/plan/feedback`、`/plan/versions`、`/plan/compare` |
+| 功能四：成长档案跨库分析 | `/home/growth`、`/home/resume` | `GET /api/growth/cross-summary`、`POST /archive-snapshot`、`/archive-compare` |
+| 功能五：分布式监控与容错演练 | `/home/distributed`（分布式实验，第 13 个导航项） | `GET /api/distributed/overview`、`/mongo-rs`、`/experiments/**`、`POST /api/distributed/experiments/{tikv-raft,mongo-rs,ai-degradation}` |
+| AI 助手跨库工具 | `/home/assistant`（AI助手）或直接调工具接口 | `GET /api/agent/tools`（含 `get_cross_db_insight`）、`POST /api/agent/tools/invoke` |
+| 数据分析（倾斜与行为统计） | `/home/oulad-analytics`（数据分析） | `GET /api/analytics/oulad/dashboard`、`/student` |
+
+详细演示话术与实测数据见 `报告与答辩/系统运行及演示说明.md` 和 `docs/数据库设计说明.md`。

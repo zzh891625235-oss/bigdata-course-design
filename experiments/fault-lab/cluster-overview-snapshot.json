@@ -1,0 +1,391 @@
+{
+  "collectedAt": "2026-12-28 17:39:45.399",
+  "tidb": {
+    "pdUrl": "http://192.168.71.129:2379",
+    "tidbVersion": "8.0.11-TiDB-v7.5.1",
+    "tidbReachable": true,
+    "tidbNodes": [
+      {
+        "type": "tidb",
+        "instance": "tidb:4000",
+        "status_address": "tidb:10080",
+        "version": "7.5.1",
+        "start_time": "2026-12-28T03:44:17Z",
+        "uptime": "5h55m28.803731725s"
+      }
+    ],
+    "clusterInfoTikv": [
+      {
+        "type": "tikv",
+        "instance": "tikv1:20160",
+        "status_address": "172.21.0.6:20180",
+        "version": "7.5.0",
+        "start_time": "2026-12-28T09:23:29Z",
+        "uptime": "16m16.803736693s"
+      },
+      {
+        "type": "tikv",
+        "instance": "tikv2:20160",
+        "status_address": "172.21.0.7:20180",
+        "version": "7.5.0",
+        "start_time": "2026-12-28T05:35:08Z",
+        "uptime": "4h4m37.80373815s"
+      },
+      {
+        "type": "tikv",
+        "instance": "tikv3:20160",
+        "status_address": "172.21.0.8:20180",
+        "version": "7.5.0",
+        "start_time": "2026-12-28T09:21:05Z",
+        "uptime": "18m40.803738586s"
+      }
+    ],
+    "clusterInfoPd": [
+      {
+        "type": "pd",
+        "instance": "pd2:2379",
+        "status_address": "pd2:2379",
+        "version": "7.5.1",
+        "start_time": "2026-12-28T03:41:20Z",
+        "uptime": "5h58m25.803735169s"
+      },
+      {
+        "type": "pd",
+        "instance": "pd3:2379",
+        "status_address": "pd3:2379",
+        "version": "7.5.1",
+        "start_time": "2026-12-28T03:41:20Z",
+        "uptime": "5h58m25.80373588s"
+      },
+      {
+        "type": "pd",
+        "instance": "pd1:2379",
+        "status_address": "pd1:2379",
+        "version": "7.5.1",
+        "start_time": "2026-12-28T03:41:20Z",
+        "uptime": "5h58m25.803736263s"
+      }
+    ],
+    "pdHealthApi": {
+      "health": "true"
+    },
+    "pdLeader": {
+      "name": "pd3",
+      "member_id": 4276097428945878878,
+      "peer_urls": [
+        "http://pd3:2380"
+      ],
+      "client_urls": [
+        "http://pd3:2379"
+      ]
+    },
+    "pdMembers": [
+      {
+        "name": "pd2",
+        "health": true,
+        "clientUrls": [
+          "http://pd2:2379"
+        ]
+      },
+      {
+        "name": "pd3",
+        "health": true,
+        "clientUrls": [
+          "http://pd3:2379"
+        ]
+      },
+      {
+        "name": "pd1",
+        "health": true,
+        "clientUrls": [
+          "http://pd1:2379"
+        ]
+      }
+    ],
+    "pdHealthyCount": 3,
+    "maxReplicas": 3,
+    "stores": [
+      {
+        "storeId": 4,
+        "address": "tikv2:20160",
+        "container": "zhitu-tikv2",
+        "stateName": "Up",
+        "version": "7.5.0",
+        "heartbeatAgeSec": 5.8,
+        "heartbeatFresh": true,
+        "capacity": "78.19GiB",
+        "available": "57.44GiB",
+        "usedSize": "2.649GiB",
+        "leaderCount": 30,
+        "regionCount": 81,
+        "uptime": "4h4m31.587939751s"
+      },
+      {
+        "storeId": 11,
+        "address": "tikv3:20160",
+        "container": "zhitu-tikv3",
+        "stateName": "Up",
+        "version": "7.5.0",
+        "heartbeatAgeSec": 0.2,
+        "heartbeatFresh": true,
+        "capacity": "78.19GiB",
+        "available": "57.44GiB",
+        "usedSize": "2.515GiB",
+        "leaderCount": 29,
+        "regionCount": 81,
+        "uptime": "18m40.243474447s"
+      },
+      {
+        "storeId": 1,
+        "address": "tikv1:20160",
+        "container": "zhitu-tikv1",
+        "stateName": "Up",
+        "version": "7.5.0",
+        "heartbeatAgeSec": 5.7,
+        "heartbeatFresh": true,
+        "capacity": "78.19GiB",
+        "available": "57.44GiB",
+        "usedSize": "2.515GiB",
+        "leaderCount": 22,
+        "regionCount": 81,
+        "uptime": "16m10.742525491s"
+      }
+    ],
+    "upStoreCount": 3,
+    "raftSummary": {
+      "totalRegions": 81,
+      "leaderDistribution": {
+        "1": 22,
+        "11": 29,
+        "4": 30
+      },
+      "replicaDistribution": {
+        "1": 81,
+        "11": 81,
+        "4": 81
+      },
+      "leaderPeerChangedRegions": 0,
+      "leaderStoreChangedRegions": 0,
+      "regionsBelowQuorum": 0,
+      "minSurvivingVoters": 3,
+      "targetStoreId": null,
+      "targetReplicaCount": 0,
+      "targetLeaderCount": 0
+    },
+    "sampleRegions": [
+      {
+        "id": 497,
+        "leaderStoreId": 1,
+        "leaderPeerId": 498,
+        "voterStoreIds": [
+          1,
+          4,
+          11
+        ],
+        "voterPeerIds": [
+          498,
+          499,
+          500
+        ],
+        "voterCount": 3
+      },
+      {
+        "id": 501,
+        "leaderStoreId": 4,
+        "leaderPeerId": 503,
+        "voterStoreIds": [
+          1,
+          4,
+          11
+        ],
+        "voterPeerIds": [
+          502,
+          503,
+          504
+        ],
+        "voterCount": 3
+      },
+      {
+        "id": 401,
+        "leaderStoreId": 4,
+        "leaderPeerId": 403,
+        "voterStoreIds": [
+          1,
+          4,
+          11
+        ],
+        "voterPeerIds": [
+          402,
+          403,
+          404
+        ],
+        "voterCount": 3
+      },
+      {
+        "id": 329,
+        "leaderStoreId": 11,
+        "leaderPeerId": 332,
+        "voterStoreIds": [
+          1,
+          4,
+          11
+        ],
+        "voterPeerIds": [
+          330,
+          331,
+          332
+        ],
+        "voterCount": 3
+      },
+      {
+        "id": 337,
+        "leaderStoreId": 4,
+        "leaderPeerId": 339,
+        "voterStoreIds": [
+          1,
+          4,
+          11
+        ],
+        "voterPeerIds": [
+          338,
+          339,
+          340
+        ],
+        "voterCount": 3
+      },
+      {
+        "id": 377,
+        "leaderStoreId": 11,
+        "leaderPeerId": 380,
+        "voterStoreIds": [
+          1,
+          4,
+          11
+        ],
+        "voterPeerIds": [
+          378,
+          379,
+          380
+        ],
+        "voterCount": 3
+      }
+    ],
+    "nodeCounts": {
+      "tidb": 1,
+      "tikv": 3,
+      "tikvUp": 3,
+      "pd": 3,
+      "pdHealthy": 3
+    },
+    "clusterStatus": "HEALTHY",
+    "costMs": 26
+  },
+  "mongo": {
+    "reachable": true,
+    "rsName": "rs0",
+    "myState": 1,
+    "primary": "192.168.71.129:27019",
+    "primaryContainer": "zhitu-mongo3",
+    "memberCount": 3,
+    "healthyCount": 3,
+    "primaryCount": 1,
+    "secondaryCount": 2,
+    "majorityRequired": 2,
+    "faultTolerantCount": 1,
+    "rsStatus": "HEALTHY",
+    "members": [
+      {
+        "name": "192.168.71.129:27017",
+        "host": "192.168.71.129",
+        "port": "27017",
+        "container": "zhitu-mongo",
+        "stateStr": "SECONDARY",
+        "state": 2,
+        "health": 1.0,
+        "pingMs": 0,
+        "lagSec": 0.0,
+        "optimeAt": "2026-12-28 17:39:44.000",
+        "electionTimeAt": "-",
+        "configVersion": 1,
+        "isSelf": false
+      },
+      {
+        "name": "192.168.71.129:27018",
+        "host": "192.168.71.129",
+        "port": "27018",
+        "container": "zhitu-mongo2",
+        "stateStr": "SECONDARY",
+        "state": 2,
+        "health": 1.0,
+        "pingMs": 0,
+        "lagSec": 0.0,
+        "optimeAt": "2026-12-28 17:39:44.000",
+        "electionTimeAt": "-",
+        "configVersion": 1,
+        "isSelf": false
+      },
+      {
+        "name": "192.168.71.129:27019",
+        "host": "192.168.71.129",
+        "port": "27019",
+        "container": "zhitu-mongo3",
+        "stateStr": "PRIMARY",
+        "state": 1,
+        "health": 1.0,
+        "pingMs": null,
+        "lagSec": 0.0,
+        "optimeAt": "2026-12-28 17:39:44.000",
+        "electionTimeAt": "2026-12-28 17:24:12.000",
+        "configVersion": 1,
+        "isSelf": true
+      }
+    ],
+    "electionInfo": {
+      "helloPrimary": "192.168.71.129:27019",
+      "electionId": "7fffffff0000000000000004",
+      "setVersion": 1,
+      "topologyVersion": "Document{{processId=6b31f40bc4cbe1095dfdaaf4, counter=9}}",
+      "electionTimeoutMillis": 10000,
+      "electionCandidateMembers": null
+    },
+    "businessDocCounts": {
+      "chat_message": 1000004,
+      "ai_plan": 15
+    },
+    "costMs": 3
+  },
+  "containers": {
+    "zhitu-tidb": true,
+    "zhitu-tikv1": true,
+    "zhitu-tikv2": true,
+    "zhitu-tikv3": true,
+    "zhitu-pd1": true,
+    "zhitu-pd2": true,
+    "zhitu-pd3": true,
+    "zhitu-mongo": true,
+    "zhitu-mongo2": true,
+    "zhitu-mongo3": true
+  },
+  "drillProgress": {
+    "running": false,
+    "stage": "空闲",
+    "recentEvents": []
+  },
+  "protocolPrinciples": {
+    "raftTitle": "TiKV / Raft 复制、日志复制与多数派提交机制",
+    "raftPoints": [
+      "1. 分片多副本：TiKV 按 Region 切分数据，每个 Region 默认由 max-replicas=3 个 Voter 副本组成一个独立 Raft Group（可在上方 Region 副本样本中直接看到 3 个 store_id）。",
+      "2. Leader 日志复制：客户端写请求发往 Region Leader，Leader 先将操作追加到本地 Raft 日志，再并行复制日志给两个 Follower；只有当日志被多数派（3 副本中至少 2 个）持久化后，Leader 才提交并应用状态机，向客户端返回成功。",
+      "3. 多数派选举：Follower 在选举超时内未收到 Leader 心跳，会增加 term 并发起投票；一个节点必须获得包含自己在内的多数派（2 票）才能成为新 Leader。停止持有较多 Leader 的 TiKV 节点后，其上的 Region Leader 会在存活节点间重新选出，PD 的 /regions leader 字段可观察到真实迁移。",
+      "4. 为什么 3 副本只允许坏 1 个：多数派 quorum = floor(N/2)+1 = 2。若同时停 2 个 TiKV，剩余 1 个节点凑不够 2 票， Raft 为保证一致性宁可不可用（CP），绝不脑裂。因此本系统在演练前强制校验剩余 Up 节点数 >= 多数派。",
+      "5. 探针读写的短暂抖动来源：Region Leader 重选窗口内，发往旧 Leader 或涉及跨分片事务的请求可能遇到超时/重试，但已经确认成功的写入绝不会丢失（恢复后可逐条核对探针表）。"
+    ],
+    "mongoTitle": "MongoDB 副本集复制与 Primary 选举机制",
+    "mongoPoints": [
+      "1. oplog 复制：Primary 接收所有 w 写操作并写入 oplog，Secondary 异步拉取并回放 oplog；当客户端指定 writeConcern = majority 时，写入必须复制到包含 Primary 在内的多数派成员后才会返回成功确认。",
+      "2. 心跳与选举超时：成员间默认每 2 秒心跳一次，electionTimeoutMillis 默认 10000ms；Primary 被 docker kill 后，存活 Secondary 在超过选举超时窗口后发起选举。",
+      "3. 多数派投票：节点要当选 Primary 必须获得 votingMembers 多数派投票；本环境 electionTimeoutMillis 约 10s，所以停止 Primary 后通常需等待约 10~15 秒才能观察到新 PRIMARY（页面观察窗口默认不少于 22 秒以完整捕捉选举）。",
+      "4. 原主恢复：被恢复的容器重新启动后会作为 SECONDARY 重新加入 rs0，通过追平 oplog 保证数据一致，可再次通过 rs.stepDown() 或自然选举切回。"
+    ]
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "record" : {
+    "id" : 1,
+    "experiment_type" : "AI_DEGRADATION",
+    "experiment_name" : "AI 服务降级与恢复实验（HTTP_503）",
+    "target_container" : null,
+    "start_time" : "2026-12-28T17:19:52.123",
+    "end_time" : "2026-12-28T17:20:06.821",
+    "duration_ms" : 14698,
+    "status" : "SUCCESS",
+    "before_summary" : "AI 基线正常模式：LLM_HTTP_VERIFIED",
+    "data_verify_result" : "故障期间共探测 AI 15 次（成功 0、失败 15；超时 0、HTTP503 15、连接拒绝 0），规则规划兜底成功 5/5 周期，数据库查询成功 5/5 周期；ai_call_event 新增落库 38 条；恢复后业务表行数前后一致（60194=60194）。",
+    "recovery_result" : "AI 端点恢复后首次探测即返回真实 HTTP 200 与模型内容，完成自动恢复检测确认。",
+    "probe_total" : 15,
+    "probe_ok" : 0,
+    "probe_fail" : 15,
+    "mongo_log_id" : "6b3229c66832ac6348a7a444",
+    "created_by" : 3,
+    "created_at" : "2026-12-28T09:20:07.226",
+    "summary" : {
+      "probeTotal" : 15,
+      "probeOk" : 0,
+      "probeFail" : 15,
+      "timeoutSamples" : 0,
+      "recoveryMs" : 1,
+      "probeBefore" : {
+        "total" : 1,
+        "ok" : 1,
+        "fail" : 0
+      },
+      "probeDuring" : {
+        "total" : 15,
+        "ok" : 0,
+        "fail" : 15
+      },
+      "probeAfter" : {
+        "total" : 1,
+        "ok" : 1,
+        "fail" : 0
+      }
+    }
+  },
+  "detail" : {
+    "mongoId" : "6b3229c66832ac6348a7a444",
+    "recordId" : 1,
+    "experimentType" : "AI_DEGRADATION",
+    "experimentName" : "AI 服务降级与恢复实验（HTTP_503）",
+    "targetContainer" : null,
+    "status" : "SUCCESS",
+    "startTime" : "2026-12-28 17:19:52.123",
+    "endTime" : "2026-12-28 17:20:06.821",
+    "startTimeMs" : 1798449592123,
+    "endTimeMs" : 1798449606821,
+    "durationMs" : 14698,
+    "beforeState" : {
+      "capturedAt" : "2026-12-28 17:19:52.147",
+      "bizCountBefore" : 60194,
+      "aiPlanCountBefore" : 12,
+      "remoteHealth" : {
+        "reachable" : false,
+        "httpStatus" : null,
+        "note" : "探测失败：SocketTimeoutException - connect timed out"
+      },
+      "labProbe" : {
+        "latencyMs" : 7,
+        "httpStatus" : 200,
+        "ok" : true,
+        "timeoutHit" : false,
+        "errorType" : null,
+        "errorMessage" : null,
+        "replySnippet" : "{\"id\":\"chatcmpl-lab\",\"object\":\"chat.completion\",\"created\":1798449595,\"model\":\"lab-chat\",\"choices\":[{\"index\":0,\"message\":"
+      },
+      "mode" : "LLM_HTTP_VERIFIED",
+      "note" : "真实 HTTP 调用大模型兼容端点成功，响应含 [LAB-MOCK-AI] 标识"
+    },
+    "faultProcess" : {
+      "lastCycle" : {
+        "cycle" : 5,
+        "time" : "2026-12-28 17:20:04.532",
+        "attempts" : [ {
+          "time" : "2026-12-28 17:20:04.532",
+          "cycle" : 5,
+          "attemptNo" : 1,
+          "ok" : false,
+          "latencyMs" : 14,
+          "errorType" : "HTTP_503",
+          "errorMessage" : "服务端返回 HTTP 503"
+        }, {
+          "time" : "2026-12-28 17:20:04.532",
+          "cycle" : 5,
+          "attemptNo" : 2,
+          "ok" : false,
+          "latencyMs" : 1,
+          "errorType" : "HTTP_503",
+          "errorMessage" : "服务端返回 HTTP 503"
+        }, {
+          "time" : "2026-12-28 17:20:04.532",
+          "cycle" : 5,
+          "attemptNo" : 3,
+          "ok" : false,
+          "latencyMs" : 1,
+          "errorType" : "HTTP_503",
+          "errorMessage" : "服务端返回 HTTP 503"
+        } ],
+        "allFailed" : true,
+        "dbAccessible" : true,
+        "ruleFallbackOk" : true,
+        "ruleFallbackMode" : "OFFLINE_RULE"
+      },
+      "cycles" : 5,
+      "windowMs" : 11544,
+      "probeTotal" : 15,
+      "probeOk" : 0,
+      "probeFail" : 15,
+      "timeoutSamples" : 0,
+      "http503Samples" : 15,
+      "connectRefusedSamples" : 0,
+      "dbQuerySuccessCycles" : 5,
+      "dbCheckCycles" : 5,
+      "ruleFallbackSuccessCycles" : 5,
+      "rulePlanMode" : "OFFLINE_RULE",
+      "rulePlan" : {
+        "mode" : "OFFLINE_RULE",
+        "source" : "TiDB study_plan + learning_behavior_event 实时聚合规则引擎",
+        "generatedAt" : "2026-12-28 17:20:04.562",
+        "items" : [ {
+          "seq" : 1,
+          "task" : "下调本周任务量 30% 并优先补齐未完成计划（当前完成率 50.1%）",
+          "estimatedMinutes" : 60
+        }, {
+          "seq" : 2,
+          "task" : "针对薄弱课程安排 2 个 45 分钟专项时段并完成 1 组章节测验",
+          "estimatedMinutes" : 90
+        }, {
+          "seq" : 3,
+          "task" : "复盘本周错题与学习事件上下文，整理 1 篇项目/技术总结沉淀到成长档案",
+          "estimatedMinutes" : 45
+        }, {
+          "seq" : 4,
+          "task" : "查看竞赛中心对口赛事，将备赛里程碑纳入下周计划",
+          "estimatedMinutes" : 40
+        } ],
+        "planCompletionRate" : 50.1,
+        "summary" : "AI 不可用期间由规则引擎基于 TiDB 实时统计生成基础学习规划（未调用大模型）。"
+      },
+      "productionFallbackSample" : "耗时 29ms，返回内容前 90 字：关于「请给出一条本周学习建议」，可以从这几个角度入手：\n\n1. **先明确目标**：你希望解决的具体问题是什么，期望达到什么结果\n2. **拆解路径**：把大目标拆成阶段性的小任务...",
+      "attemptRecords" : [ {
+        "time" : "2026-12-28 17:19:55.264",
+        "cycle" : 1,
+        "attemptNo" : 1,
+        "ok" : false,
+        "latencyMs" : 1,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:19:55.264",
+        "cycle" : 1,
+        "attemptNo" : 2,
+        "ok" : false,
+        "latencyMs" : 2,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:19:55.264",
+        "cycle" : 1,
+        "attemptNo" : 3,
+        "ok" : false,
+        "latencyMs" : 2,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:19:57.781",
+        "cycle" : 2,
+        "attemptNo" : 1,
+        "ok" : false,
+        "latencyMs" : 4,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:19:57.781",
+        "cycle" : 2,
+        "attemptNo" : 2,
+        "ok" : false,
+        "latencyMs" : 1,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:19:57.781",
+        "cycle" : 2,
+        "attemptNo" : 3,
+        "ok" : false,
+        "latencyMs" : 1,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:20:00.027",
+        "cycle" : 3,
+        "attemptNo" : 1,
+        "ok" : false,
+        "latencyMs" : 2,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:20:00.027",
+        "cycle" : 3,
+        "attemptNo" : 2,
+        "ok" : false,
+        "latencyMs" : 2,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:20:00.027",
+        "cycle" : 3,
+        "attemptNo" : 3,
+        "ok" : false,
+        "latencyMs" : 2,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:20:02.289",
+        "cycle" : 4,
+        "attemptNo" : 1,
+        "ok" : false,
+        "latencyMs" : 1,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:20:02.289",
+        "cycle" : 4,
+        "attemptNo" : 2,
+        "ok" : false,
+        "latencyMs" : 1,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:20:02.289",
+        "cycle" : 4,
+        "attemptNo" : 3,
+        "ok" : false,
+        "latencyMs" : 0,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:20:04.532",
+        "cycle" : 5,
+        "attemptNo" : 1,
+        "ok" : false,
+        "latencyMs" : 14,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:20:04.532",
+        "cycle" : 5,
+        "attemptNo" : 2,
+        "ok" : false,
+        "latencyMs" : 1,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      }, {
+        "time" : "2026-12-28 17:20:04.532",
+        "cycle" : 5,
+        "attemptNo" : 3,
+        "ok" : false,
+        "latencyMs" : 1,
+        "errorType" : "HTTP_503",
+        "errorMessage" : "服务端返回 HTTP 503"
+      } ]
+    },
+    "afterState" : {
+      "capturedAt" : "2026-12-28 17:20:06.813",
+      "mode" : "RECOVERED_LLM_HTTP",
+      "probe" : {
+        "latencyMs" : 1,
+        "httpStatus" : 200,
+        "ok" : true,
+        "timeoutHit" : false,
+        "errorType" : null,
+        "errorMessage" : null,
+        "replySnippet" : "{\"id\":\"chatcmpl-lab\",\"object\":\"chat.completion\",\"created\":1798449606,\"model\":\"lab-chat\",\"choices\":[{\"index\":0,\"message\":"
+      },
+      "recoveryMs" : 1,
+      "telemetry" : {
+        "attemptCount" : 30,
+        "failureCount" : 30,
+        "timeoutCount" : 0,
+        "fallbackCount" : 6,
+        "recoveryCount" : 1,
+        "lastFailureTime" : "2026-12-28 17:20:04.588",
+        "lastError" : "503 Service Unavailable: \"{\"error\":{\"message\":\"Simulated AI upstream unavailable (503)\",\"type\":\"server_error\"}}\"",
+        "configuredTimeoutMs" : 60000,
+        "configuredMaxRetries" : 2
+      }
+    },
+    "dataValidation" : {
+      "bizCountBefore" : 60194,
+      "bizCountAfter" : 60194,
+      "bizUnchanged" : true,
+      "aiPlanBefore" : 12,
+      "aiPlanAfter" : 12,
+      "aiPlanNoLoss" : true,
+      "aiCallEventRowsPersisted" : 38,
+      "rulePlanGeneratedDuringOutage" : true,
+      "dbAccessibleDuringOutage" : true,
+      "conclusion" : "故障期间共探测 AI 15 次（成功 0、失败 15；超时 0、HTTP503 15、连接拒绝 0），规则规划兜底成功 5/5 周期，数据库查询成功 5/5 周期；ai_call_event 新增落库 38 条；恢复后业务表行数前后一致（60194=60194）。"
+    },
+    "recoveryResult" : {
+      "recovered" : true,
+      "recoveryMs" : 1,
+      "recoveryProbeCount" : 1,
+      "postRecoveryProbe" : {
+        "latencyMs" : 1,
+        "httpStatus" : 200,
+        "ok" : true,
+        "timeoutHit" : false,
+        "errorType" : null,
+        "errorMessage" : null,
+        "replySnippet" : "{\"id\":\"chatcmpl-lab\",\"object\":\"chat.completion\",\"created\":1798449606,\"model\":\"lab-chat\",\"choices\":[{\"index\":0,\"message\":"
+      },
+      "conclusion" : "AI 端点恢复后首次探测即返回真实 HTTP 200 与模型内容，完成自动恢复检测确认。"
+    },
+    "logs" : [ "[2026-12-28 17:19:52.147] 内置实验端点已启动：http://127.0.0.1:65516/v1（OpenAI Chat Completions 兼容，真实 HTTP 调用）", "[2026-12-28 17:19:55.264] 阶段A 正常：实验端点 HTTP 探测 ok=true，耗时 7ms，业务表行数=60194", "[2026-12-28 17:19:55.264] >>> 注入 AI 故障模式：HTTP_503，持续观测窗口 10 秒", "[2026-12-28 17:19:55.580] 阶段B 周期1：AI 尝试 3 次失败=true；数据库可用=true；规则规划兜底=true", "[2026-12-28 17:19:57.824] 阶段B 周期2：AI 尝试 3 次失败=true；数据库可用=true；规则规划兜底=true", "[2026-12-28 17:20:00.078] 阶段B 周期3：AI 尝试 3 次失败=true；数据库可用=true；规则规划兜底=true", "[2026-12-28 17:20:02.320] 阶段B 周期4：AI 尝试 3 次失败=true；数据库可用=true；规则规划兜底=true", "[2026-12-28 17:20:04.594] 阶段B 周期5：AI 尝试 3 次失败=true；数据库可用=true；规则规划兜底=true", "[2026-12-28 17:20:06.808] >>> 恢复 AI 实验端点（mode=NORMAL），开始轮询恢复检测", "[2026-12-28 17:20:06.813] 阶段C 恢复：探测确认恢复=true，恢复耗时 1ms（探测 1 次）" ],
+    "createdAt" : 1798449606841
+  },
+  "crossDbLink" : {
+    "tidbTable" : "fault_experiment_record",
+    "tidbPrimaryKey" : 1,
+    "mongoCollection" : "fault_experiment_log",
+    "mongoObjectId" : "6b3229c66832ac6348a7a444",
+    "mongoRecordIdField" : 1,
+    "joinDescription" : "通过 TiDB.mongo_log_id = Mongo._id 及 Mongo.recordId = TiDB.id 双向关联：TiDB 存实验检索与摘要元数据，Mongo 存故障前/中/后完整状态快照、选举时间线与详细日志。"
+  }
+}

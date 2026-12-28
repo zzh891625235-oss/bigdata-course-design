@@ -22,6 +22,7 @@
       <el-tag v-if="cost.cacheHit" size="small" type="success">缓存命中 · 接口耗时 {{ cost.totalBackendMs }} ms</el-tag>
       <el-tag v-else size="small" type="warning">TiDB 并行 OLAP 计算 {{ cost.parallelWallMs }} ms · 总耗时 {{ cost.totalBackendMs }} ms</el-tag>
       <span class="status-note">点击「课程热力图」色块可直接联动筛选下方全部分析</span>
+      <router-link to="/home/behavior" style="font-size:12px;color:var(--el-color-primary);text-decoration:none">TiDB 百万级 7 类行为统计与热点 Key 倾斜分析 →</router-link>
     </div>
 
     <!-- KPI 指标 -->

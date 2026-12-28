@@ -1,0 +1,260 @@
+{
+  "record" : {
+    "id" : 2,
+    "experiment_type" : "AI_DEGRADATION",
+    "experiment_name" : "AI 服务降级与恢复实验（TIMEOUT）",
+    "target_container" : null,
+    "start_time" : "2026-12-28T17:20:13.586",
+    "end_time" : "2026-12-28T17:20:30.252",
+    "duration_ms" : 16666,
+    "status" : "SUCCESS",
+    "before_summary" : "AI 基线正常模式：LLM_HTTP_VERIFIED",
+    "data_verify_result" : "故障期间共探测 AI 6 次（成功 0、失败 6；超时 6、HTTP503 0、连接拒绝 0），规则规划兜底成功 2/2 周期，数据库查询成功 2/2 周期；ai_call_event 新增落库 9 条；恢复后业务表行数前后一致（60194=60194）。",
+    "recovery_result" : "AI 端点恢复后首次探测即返回真实 HTTP 200 与模型内容，完成自动恢复检测确认。",
+    "probe_total" : 6,
+    "probe_ok" : 0,
+    "probe_fail" : 6,
+    "mongo_log_id" : "6b3229de6832ac6348a7a445",
+    "created_by" : 3,
+    "created_at" : "2026-12-28T09:20:30.655",
+    "summary" : {
+      "probeTotal" : 6,
+      "probeOk" : 0,
+      "probeFail" : 6,
+      "timeoutSamples" : 6,
+      "recoveryMs" : 2,
+      "probeBefore" : {
+        "total" : 1,
+        "ok" : 1,
+        "fail" : 0
+      },
+      "probeDuring" : {
+        "total" : 6,
+        "ok" : 0,
+        "fail" : 6
+      },
+      "probeAfter" : {
+        "total" : 1,
+        "ok" : 1,
+        "fail" : 0
+      }
+    }
+  },
+  "detail" : {
+    "mongoId" : "6b3229de6832ac6348a7a445",
+    "recordId" : 2,
+    "experimentType" : "AI_DEGRADATION",
+    "experimentName" : "AI 服务降级与恢复实验（TIMEOUT）",
+    "targetContainer" : null,
+    "status" : "SUCCESS",
+    "startTime" : "2026-12-28 17:20:13.586",
+    "endTime" : "2026-12-28 17:20:30.252",
+    "startTimeMs" : 1798449613586,
+    "endTimeMs" : 1798449630252,
+    "durationMs" : 16666,
+    "beforeState" : {
+      "capturedAt" : "2026-12-28 17:20:13.591",
+      "bizCountBefore" : 60194,
+      "aiPlanCountBefore" : 12,
+      "remoteHealth" : {
+        "httpStatus" : 401,
+        "reachable" : true,
+        "note" : "服务端口可达，HTTP 状态码 401（未配置有效 API Key）"
+      },
+      "labProbe" : {
+        "latencyMs" : 4,
+        "httpStatus" : 200,
+        "ok" : true,
+        "timeoutHit" : false,
+        "errorType" : null,
+        "errorMessage" : null,
+        "replySnippet" : "{\"id\":\"chatcmpl-lab\",\"object\":\"chat.completion\",\"created\":1798449613,\"model\":\"lab-chat\",\"choices\":[{\"index\":0,\"message\":"
+      },
+      "mode" : "LLM_HTTP_VERIFIED",
+      "note" : "真实 HTTP 调用大模型兼容端点成功，响应含 [LAB-MOCK-AI] 标识"
+    },
+    "faultProcess" : {
+      "lastCycle" : {
+        "cycle" : 2,
+        "time" : "2026-12-28 17:20:22.000",
+        "attempts" : [ {
+          "time" : "2026-12-28 17:20:22.000",
+          "cycle" : 2,
+          "attemptNo" : 1,
+          "ok" : false,
+          "latencyMs" : 2012,
+          "errorType" : "TIMEOUT",
+          "errorMessage" : "SocketTimeoutException: Read timed out"
+        }, {
+          "time" : "2026-12-28 17:20:22.000",
+          "cycle" : 2,
+          "attemptNo" : 2,
+          "ok" : false,
+          "latencyMs" : 2004,
+          "errorType" : "TIMEOUT",
+          "errorMessage" : "SocketTimeoutException: Read timed out"
+        }, {
+          "time" : "2026-12-28 17:20:22.000",
+          "cycle" : 2,
+          "attemptNo" : 3,
+          "ok" : false,
+          "latencyMs" : 2004,
+          "errorType" : "TIMEOUT",
+          "errorMessage" : "SocketTimeoutException: Read timed out"
+        } ],
+        "allFailed" : true,
+        "dbAccessible" : true,
+        "ruleFallbackOk" : true,
+        "ruleFallbackMode" : "OFFLINE_RULE"
+      },
+      "cycles" : 2,
+      "windowMs" : 16486,
+      "probeTotal" : 6,
+      "probeOk" : 0,
+      "probeFail" : 6,
+      "timeoutSamples" : 6,
+      "http503Samples" : 0,
+      "connectRefusedSamples" : 0,
+      "dbQuerySuccessCycles" : 2,
+      "dbCheckCycles" : 2,
+      "ruleFallbackSuccessCycles" : 2,
+      "rulePlanMode" : "OFFLINE_RULE",
+      "rulePlan" : {
+        "mode" : "OFFLINE_RULE",
+        "source" : "TiDB study_plan + learning_behavior_event 实时聚合规则引擎",
+        "generatedAt" : "2026-12-28 17:20:28.035",
+        "items" : [ {
+          "seq" : 1,
+          "task" : "下调本周任务量 30% 并优先补齐未完成计划（当前完成率 50.1%）",
+          "estimatedMinutes" : 60
+        }, {
+          "seq" : 2,
+          "task" : "针对薄弱课程安排 2 个 45 分钟专项时段并完成 1 组章节测验",
+          "estimatedMinutes" : 90
+        }, {
+          "seq" : 3,
+          "task" : "复盘本周错题与学习事件上下文，整理 1 篇项目/技术总结沉淀到成长档案",
+          "estimatedMinutes" : 45
+        }, {
+          "seq" : 4,
+          "task" : "查看竞赛中心对口赛事，将备赛里程碑纳入下周计划",
+          "estimatedMinutes" : 40
+        } ],
+        "planCompletionRate" : 50.1,
+        "summary" : "AI 不可用期间由规则引擎基于 TiDB 实时统计生成基础学习规划（未调用大模型）。"
+      },
+      "productionFallbackSample" : null,
+      "attemptRecords" : [ {
+        "time" : "2026-12-28 17:20:13.755",
+        "cycle" : 1,
+        "attemptNo" : 1,
+        "ok" : false,
+        "latencyMs" : 2006,
+        "errorType" : "TIMEOUT",
+        "errorMessage" : "SocketTimeoutException: Read timed out"
+      }, {
+        "time" : "2026-12-28 17:20:13.755",
+        "cycle" : 1,
+        "attemptNo" : 2,
+        "ok" : false,
+        "latencyMs" : 2006,
+        "errorType" : "TIMEOUT",
+        "errorMessage" : "SocketTimeoutException: Read timed out"
+      }, {
+        "time" : "2026-12-28 17:20:13.755",
+        "cycle" : 1,
+        "attemptNo" : 3,
+        "ok" : false,
+        "latencyMs" : 2002,
+        "errorType" : "TIMEOUT",
+        "errorMessage" : "SocketTimeoutException: Read timed out"
+      }, {
+        "time" : "2026-12-28 17:20:22.000",
+        "cycle" : 2,
+        "attemptNo" : 1,
+        "ok" : false,
+        "latencyMs" : 2012,
+        "errorType" : "TIMEOUT",
+        "errorMessage" : "SocketTimeoutException: Read timed out"
+      }, {
+        "time" : "2026-12-28 17:20:22.000",
+        "cycle" : 2,
+        "attemptNo" : 2,
+        "ok" : false,
+        "latencyMs" : 2004,
+        "errorType" : "TIMEOUT",
+        "errorMessage" : "SocketTimeoutException: Read timed out"
+      }, {
+        "time" : "2026-12-28 17:20:22.000",
+        "cycle" : 2,
+        "attemptNo" : 3,
+        "ok" : false,
+        "latencyMs" : 2004,
+        "errorType" : "TIMEOUT",
+        "errorMessage" : "SocketTimeoutException: Read timed out"
+      } ]
+    },
+    "afterState" : {
+      "capturedAt" : "2026-12-28 17:20:30.246",
+      "mode" : "RECOVERED_LLM_HTTP",
+      "probe" : {
+        "latencyMs" : 2,
+        "httpStatus" : 200,
+        "ok" : true,
+        "timeoutHit" : false,
+        "errorType" : null,
+        "errorMessage" : null,
+        "replySnippet" : "{\"id\":\"chatcmpl-lab\",\"object\":\"chat.completion\",\"created\":1798449630,\"model\":\"lab-chat\",\"choices\":[{\"index\":0,\"message\":"
+      },
+      "recoveryMs" : 2,
+      "telemetry" : {
+        "attemptCount" : 36,
+        "failureCount" : 36,
+        "timeoutCount" : 0,
+        "fallbackCount" : 7,
+        "recoveryCount" : 2,
+        "lastFailureTime" : "2026-12-28 17:20:28.028",
+        "lastError" : "超时(60000ms): SocketTimeoutException: Read timed out",
+        "configuredTimeoutMs" : 60000,
+        "configuredMaxRetries" : 2
+      }
+    },
+    "dataValidation" : {
+      "bizCountBefore" : 60194,
+      "bizCountAfter" : 60194,
+      "bizUnchanged" : true,
+      "aiPlanBefore" : 12,
+      "aiPlanAfter" : 12,
+      "aiPlanNoLoss" : true,
+      "aiCallEventRowsPersisted" : 9,
+      "rulePlanGeneratedDuringOutage" : true,
+      "dbAccessibleDuringOutage" : true,
+      "conclusion" : "故障期间共探测 AI 6 次（成功 0、失败 6；超时 6、HTTP503 0、连接拒绝 0），规则规划兜底成功 2/2 周期，数据库查询成功 2/2 周期；ai_call_event 新增落库 9 条；恢复后业务表行数前后一致（60194=60194）。"
+    },
+    "recoveryResult" : {
+      "recovered" : true,
+      "recoveryMs" : 2,
+      "recoveryProbeCount" : 1,
+      "postRecoveryProbe" : {
+        "latencyMs" : 2,
+        "httpStatus" : 200,
+        "ok" : true,
+        "timeoutHit" : false,
+        "errorType" : null,
+        "errorMessage" : null,
+        "replySnippet" : "{\"id\":\"chatcmpl-lab\",\"object\":\"chat.completion\",\"created\":1798449630,\"model\":\"lab-chat\",\"choices\":[{\"index\":0,\"message\":"
+      },
+      "conclusion" : "AI 端点恢复后首次探测即返回真实 HTTP 200 与模型内容，完成自动恢复检测确认。"
+    },
+    "logs" : [ "[2026-12-28 17:20:13.591] 内置实验端点已启动：http://127.0.0.1:49188/v1（OpenAI Chat Completions 兼容，真实 HTTP 调用）", "[2026-12-28 17:20:13.755] 阶段A 正常：实验端点 HTTP 探测 ok=true，耗时 4ms，业务表行数=60194", "[2026-12-28 17:20:13.755] >>> 注入 AI 故障模式：TIMEOUT，持续观测窗口 10 秒", "[2026-12-28 17:20:19.791] 阶段B 周期1：AI 尝试 3 次失败=true；数据库可用=true；规则规划兜底=true", "[2026-12-28 17:20:28.036] 阶段B 周期2：AI 尝试 3 次失败=true；数据库可用=true；规则规划兜底=true", "[2026-12-28 17:20:30.241] >>> 恢复 AI 实验端点（mode=NORMAL），开始轮询恢复检测", "[2026-12-28 17:20:30.246] 阶段C 恢复：探测确认恢复=true，恢复耗时 2ms（探测 1 次）" ],
+    "createdAt" : 1798449630264
+  },
+  "crossDbLink" : {
+    "tidbTable" : "fault_experiment_record",
+    "tidbPrimaryKey" : 2,
+    "mongoCollection" : "fault_experiment_log",
+    "mongoObjectId" : "6b3229de6832ac6348a7a445",
+    "mongoRecordIdField" : 2,
+    "joinDescription" : "通过 TiDB.mongo_log_id = Mongo._id 及 Mongo.recordId = TiDB.id 双向关联：TiDB 存实验检索与摘要元数据，Mongo 存故障前/中/后完整状态快照、选举时间线与详细日志。"
+  }
+}

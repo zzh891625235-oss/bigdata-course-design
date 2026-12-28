@@ -49,6 +49,10 @@ public class OfflineComposer {
         sb.append(leadSentence(question, data)).append("\n\n");
 
         List<String> sections = new ArrayList<>();
+        String crossDb = renderCrossDb(data.get("get_cross_db_insight"));
+        if (crossDb != null) {
+            sections.add("### 跨库联合查询结果（TiDB + MongoDB）\n" + crossDb);
+        }
         String profile = renderProfile(data.get("get_student_profile"));
         if (profile != null) {
             sections.add("### 先看清你现在的位置\n" + profile);
@@ -110,6 +114,9 @@ public class OfflineComposer {
                     ? "结合你填写的档案（" + appendNonEmpty(major, grade, "·") + "），"
                     : "结合你填写的档案，";
         }
+        if (data.containsKey("get_cross_db_insight")) {
+            return who + "我刚刚同时查了 TiDB 的结构化学习数据与 MongoDB 的规划/上下文文档，下面是跨库核对后的结果。";
+        }
         if (data.containsKey("find_competitions")) {
             return who + "我从平台竞赛库里筛出了与你的专业真正对口的赛事，下面每一场都能点进官网核实。";
         }
@@ -129,6 +136,50 @@ public class OfflineComposer {
             return who + "这个问题在资料库里有现成的方法论，我把要点摘出来了。";
         }
         return "我按你档案里的情况整理了一下，下面是可以直接执行的建议。";
+    }
+
+    private String renderCrossDb(JsonNode n) {
+        if (n == null) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder();
+        JsonNode tidb = n.path("tidb");
+        JsonNode mongo = n.path("mongodb");
+        if (tidb.path("available").asBoolean(false)) {
+            JsonNode ev = tidb.path("behaviorWindow");
+            sb.append("- 【TiDB · 行为事件表】窗口内学习行为 ").append(ev.path("totalEvents").asLong(0))
+              .append(" 次，累计学习 ").append(String.format(Locale.ROOT, "%.1f", ev.path("totalDurationSec").asDouble(0) / 60.0))
+              .append(" 分钟，活跃天数 ").append(ev.path("activeDays").asInt(0)).append(" 天（窗口截止 ")
+              .append(ev.path("windowEnd").asText("-")).append("）\n");
+            sb.append("- 【TiDB · 计划与成长表】日计划任务 ").append(tidb.path("studyPlanDaily").path("planCompleted").asLong(0))
+              .append("/").append(tidb.path("studyPlanDaily").path("planTotal").asLong(0))
+              .append(" 已完成；成长记录 ").append(tidb.path("growthRecordTotal").asLong(0)).append(" 条（TiDB 查询耗时 ")
+              .append(tidb.path("queryCostMs").asLong(0)).append(" ms）\n");
+        } else {
+            sb.append("- 【TiDB】本次读取不可用：").append(tidb.path("error").asText("未知原因")).append('\n');
+        }
+        if (mongo.path("available").asBoolean(false)) {
+            sb.append("- 【MongoDB · ai_plan 集合】历史 AI 规划文档 ").append(mongo.path("aiPlanCount").asLong(0))
+              .append(" 份，历史对话 ").append(mongo.path("chatMessageCount").asLong(0))
+              .append(" 条，简历文档 ").append(mongo.path("resumeCount").asLong(0))
+              .append(" 份，成长快照 ").append(mongo.path("growthArchiveCount").asLong(0)).append(" 份（Mongo 查询耗时 ")
+              .append(mongo.path("queryCostMs").asLong(0)).append(" ms）\n");
+            JsonNode plans = mongo.path("latestAiPlans");
+            if (plans.isArray()) {
+                for (JsonNode p : plans) {
+                    if (p.path("executionRate").isNumber()) {
+                        sb.append("- 【MongoDB · 执行反馈】最近 ").append(p.path("planType").asText(""))
+                          .append(" 计划 v").append(p.path("version").asInt(0))
+                          .append(" 自报执行率 ").append(p.path("executionRate").asInt()).append("%\n");
+                        break;
+                    }
+                }
+            }
+        } else {
+            sb.append("- 【MongoDB】本次读取不可用：").append(mongo.path("error").asText("未知原因")).append('\n');
+        }
+        sb.append("- 跨库关联方式：").append(n.path("crossDbSummary").path("joinKey").asText("user_id = userId"));
+        return sb.toString();
     }
 
     private String renderProfile(JsonNode n) {

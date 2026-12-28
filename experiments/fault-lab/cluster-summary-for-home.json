@@ -1,0 +1,41 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "collectedAt": "2026-12-28 17:39:44.382",
+    "tidb": {
+      "clusterStatus": "HEALTHY",
+      "version": "8.0.11-TiDB-v7.5.1",
+      "reachable": true,
+      "nodeCounts": {
+        "tidb": 1,
+        "tikv": 3,
+        "tikvUp": 3,
+        "pd": 3,
+        "pdHealthy": 3
+      },
+      "maxReplicas": 3,
+      "regionCount": 81
+    },
+    "mongo": {
+      "rsName": "rs0",
+      "rsStatus": "HEALTHY",
+      "primary": "192.168.71.129:27019",
+      "primaryCount": 1,
+      "secondaryCount": 2
+    },
+    "metrics": {
+      "behaviorEvents": 1000000,
+      "studentProfiles": 100001,
+      "growthRecords": 1000003,
+      "storageBenchRecords": 5,
+      "faultExperiments": 4,
+      "mongoAiPlans": 15,
+      "mongoChatMessages": 1000004,
+      "mongoResumes": 6,
+      "mongoGrowthArchives": 6,
+      "mongoFaultLogs": 4
+    },
+    "costMs": 922
+  }
+}

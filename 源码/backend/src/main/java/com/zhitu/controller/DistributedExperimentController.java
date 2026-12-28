@@ -49,6 +49,11 @@ public class DistributedExperimentController {
         return Result.success(labService.overview());
     }
 
+    @GetMapping("/summary")
+    public Result<Map<String, Object>> summary() {
+        return Result.success(labService.clusterSummary());
+    }
+
     @GetMapping("/tidb-cluster")
     public Result<Map<String, Object>> tidbCluster() {
         return Result.success(labService.buildTidbCluster());

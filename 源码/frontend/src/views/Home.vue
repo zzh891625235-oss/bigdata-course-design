@@ -36,6 +36,33 @@
       <div class="st" v-for="s in stats" :key="s.label"><div class="st-ic" :style="{background:s.bg,color:s.color}"><el-icon :size="15"><component :is="s.icon"/></el-icon></div><div><span class="st-v">{{ s.value }}</span><span class="st-l">{{ s.label }}</span></div></div>
     </div>
 
+    <!-- 课设要求：首页展示真实数据库运行状态与核心数据指标（TiDB 分布式集群 + MongoDB 副本集） -->
+    <section class="db-card">
+      <div class="db-head">
+        <div class="db-title">数据库运行状态与核心数据指标
+          <span class="db-sub">TiDB v7.5 分布式集群 · MongoDB {{ dbSummary?.mongo?.rsName || 'rs0' }} 三节点副本集（实时查询）</span>
+        </div>
+        <div class="db-actions">
+          <el-tag size="small" :type="dbSummary?.tidb?.clusterStatus === 'HEALTHY' ? 'success' : 'info'" effect="dark">
+            TiDB 集群 {{ dbSummary?.tidb?.clusterStatus || '加载中' }}
+          </el-tag>
+          <el-tag size="small" :type="dbSummary?.mongo?.rsStatus === 'HEALTHY' ? 'success' : 'info'" effect="dark">
+            Mongo {{ dbSummary?.mongo?.rsStatus || '加载中' }}
+          </el-tag>
+          <el-button size="small" text type="primary" @click="$router.push('/home/distributed')">进入分布式监控 →</el-button>
+        </div>
+      </div>
+      <div class="db-grid">
+        <div class="db-item"><span>学习行为事件（TiDB）</span><b>{{ fmtDbNum(dbSummary?.metrics?.behaviorEvents) }}</b><small>结构化事件主表</small></div>
+        <div class="db-item"><span>TiKV / PD 在线节点</span><b>{{ dbSummary?.tidb?.nodeCounts ? (dbSummary.tidb.nodeCounts.tikvUp + '/' + dbSummary.tidb.nodeCounts.tikv) : '-' }} · {{ dbSummary?.tidb?.nodeCounts ? (dbSummary.tidb.nodeCounts.pdHealthy + '/' + dbSummary.tidb.nodeCounts.pd) : '-' }}</b><small>Raft 副本因子 {{ dbSummary?.tidb?.maxReplicas || 3 }} · Region {{ dbSummary?.tidb?.regionCount ?? '-' }}</small></div>
+        <div class="db-item"><span>Mongo 当前主节点</span><b class="mono">{{ shortPrimaryHost(dbSummary?.mongo?.primary) }}</b><small>{{ dbSummary?.mongo?.primaryCount ?? '-' }}P / {{ dbSummary?.mongo?.secondaryCount ?? '-' }}S · 端口 {{ shortPrimaryPort(dbSummary?.mongo?.primary) }}</small></div>
+        <div class="db-item"><span>Mongo 规划 / 对话数</span><b>{{ fmtDbNum(dbSummary?.metrics?.mongoAiPlans) }} / {{ fmtDbNum(dbSummary?.metrics?.mongoChatMessages) }}</b><small>ai_plan / chat_message</small></div>
+        <div class="db-item"><span>成长快照 / 简历数</span><b>{{ fmtDbNum(dbSummary?.metrics?.mongoGrowthArchives) }} / {{ fmtDbNum(dbSummary?.metrics?.mongoResumes) }}</b><small>growth_archive / resume</small></div>
+        <div class="db-item"><span>压测 / 实验记录</span><b>{{ fmtDbNum(dbSummary?.metrics?.storageBenchRecords) }} / {{ fmtDbNum(dbSummary?.metrics?.faultExperiments) }}</b><small>TiDB 压测与实验归档表</small></div>
+      </div>
+      <div class="db-foot">采集时间 {{ dbSummary?.collectedAt || '-' }} · 接口耗时 {{ dbSummary?.costMs ?? '-' }}ms · 点击上方按钮可查看 TiKV Store、Region Leader 与副本集选举监控</div>
+    </section>
+
     <div class="grid" v-if="profile">
       <div class="col">
         <el-card shadow="never"><template #header><span class="ct">AI学生画像</span></template>
@@ -59,9 +86,13 @@
 </template>
 
 <script setup>
-import { ref,computed,onMounted,onUnmounted,nextTick,watch } from 'vue'; import { useRouter } from 'vue-router'; import { ElMessage } from 'element-plus'; import { useUserStore } from '../stores/user'; import { Medal,Reading,TrophyBase,Timer,InfoFilled } from '@element-plus/icons-vue'; import * as echarts from 'echarts/core'; import { RadarChart } from 'echarts/charts'; import { RadarComponent,TooltipComponent } from 'echarts/components'; import { CanvasRenderer } from 'echarts/renderers'; import { getProfileApi,getPortraitApi } from '../api/profile'; import { getPlanApi,generatePlanApi } from '../api/plan'; import { getStudyPlanApi } from '../api/studyplan'; import { getAiStatusApi } from '../api/ai'
+import { ref,computed,onMounted,onUnmounted,nextTick,watch } from 'vue'; import { useRouter } from 'vue-router'; import { ElMessage } from 'element-plus'; import { useUserStore } from '../stores/user'; import { Medal,Reading,TrophyBase,Timer,InfoFilled } from '@element-plus/icons-vue'; import * as echarts from 'echarts/core'; import { RadarChart } from 'echarts/charts'; import { RadarComponent,TooltipComponent } from 'echarts/components'; import { CanvasRenderer } from 'echarts/renderers'; import { getProfileApi,getPortraitApi } from '../api/profile'; import { getPlanApi,generatePlanApi } from '../api/plan'; import { getStudyPlanApi } from '../api/studyplan'; import { getAiStatusApi } from '../api/ai'; import { getDistSummaryApi } from '../api/distributed'
 // 按需注册 ECharts 模块，避免把整个 echarts（约 1MB）打进首屏包
 echarts.use([RadarChart,RadarComponent,TooltipComponent,CanvasRenderer])
+const dbSummary=ref(null)
+function fmtDbNum(n){return n===null||n===undefined||n<0?'-':Number(n).toLocaleString()}
+function shortPrimaryHost(p){const s=p?String(p).replace(/^.*\//,''):'-';return s.includes(':')?s.split(':')[0]:s}
+function shortPrimaryPort(p){const s=p?String(p):'';return s.includes(':')?s.split(':')[1]:'-'}
 const userStore=useUserStore(); const router=useRouter(); const radarChart=ref(null); const profile=ref(null); const profileLoaded=ref(false); const portrait=ref(null); const hasPlan=ref(false); const hasRecords=ref(false); const aiConfigured=ref(null); let chartInstance=null
 const majorName=computed(()=>profile.value?.majorName||'')
 const overall=computed(()=>{const s=portrait.value?.scores;if(!s)return 0;const v=[s.programming,s.algorithm,s.project,s.competition,s.ai,s.english].filter(x=>x>0);return v.length?Math.round(v.reduce((a,b)=>a+b)/v.length):0})
@@ -87,7 +118,7 @@ async function handleLoopAction(){
 }
 const stats=computed(()=>[{icon:Medal,value:overall.value+'分',label:'综合能力',bg:'rgba(139,195,74,.12)',color:'#8BC34A'},{icon:Reading,value:'12门',label:'推荐课程',bg:'rgba(102,187,106,.08)',color:'#66BB6A'},{icon:TrophyBase,value:'6个',label:'推荐竞赛',bg:'rgba(168,85,247,.12)',color:'#A855F7'},{icon:Timer,value:loopPercent.value+'%',label:'闭环完成',bg:'rgba(239,83,80,.08)',color:'#EF5350'}])
 const quicks=[{icon:'🎯',label:'四年规划',to:'/home/plan'},{icon:'📖',label:'知识地图',to:'/home/courses'},{icon:'🏆',label:'竞赛报名',to:'/home/competitions?register=1'},{icon:'🤖',label:'AI助手',to:'/home/assistant'},{icon:'📊',label:'学习打卡',to:'/home/growth'},{icon:'📄',label:'AI简历',to:'/home/resume'}]
-onMounted(async()=>{try{profile.value=(await getProfileApi()).data||null}catch(e){}finally{profileLoaded.value=true}try{portrait.value=(await getPortraitApi()).data||null}catch(e){}try{hasPlan.value=!!(await getPlanApi()).data}catch(e){}try{const p=(await getStudyPlanApi()).data;hasRecords.value=Array.isArray(p)&&p.length>0}catch(e){}try{aiConfigured.value=(await getAiStatusApi()).data?.configured===true}catch(e){}await nextTick();renderRadar();window.addEventListener('resize',handleResize)})
+onMounted(async()=>{try{profile.value=(await getProfileApi()).data||null}catch(e){}finally{profileLoaded.value=true}try{portrait.value=(await getPortraitApi()).data||null}catch(e){}try{hasPlan.value=!!(await getPlanApi()).data}catch(e){}try{const p=(await getStudyPlanApi()).data;hasRecords.value=Array.isArray(p)&&p.length>0}catch(e){}try{aiConfigured.value=(await getAiStatusApi()).data?.configured===true}catch(e){}try{dbSummary.value=(await getDistSummaryApi()).data||null}catch(e){}await nextTick();renderRadar();window.addEventListener('resize',handleResize)})
 onUnmounted(()=>{window.removeEventListener('resize',handleResize);if(chartInstance){chartInstance.dispose();chartInstance=null}})
 watch(portrait,async()=>{await nextTick();renderRadar()})
 function handleResize(){chartInstance?.resize()}
@@ -127,6 +158,20 @@ function renderRadar(){
 .loop{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 32px 18px;backdrop-filter:blur(24px)}.loop-track{display:flex;align-items:center;justify-content:space-between}.ln{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.08);text-align:center;flex:1;opacity:0;animation:fadein .4s cubic-bezier(.22,.61,.36,1) forwards;animation-delay:calc(var(--i)*.12s)}.ln.done{color:#8BC34A}.ln-dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.08)}.ln.done .ln-dot{background:#8BC34A}.ln-ico{font-size:20px;filter:grayscale(1);opacity:.3;transition:all .4s}.ln.done .ln-ico{filter:grayscale(0);opacity:1}.ln-lbl{font-weight:400}.ln.done .ln-lbl{font-weight:500}.ln.next .ln-ico{filter:grayscale(0);opacity:1}.ln.next .ln-lbl{color:var(--signal);font-weight:500}.ln.next .ln-dot{background:var(--signal);animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}.loop-bar{height:2px;background:rgba(255,255,255,.03);border-radius:1px;margin:14px 0 6px;overflow:hidden}.loop-fill{height:100%;border-radius:1px;background:#8BC34A;transition:width .8s cubic-bezier(.4,0,.2,1)}.loop-hint{text-align:center;font-size:11px;color:var(--fog);font-weight:300}.loop-foot{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.ln.clickable{cursor:pointer}.ln.clickable:hover .ln-lbl{color:#fff}.ln.clickable:hover .ln-ico{filter:grayscale(0);opacity:.85}@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.st{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(24px);transition:border-color .3s}.st:hover{border-color:rgba(255,255,255,.08)}.st-ic{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center}.st-v{display:block;font-size:16px;font-weight:500;color:#fff;line-height:1.2}.st-l{display:block;font-size:10px;color:var(--fog);margin-top:1px;letter-spacing:.04em}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin-bottom:32px}.ct{font-size:14px;font-weight:400;color:#fff;letter-spacing:.02em}.pt{font-size:13px;color:var(--mist);line-height:1.75;margin-bottom:14px;font-weight:300}.trs{display:flex;flex-direction:column;gap:8px}.tr{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:6px;font-size:12px}.tr.good{background:rgba(102,187,106,.08)}.tr.warn{background:rgba(239,83,80,.08)}.tr-l{font-weight:500;color:#fff;flex-shrink:0;min-width:32px}.tr span:last-child{color:var(--mist);line-height:1.6;font-weight:300}.suggs{display:flex;flex-direction:column;gap:6px}.sg{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:6px;font-size:12px;color:var(--mist);line-height:1.6;background:rgba(255,255,255,.02);font-weight:300}.sg-n{width:18px;height:18px;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#8BC34A;color:#fff;font-size:10px;font-weight:500;flex-shrink:0}.radar-box{width:100%;height:280px}.qks{display:grid;grid-template-columns:1fr 1fr;gap:6px}.qk{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:12px;color:var(--mist);background:rgba(255,255,255,.015);border:1px solid rgba(255,255,255,.03);transition:all .3s;font-weight:300}.qk:hover{border-color:rgba(255,255,255,.1);color:#fff}.qk-ic{font-size:15px}
+
+.db-card{background:var(--card-bg-c);border:1px solid var(--border-c);border-radius:var(--radius-lg);padding:16px 20px}
+.db-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.db-title{font-size:15px;font-weight:600;color:var(--text-strong)}
+.db-sub{font-size:12px;font-weight:400;color:var(--text-sub-c);margin-left:10px}
+.db-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.db-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.db-item{background:var(--subtle-bg-c);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.db-item span{font-size:11.5px;color:var(--text-sub-c)}
+.db-item b{font-size:17px;color:var(--text-strong);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-item small{font-size:11px;color:var(--text-sub-c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-foot{margin-top:10px;font-size:11.5px;color:var(--text-sub-c)}
+@media (max-width:1200px){.db-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:768px){.db-grid{grid-template-columns:repeat(2,1fr)}.db-sub{display:block;margin-left:0;margin-top:4px}}
 
 /* 移动端：统计卡两列，主内容单列堆叠 */
 @media (max-width:820px){

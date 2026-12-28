@@ -296,6 +296,83 @@ public class DistributedLabService {
         return out;
     }
 
+    private volatile long summaryCacheTime = 0L;
+    private volatile Map<String, Object> summaryCache = null;
+
+    /**
+     * 首页轻量数据库状态卡摘要：带 6 秒缓存，避免每次进首页都对百万行表做重复聚合。
+     * 只读接口，不做 SSH 容器扫描，故障节点不可达时各子项独立降级而不拖垮首页。
+     */
+    public Map<String, Object> clusterSummary() {
+        long now = System.currentTimeMillis();
+        Map<String, Object> cached = summaryCache;
+        if (cached != null && now - summaryCacheTime < 6000L) {
+            return cached;
+        }
+        long t0 = System.currentTimeMillis();
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("collectedAt", nowStr());
+        Map<String, Object> tidbNode = new LinkedHashMap<>();
+        try {
+            Map<String, Object> c = buildTidbCluster();
+            tidbNode.put("clusterStatus", c.get("clusterStatus"));
+            tidbNode.put("version", c.get("tidbVersion"));
+            tidbNode.put("reachable", c.get("tidbReachable"));
+            tidbNode.put("nodeCounts", c.get("nodeCounts"));
+            tidbNode.put("maxReplicas", c.get("maxReplicas"));
+            Object rs = c.get("raftSummary");
+            if (rs instanceof Map) tidbNode.put("regionCount", ((Map<?, ?>) rs).get("totalRegions"));
+        } catch (Exception e) {
+            tidbNode.put("clusterStatus", "UNAVAILABLE");
+            tidbNode.put("error", e.getMessage());
+        }
+        out.put("tidb", tidbNode);
+
+        Map<String, Object> mongoNode = new LinkedHashMap<>();
+        try {
+            Map<String, Object> m = buildMongoRsStatus();
+            mongoNode.put("rsName", m.get("rsName"));
+            mongoNode.put("rsStatus", m.get("rsStatus"));
+            mongoNode.put("primary", m.get("primary"));
+            mongoNode.put("primaryCount", m.get("primaryCount"));
+            mongoNode.put("secondaryCount", m.get("secondaryCount"));
+        } catch (Exception e) {
+            mongoNode.put("rsStatus", "UNAVAILABLE");
+            mongoNode.put("error", e.getMessage());
+        }
+        out.put("mongo", mongoNode);
+
+        Map<String, Object> metrics = new LinkedHashMap<>();
+        metrics.put("behaviorEvents", queryLong("SELECT COUNT(*) FROM learning_behavior_event"));
+        metrics.put("studentProfiles", queryLong("SELECT COUNT(*) FROM student_profile"));
+        metrics.put("growthRecords", queryLong("SELECT COUNT(*) FROM growth_record"));
+        metrics.put("storageBenchRecords", queryLong("SELECT COUNT(*) FROM storage_bench_record"));
+        metrics.put("faultExperiments", queryLong("SELECT COUNT(*) FROM fault_experiment_record"));
+        metrics.put("mongoAiPlans", countCollMonitor("ai_plan"));
+        metrics.put("mongoChatMessages", countCollMonitor("chat_message"));
+        metrics.put("mongoResumes", countCollMonitor("resume"));
+        metrics.put("mongoGrowthArchives", countCollMonitor("growth_archive"));
+        metrics.put("mongoFaultLogs", countCollMonitor("fault_experiment_log"));
+        out.put("metrics", metrics);
+        out.put("costMs", System.currentTimeMillis() - t0);
+        summaryCache = out;
+        summaryCacheTime = System.currentTimeMillis();
+        return out;
+    }
+
+    private long countCollMonitor(String name) {
+        try {
+            return monitorClientOrCreate().getDatabase("zhitu_ai").getCollection(name).countDocuments();
+        } catch (Exception e) {
+            return -1L;
+        }
+    }
+
+    private MongoClient monitorClientOrCreate() {
+        monitorAdminDb();
+        return monitorClient;
+    }
+
     public Map<String, Object> drillProgress() {
         Map<String, Object> m = new LinkedHashMap<>();
         m.putAll(drillProgress);

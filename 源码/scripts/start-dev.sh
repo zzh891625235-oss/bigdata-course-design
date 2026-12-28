@@ -18,9 +18,12 @@
 # ============================================================
 set -euo pipefail
 
+DB_HOST="${DB_HOST:-192.168.71.129}"
 DB_PORT="${DB_PORT:-4000}"
 DB_PASSWORD="${DB_PASSWORD:-}"
-MONGO_URI="${MONGO_URI:-mongodb://127.0.0.1:27017/zhitu_ai}"
+MONGO_URI="${MONGO_URI:-mongodb://192.168.71.129:27017,192.168.71.129:27018,192.168.71.129:27019/zhitu_ai?replicaSet=rs0&w=majority}"
+PD_URL="${PD_URL:-http://192.168.71.129:2379}"
+VM_SSH_TARGET="${VM_SSH_TARGET:-zzh@192.168.71.129}"
 INIT_DB="${INIT_DB:-0}"
 DRY_RUN="${DRY_RUN:-0}"
 FRONTEND_PORT="${FRONTEND_PORT:-3000}"
@@ -59,7 +62,7 @@ if [ "$DRY_RUN" = "1" ]; then
     echo
     echo "[演练模式] 即将执行："
     echo "  初始化数据库: ${INIT_DB}"
-    echo "  后端: cd $BACKEND_DIR && DB_PORT=$DB_PORT MONGO_URI=$MONGO_URI mvn spring-boot:run"
+    echo "  后端: cd $BACKEND_DIR && DB_HOST=$DB_HOST DB_PORT=$DB_PORT MONGO_URI=$MONGO_URI PD_URL=$PD_URL VM_SSH_TARGET=$VM_SSH_TARGET mvn spring-boot:run"
     echo "  前端: cd $FRONTEND_DIR && npm run dev"
     exit 0
 fi
@@ -78,7 +81,7 @@ echo
 echo "正在启动后端..."
 (
     cd "$BACKEND_DIR"
-    DB_PORT="$DB_PORT" DB_PASSWORD="$DB_PASSWORD" MONGO_URI="$MONGO_URI" \
+    DB_HOST="$DB_HOST" DB_PORT="$DB_PORT" DB_PASSWORD="$DB_PASSWORD" MONGO_URI="$MONGO_URI" PD_URL="$PD_URL" VM_SSH_TARGET="$VM_SSH_TARGET" \
         nohup mvn spring-boot:run > "$LOG_DIR/backend.log" 2>&1 &
     echo $! > "$LOG_DIR/backend.pid"
 )

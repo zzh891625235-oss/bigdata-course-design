@@ -2,6 +2,7 @@ import axios from 'axios'
 import request from '../utils/request'
 
 export const getDistOverviewApi = () => request.get('/distributed/overview', { timeout: 30000 })
+export const getDistSummaryApi = () => request.get('/distributed/summary', { timeout: 15000 })
 export const getTidbClusterApi = () => request.get('/distributed/tidb-cluster', { timeout: 20000 })
 export const getMongoRsApi = () => request.get('/distributed/mongo-rs', { timeout: 15000 })
 export const getContainersApi = () => request.get('/distributed/containers', { timeout: 20000 })

@@ -49,6 +49,8 @@ public class RulePlanner {
     private static final String[] COMPETITION_KEYS = {"竞赛", "比赛", "赛事", "含金量", "报名", "挑战杯", "互联网+", "该报哪个"};
     private static final String[] COURSE_KEYS = {"课程", "学什么", "专业课", "知识", "教材", "先学", "这门课", "怎么学"};
     private static final String[] GROWTH_KEYS = {"简历", "项目经历", "证书", "实习", "荣誉", "经历太少", "写点什么"};
+    private static final String[] CROSS_DB_KEYS = {"跨库", "跨数据库", "综合分析", "全面分析", "整体学习", "综合表现",
+            "总结一下我", "最近表现", "学习数据怎么样", "整体学习情况", "结合规划"};
     private static final String[] METHOD_KEYS = {"保研", "推免", "考研", "复试", "调剂", "秋招", "春招", "面试",
             "怎么准备", "流程", "时间线", "什么时候", "要不要", "方法", "技巧", "建议", "利用率", "效率"};
 
@@ -63,6 +65,9 @@ public class RulePlanner {
         // 查询类问题几乎都要先知道「这个学生是谁」
         add(steps, used, "get_student_profile", "确认专业、年级与目标，所有个性化建议都要以此为基准", true);
 
+        if (hits(question, CROSS_DB_KEYS) && steps.size() < 4) {
+            add(steps, used, "get_cross_db_insight", "同时查询 TiDB 行为/计划事实表与 MongoDB 计划版本/上下文文档做跨库联合分析", false);
+        }
         if (hits(question, METHOD_KEYS)) {
             add(steps, used, "search_knowledge_base", "检索资料库中关于该问题的流程与方法论", false);
         }
@@ -140,6 +145,7 @@ public class RulePlanner {
         all.addAll(Arrays.asList(COMPETITION_KEYS));
         all.addAll(Arrays.asList(COURSE_KEYS));
         all.addAll(Arrays.asList(GROWTH_KEYS));
+        all.addAll(Arrays.asList(CROSS_DB_KEYS));
         all.addAll(Arrays.asList(METHOD_KEYS));
         return all;
     }

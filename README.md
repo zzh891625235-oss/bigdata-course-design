@@ -124,3 +124,29 @@
 4. 在本机配置 `DB_HOST=192.168.71.129`、`MONGO_URI=mongodb://192.168.71.129:27017,192.168.71.129:27018,192.168.71.129:27019/zhitu_ai?replicaSet=rs0` 启动后端（`:8080`）与前端。
 
 > 课程与业务说明：平台代码承载于大学生成长规划系统（含课程地图、竞赛推荐、AI 助手、成长档案等业务模块），其中「竞赛」相关业务表与事件类型（如竞赛浏览、竞赛训练）属于课设规定的行为数据维度。
+
+---
+
+## 7. 五大核心功能升级与实验材料索引（最终交付）
+
+按课程设计改造要求，在原有 Vue 3 + Spring Boot 平台上完成五大功能与现有页面改造（全量后端单元测试 **166 项全部通过**）：
+
+| 功能 / 页面 | 入口路由 | 核心说明 |
+|---|---|---|
+| 首页数据库运行状态卡 | `/home` | 实时展示 TiDB/Mongo 集群健康、TiKV/PD 在线数、Region 与 Mongo Primary、核心表/集合规模（`GET /api/distributed/summary`） |
+| 功能一：百万级学习行为分析 | `/home/behavior` | 100 万行 `learning_behavior_event` 多维筛选聚合 + Mongo `learning_event_context` 按 `eventId` 跨库回查，含热点 Key 倾斜 |
+| 功能二：异构存储性能测试 | `/home/storage-bench` | 批量写（自增 vs AUTO_RANDOM）、四类单查询、10/50/100 并发、热点对比、10KB~500KB 大文档、空间与压缩率统计；压测参数/指标/原始日志落 `storage_bench_record` |
+| 功能三：跨库 AI 动态学习规划 | `/home/plan` | 融合 TiDB 学业与行为数据 + Mongo 历史规划/反馈上下文，支持五类规划、反馈闭环、Mongo 版本递增不覆盖与版本差异对比 |
+| 功能四：成长档案跨库分析 | `/home/growth`、`/home/resume` | 六维能力雷达等五类真实图表、区分个人成果与批量流水、Mongo `growth_archive` 版本快照与能力变化对比；AI简历保留 Mongo 多版本 |
+| 功能五：分布式监控与容错演练 | `/home/distributed`（第 13 个导航「分布式实验」） | PD/TiKV/Mongo rs0/10 容器实时监控；TiKV Raft 与 Mongo Primary 受控故障演练；AI 降级实验与 `ai_call_event` 遥测；跨库双向关联归档与 JSON 导出 |
+| AI 助手跨库工具 | `/home/assistant` | 新增第 10 个工具 `get_cross_db_insight`，单次调用真实联查 TiDB + MongoDB；支持 Function Calling、MCP 接口调用与离线规则编排 |
+| 数据分析（行为与倾斜） | `/home/oulad-analytics` | OULAD 真实点击行为统计、二八分层热点倾斜与长尾分析，并提供直达百万级 7 类行为与热点 Key 页的链接 |
+
+### 关键交付文档与实验材料
+
+- **数据库设计说明（含实验一分工不可替代性论证表）**：[docs/数据库设计说明.md](docs/数据库设计说明.md)
+- **实验二/三/四/五原始材料总索引**：[experiments/实验材料总索引.md](experiments/实验材料总索引.md)
+- **功能五与 AI 降级实跑归档 JSON + 汇总报告 + Agent 跨库工具原始证据**：[experiments/fault-lab/](experiments/fault-lab/)
+- **操作手册（含新环境变量 `PD_URL` / `VM_SSH_TARGET` 与一键启动脚本说明）**：[README-课设操作手册.md](README-课设操作手册.md)
+- **系统运行及演示说明（含答辩演示路线与实测数字）**：[报告与答辩/系统运行及演示说明.md](报告与答辩/系统运行及演示说明.md)
+- **实验表 DDL**：`源码/database/course-tables.sql`（`learning_behavior_event`、`storage_bench_record`、`fault_experiment_record`、`raft_fault_probe`、`ai_call_event` 等）

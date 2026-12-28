@@ -1,0 +1,672 @@
+{
+  "record" : {
+    "id" : 4,
+    "experiment_type" : "TIKV_RAFT",
+    "experiment_name" : "TiKV Raft Leader 故障切换与恢复实验（zhitu-tikv1）",
+    "target_container" : "zhitu-tikv1",
+    "start_time" : "2026-12-28T17:23:00.932",
+    "end_time" : "2026-12-28T17:23:52.378",
+    "duration_ms" : 51446,
+    "status" : "SUCCESS",
+    "before_summary" : "TiKV 节点状态: [{storeId=1, stateName=Up, heartbeatFresh=true, heartbeatAgeSec=6.2, leaderCount=32}, {storeId=4, stateName=Up, heartbeatFresh=true, heartbeatAgeSec=1.5, leaderCount=32}, {storeId=11, stateName=Up, heartbeatFresh=true, heartbeatAgeSec=5.8, leaderCount=23}]",
+    "data_verify_result" : "TiDB 业务表 learning_behavior_event 行数故障前后不变（1000000 = 1000000）；探针确认写入成功的 235 行中丢失 0 行（逐键核对）；故障期间低于 Raft 多数派的 Region 数为 0；目标节点停掉期间有 32 个 Region 的 Leader 已切换或重选。",
+    "recovery_result" : "目标 TiKV 容器已恢复运行，PD 内 3 个 store 全部 Up 且心跳新鲜；恢复后探针读写成功率 100.0%（探针读写为 INSERT + 点查真实执行）。",
+    "probe_total" : 91,
+    "probe_ok" : 91,
+    "probe_fail" : 0,
+    "mongo_log_id" : "6b322aa834bd487130662e1d",
+    "created_by" : 3,
+    "created_at" : "2026-12-28T09:23:52.784",
+    "summary" : {
+      "probeBefore" : {
+        "label" : "故障前",
+        "total" : 23,
+        "ok" : 23,
+        "fail" : 0,
+        "successRatePct" : 100.0,
+        "p50Ms" : 5.0,
+        "p95Ms" : 8.0,
+        "maxMs" : 146
+      },
+      "probeDuring" : {
+        "label" : "停止期间",
+        "total" : 91,
+        "ok" : 91,
+        "fail" : 0,
+        "successRatePct" : 100.0,
+        "p50Ms" : 5.0,
+        "p95Ms" : 7.0,
+        "maxMs" : 14
+      },
+      "probeAfter" : {
+        "label" : "恢复后",
+        "total" : 116,
+        "ok" : 116,
+        "fail" : 0,
+        "successRatePct" : 100.0,
+        "p50Ms" : 5.0,
+        "p95Ms" : 8.0,
+        "maxMs" : 37
+      },
+      "leaderStoreChangedRegions" : 32,
+      "regionsBelowQuorum" : 0,
+      "acknowledgedLost" : 0
+    }
+  },
+  "detail" : {
+    "mongoId" : "6b322aa834bd487130662e1d",
+    "recordId" : 4,
+    "experimentType" : "TIKV_RAFT",
+    "experimentName" : "TiKV Raft Leader 故障切换与恢复实验（zhitu-tikv1）",
+    "targetContainer" : "zhitu-tikv1",
+    "status" : "SUCCESS",
+    "startTime" : "2026-12-28 17:23:00.932",
+    "endTime" : "2026-12-28 17:23:52.378",
+    "startTimeMs" : 1798449780932,
+    "endTimeMs" : 1798449832378,
+    "durationMs" : 51446,
+    "beforeState" : {
+      "capturedAt" : "2026-12-28 17:23:01.280",
+      "stores" : [ {
+        "storeId" : 1,
+        "address" : "tikv1:20160",
+        "container" : "zhitu-tikv1",
+        "stateName" : "Up",
+        "version" : "7.5.0",
+        "heartbeatAgeSec" : 6.2,
+        "heartbeatFresh" : true,
+        "capacity" : "78.19GiB",
+        "available" : "57.25GiB",
+        "usedSize" : "2.648GiB",
+        "leaderCount" : 32,
+        "regionCount" : 87,
+        "uptime" : "3h46m41.786033073s"
+      }, {
+        "storeId" : 4,
+        "address" : "tikv2:20160",
+        "container" : "zhitu-tikv2",
+        "stateName" : "Up",
+        "version" : "7.5.0",
+        "heartbeatAgeSec" : 1.5,
+        "heartbeatFresh" : true,
+        "capacity" : "78.19GiB",
+        "available" : "57.25GiB",
+        "usedSize" : "2.648GiB",
+        "leaderCount" : 32,
+        "regionCount" : 87,
+        "uptime" : "3h47m51.487661218s"
+      }, {
+        "storeId" : 11,
+        "address" : "tikv3:20160",
+        "container" : "zhitu-tikv3",
+        "stateName" : "Up",
+        "version" : "7.5.0",
+        "heartbeatAgeSec" : 5.8,
+        "heartbeatFresh" : true,
+        "capacity" : "78.19GiB",
+        "available" : "57.25GiB",
+        "usedSize" : "2.572GiB",
+        "leaderCount" : 23,
+        "regionCount" : 87,
+        "uptime" : "1m50.128442172s"
+      } ],
+      "pdLeader" : {
+        "name" : "pd3",
+        "member_id" : 4276097428945878878,
+        "peer_urls" : [ "http://pd3:2380" ],
+        "client_urls" : [ "http://pd3:2379" ]
+      },
+      "maxReplicas" : 3,
+      "raftQuorum" : 2,
+      "pdQuorum" : 2,
+      "safetyCheck" : {
+        "upTikvBefore" : 3,
+        "remainingAfterStop" : 2,
+        "raftMajorityRequired" : 2,
+        "canSimulateSingleNodeFault" : true,
+        "explanation" : "Raft 集群只要存活投票副本数达到 floor(N/2)+1，新 Leader 选举与日志提交即可继续；3 副本集群允许同时故障 1 个节点。"
+      },
+      "raftRegionsBefore" : {
+        "totalRegions" : 87,
+        "leaderDistribution" : {
+          "1" : 32,
+          "11" : 23,
+          "4" : 32
+        },
+        "replicaDistribution" : {
+          "1" : 87,
+          "11" : 87,
+          "4" : 87
+        },
+        "leaderPeerChangedRegions" : 0,
+        "leaderStoreChangedRegions" : 0,
+        "regionsBelowQuorum" : 0,
+        "minSurvivingVoters" : 3,
+        "targetStoreId" : 1,
+        "targetReplicaCount" : 87,
+        "targetLeaderCount" : 32
+      },
+      "regionTotalCount" : 87,
+      "learningBehaviorCountBefore" : 1000000,
+      "preWarmupProbeStats" : {
+        "label" : "预热期",
+        "total" : 23,
+        "ok" : 23,
+        "fail" : 0,
+        "successRatePct" : 100.0,
+        "p50Ms" : 5.0,
+        "p95Ms" : 8.0,
+        "maxMs" : 146
+      },
+      "targetContainerRunningBefore" : "true"
+    },
+    "faultProcess" : {
+      "targetContainerRunningDuringStop" : false,
+      "stopStartEpochMs" : 1798449786293,
+      "stopDurationSec" : 16,
+      "stopCommandOutput" : "zhitu-tikv1",
+      "storesUpAndHeartbeatFreshDuringStop" : 3,
+      "raftDuringStop" : {
+        "totalRegions" : 87,
+        "leaderDistribution" : {
+          "11" : 44,
+          "4" : 43
+        },
+        "replicaDistribution" : {
+          "1" : 87,
+          "11" : 87,
+          "4" : 87
+        },
+        "leaderPeerChangedRegions" : 32,
+        "leaderStoreChangedRegions" : 32,
+        "regionsBelowQuorum" : 0,
+        "minSurvivingVoters" : 3,
+        "targetStoreId" : 1,
+        "targetReplicaCount" : 87,
+        "targetLeaderCount" : 0
+      },
+      "regionLeaderEvolutionTimeline" : [ {
+        "elapsedSec" : 0.0,
+        "storesUpAndHeartbeatFresh" : 3,
+        "storeStates" : [ {
+          "storeId" : 11,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 4.8,
+          "leaderCount" : 26
+        }, {
+          "storeId" : 1,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 5.2,
+          "leaderCount" : 29
+        }, {
+          "storeId" : 4,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 0.5,
+          "leaderCount" : 32
+        } ],
+        "raft" : {
+          "totalRegions" : 87,
+          "leaderDistribution" : {
+            "1" : 29,
+            "11" : 26,
+            "4" : 32
+          },
+          "replicaDistribution" : {
+            "1" : 87,
+            "11" : 87,
+            "4" : 87
+          },
+          "leaderPeerChangedRegions" : 3,
+          "leaderStoreChangedRegions" : 3,
+          "regionsBelowQuorum" : 0,
+          "minSurvivingVoters" : 3,
+          "targetStoreId" : 1,
+          "targetReplicaCount" : 87,
+          "targetLeaderCount" : 29
+        }
+      }, {
+        "elapsedSec" : 2.0,
+        "storesUpAndHeartbeatFresh" : 3,
+        "storeStates" : [ {
+          "storeId" : 11,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 6.9,
+          "leaderCount" : 34
+        }, {
+          "storeId" : 1,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 7.2,
+          "leaderCount" : 15
+        }, {
+          "storeId" : 4,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 2.5,
+          "leaderCount" : 38
+        } ],
+        "raft" : {
+          "totalRegions" : 87,
+          "leaderDistribution" : {
+            "1" : 15,
+            "11" : 34,
+            "4" : 38
+          },
+          "replicaDistribution" : {
+            "1" : 87,
+            "11" : 87,
+            "4" : 87
+          },
+          "leaderPeerChangedRegions" : 17,
+          "leaderStoreChangedRegions" : 17,
+          "regionsBelowQuorum" : 0,
+          "minSurvivingVoters" : 3,
+          "targetStoreId" : 1,
+          "targetReplicaCount" : 87,
+          "targetLeaderCount" : 15
+        }
+      }, {
+        "elapsedSec" : 4.0,
+        "storesUpAndHeartbeatFresh" : 3,
+        "storeStates" : [ {
+          "storeId" : 1,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 9.2,
+          "leaderCount" : 9
+        }, {
+          "storeId" : 4,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 4.5,
+          "leaderCount" : 40
+        }, {
+          "storeId" : 11,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 8.9,
+          "leaderCount" : 38
+        } ],
+        "raft" : {
+          "totalRegions" : 87,
+          "leaderDistribution" : {
+            "1" : 9,
+            "11" : 38,
+            "4" : 40
+          },
+          "replicaDistribution" : {
+            "1" : 87,
+            "11" : 87,
+            "4" : 87
+          },
+          "leaderPeerChangedRegions" : 23,
+          "leaderStoreChangedRegions" : 23,
+          "regionsBelowQuorum" : 0,
+          "minSurvivingVoters" : 3,
+          "targetStoreId" : 1,
+          "targetReplicaCount" : 87,
+          "targetLeaderCount" : 9
+        }
+      }, {
+        "elapsedSec" : 6.1,
+        "storesUpAndHeartbeatFresh" : 3,
+        "storeStates" : [ {
+          "storeId" : 11,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 0.9,
+          "leaderCount" : 40
+        }, {
+          "storeId" : 1,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 11.2,
+          "leaderCount" : 7
+        }, {
+          "storeId" : 4,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 6.5,
+          "leaderCount" : 40
+        } ],
+        "raft" : {
+          "totalRegions" : 87,
+          "leaderDistribution" : {
+            "1" : 7,
+            "11" : 40,
+            "4" : 40
+          },
+          "replicaDistribution" : {
+            "1" : 87,
+            "11" : 87,
+            "4" : 87
+          },
+          "leaderPeerChangedRegions" : 25,
+          "leaderStoreChangedRegions" : 25,
+          "regionsBelowQuorum" : 0,
+          "minSurvivingVoters" : 3,
+          "targetStoreId" : 1,
+          "targetReplicaCount" : 87,
+          "targetLeaderCount" : 7
+        }
+      }, {
+        "elapsedSec" : 8.1,
+        "storesUpAndHeartbeatFresh" : 3,
+        "storeStates" : [ {
+          "storeId" : 1,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 13.2,
+          "leaderCount" : 3
+        }, {
+          "storeId" : 4,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 8.5,
+          "leaderCount" : 41
+        }, {
+          "storeId" : 11,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 2.9,
+          "leaderCount" : 43
+        } ],
+        "raft" : {
+          "totalRegions" : 87,
+          "leaderDistribution" : {
+            "1" : 3,
+            "11" : 43,
+            "4" : 41
+          },
+          "replicaDistribution" : {
+            "1" : 87,
+            "11" : 87,
+            "4" : 87
+          },
+          "leaderPeerChangedRegions" : 29,
+          "leaderStoreChangedRegions" : 29,
+          "regionsBelowQuorum" : 0,
+          "minSurvivingVoters" : 3,
+          "targetStoreId" : 1,
+          "targetReplicaCount" : 87,
+          "targetLeaderCount" : 3
+        }
+      }, {
+        "elapsedSec" : 10.1,
+        "storesUpAndHeartbeatFresh" : 3,
+        "storeStates" : [ {
+          "storeId" : 4,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 0.5,
+          "leaderCount" : 41
+        }, {
+          "storeId" : 11,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 4.9,
+          "leaderCount" : 44
+        }, {
+          "storeId" : 1,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 15.2,
+          "leaderCount" : 2
+        } ],
+        "raft" : {
+          "totalRegions" : 87,
+          "leaderDistribution" : {
+            "1" : 2,
+            "11" : 44,
+            "4" : 41
+          },
+          "replicaDistribution" : {
+            "1" : 87,
+            "11" : 87,
+            "4" : 87
+          },
+          "leaderPeerChangedRegions" : 30,
+          "leaderStoreChangedRegions" : 30,
+          "regionsBelowQuorum" : 0,
+          "minSurvivingVoters" : 3,
+          "targetStoreId" : 1,
+          "targetReplicaCount" : 87,
+          "targetLeaderCount" : 2
+        }
+      }, {
+        "elapsedSec" : 12.1,
+        "storesUpAndHeartbeatFresh" : 3,
+        "storeStates" : [ {
+          "storeId" : 1,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 17.3,
+          "leaderCount" : 1
+        }, {
+          "storeId" : 4,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 2.6,
+          "leaderCount" : 42
+        }, {
+          "storeId" : 11,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 6.9,
+          "leaderCount" : 44
+        } ],
+        "raft" : {
+          "totalRegions" : 87,
+          "leaderDistribution" : {
+            "1" : 1,
+            "11" : 44,
+            "4" : 42
+          },
+          "replicaDistribution" : {
+            "1" : 87,
+            "11" : 87,
+            "4" : 87
+          },
+          "leaderPeerChangedRegions" : 31,
+          "leaderStoreChangedRegions" : 31,
+          "regionsBelowQuorum" : 0,
+          "minSurvivingVoters" : 3,
+          "targetStoreId" : 1,
+          "targetReplicaCount" : 87,
+          "targetLeaderCount" : 1
+        }
+      }, {
+        "elapsedSec" : 14.1,
+        "storesUpAndHeartbeatFresh" : 3,
+        "storeStates" : [ {
+          "storeId" : 1,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 19.3,
+          "leaderCount" : 0
+        }, {
+          "storeId" : 4,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 4.6,
+          "leaderCount" : 43
+        }, {
+          "storeId" : 11,
+          "stateName" : "Up",
+          "heartbeatFresh" : true,
+          "heartbeatAgeSec" : 8.9,
+          "leaderCount" : 44
+        } ],
+        "raft" : {
+          "totalRegions" : 87,
+          "leaderDistribution" : {
+            "11" : 44,
+            "4" : 43
+          },
+          "replicaDistribution" : {
+            "1" : 87,
+            "11" : 87,
+            "4" : 87
+          },
+          "leaderPeerChangedRegions" : 32,
+          "leaderStoreChangedRegions" : 32,
+          "regionsBelowQuorum" : 0,
+          "minSurvivingVoters" : 3,
+          "targetStoreId" : 1,
+          "targetReplicaCount" : 87,
+          "targetLeaderCount" : 0
+        }
+      } ],
+      "probeStatsDuringStop" : {
+        "label" : "停止期间",
+        "total" : 91,
+        "ok" : 91,
+        "fail" : 0,
+        "successRatePct" : 100.0,
+        "p50Ms" : 5.0,
+        "p95Ms" : 7.0,
+        "maxMs" : 14
+      },
+      "raftElectionLogExcerpt" : "zhitu-pd3 | [2026/12/28 09:23:18.175 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=449] [step=\"transfer leader from store 4 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:18.175 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=317] [step=\"transfer leader from store 4 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:18.175 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=465] [step=\"transfer leader from store 11 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:19.109 +00:00] [INFO] [region.go:762] [\"leader changed\"] [region-id=561] [from=1] [to=11]\nzhitu-pd3 | [2026/12/28 09:23:20.175 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=429] [step=\"transfer leader from store 4 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:20.175 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=449] [step=\"transfer leader from store 4 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:20.175 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=317] [step=\"transfer leader from store 4 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:20.175 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=465] [step=\"transfer leader from store 11 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:21.111 +00:00] [INFO] [region.go:762] [\"leader changed\"] [region-id=501] [from=1] [to=4]\nzhitu-pd3 | [2026/12/28 09:23:22.676 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=429] [step=\"transfer leader from store 4 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:22.676 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=449] [step=\"transfer leader from store 4 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:22.676 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=317] [step=\"transfer leader from store 4 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:22.676 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=465] [step=\"transfer leader from store 11 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:22.688 +00:00] [WARN] [heartbeat_streams.go:165] [\"send keepalive message fail, store maybe disconnected\"] [target-store-id=1] [error=EOF]\nzhitu-pd3 | [2026/12/28 09:23:23.564 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=449] [step=\"transfer leader from store 4 to store 1\"] [source=heartbeat]\nzhitu-pd3 | [2026/12/28 09:23:24.114 +00:00] [INFO] [region.go:762] [\"leader changed\"] [region-id=401] [from=1] [to=4]\nzhitu-pd3 | [2026/12/28 09:23:25.176 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=429] [step=\"transfer leader from store 4 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:25.176 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=449] [step=\"transfer leader from store 4 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:25.176 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=317] [step=\"transfer leader from store 4 to store 1\"] [source=\"active push\"]\nzhitu-pd3 | [2026/12/28 09:23:25.176 +00:00] [INFO] [operator_controller.go:708] [\"send schedule command\"] [region-id=465] [step=\"transfer leader from store 11 to store 1\"] [source=\"active push\"]\n",
+      "sampleRegionLeaderTrack" : [ {
+        "regionId" : 313,
+        "voterStoreIds" : [ 1, 4, 11 ],
+        "leaderStoreBefore" : 1,
+        "leaderPeerBefore" : 314,
+        "leaderStoreDuringStop" : 11,
+        "leaderPeerDuringStop" : 316
+      }, {
+        "regionId" : 369,
+        "voterStoreIds" : [ 1, 4, 11 ],
+        "leaderStoreBefore" : 1,
+        "leaderPeerBefore" : 370,
+        "leaderStoreDuringStop" : 4,
+        "leaderPeerDuringStop" : 371
+      }, {
+        "regionId" : 505,
+        "voterStoreIds" : [ 1, 4, 11 ],
+        "leaderStoreBefore" : 1,
+        "leaderPeerBefore" : 506,
+        "leaderStoreDuringStop" : 4,
+        "leaderPeerDuringStop" : 507
+      }, {
+        "regionId" : 437,
+        "voterStoreIds" : [ 1, 4, 11 ],
+        "leaderStoreBefore" : 1,
+        "leaderPeerBefore" : 438,
+        "leaderStoreDuringStop" : 11,
+        "leaderPeerDuringStop" : 440
+      }, {
+        "regionId" : 509,
+        "voterStoreIds" : [ 1, 4, 11 ],
+        "leaderStoreBefore" : 1,
+        "leaderPeerBefore" : 510,
+        "leaderStoreDuringStop" : 11,
+        "leaderPeerDuringStop" : 512
+      } ]
+    },
+    "afterState" : {
+      "capturedAt" : "2026-12-28 17:23:51.902",
+      "stores" : [ {
+        "storeId" : 1,
+        "address" : "tikv1:20160",
+        "stateName" : "Up",
+        "heartbeatAgeSec" : 2.3,
+        "heartbeatFresh" : true,
+        "leaderCount" : 23,
+        "regionCount" : 87
+      }, {
+        "storeId" : 4,
+        "address" : "tikv2:20160",
+        "stateName" : "Up",
+        "heartbeatAgeSec" : 2.4,
+        "heartbeatFresh" : true,
+        "leaderCount" : 32,
+        "regionCount" : 87
+      }, {
+        "storeId" : 11,
+        "address" : "tikv3:20160",
+        "stateName" : "Up",
+        "heartbeatAgeSec" : 6.8,
+        "heartbeatFresh" : true,
+        "leaderCount" : 32,
+        "regionCount" : 87
+      } ],
+      "targetContainerRunningAfter" : "true",
+      "raftRegionsAfter" : {
+        "totalRegions" : 87,
+        "leaderDistribution" : {
+          "1" : 23,
+          "11" : 32,
+          "4" : 32
+        },
+        "replicaDistribution" : {
+          "1" : 87,
+          "11" : 87,
+          "4" : 87
+        },
+        "leaderPeerChangedRegions" : 37,
+        "leaderStoreChangedRegions" : 37,
+        "regionsBelowQuorum" : 0,
+        "minSurvivingVoters" : 3,
+        "targetStoreId" : 1,
+        "targetReplicaCount" : 87,
+        "targetLeaderCount" : 23
+      },
+      "probeStatsAfterRecover" : {
+        "label" : "恢复观察期",
+        "total" : 116,
+        "ok" : 116,
+        "fail" : 0,
+        "successRatePct" : 100.0,
+        "p50Ms" : 5.0,
+        "p95Ms" : 8.0,
+        "maxMs" : 37
+      }
+    },
+    "dataValidation" : {
+      "learningBehaviorCountBefore" : 1000000,
+      "learningBehaviorCountAfter" : 1000000,
+      "businessRowsUnchanged" : true,
+      "acknowledgedProbeWriteCount" : 235,
+      "totalProbeTableRowsThisRun" : 236,
+      "acknowledgedProbeWritesLost" : 0,
+      "regionsBelowRaftQuorumDuringFault" : 0,
+      "regionLeaderRedistributedRegions" : 32,
+      "allUpAndHeartbeatFreshAfter" : 3,
+      "conclusion" : "TiDB 业务表 learning_behavior_event 行数故障前后不变（1000000 = 1000000）；探针确认写入成功的 235 行中丢失 0 行（逐键核对）；故障期间低于 Raft 多数派的 Region 数为 0；目标节点停掉期间有 32 个 Region 的 Leader 已切换或重选。"
+    },
+    "recoveryResult" : {
+      "containerStarted" : "zhitu-tikv1",
+      "targetContainerRunningAfter" : "true",
+      "allStoresUpAndHeartbeatFresh" : true,
+      "recoveryObserveSeconds" : 12,
+      "probeStatsAfterRecover" : {
+        "label" : "恢复后",
+        "total" : 116,
+        "ok" : 116,
+        "fail" : 0,
+        "successRatePct" : 100.0,
+        "p50Ms" : 5.0,
+        "p95Ms" : 8.0,
+        "maxMs" : 37
+      },
+      "preWarmupSuccessRatePct" : 100.0,
+      "conclusion" : "目标 TiKV 容器已恢复运行，PD 内 3 个 store 全部 Up 且心跳新鲜；恢复后探针读写成功率 100.0%（探针读写为 INSERT + 点查真实执行）。"
+    },
+    "logs" : [ "[2026-12-28 17:23:01.271] 安全校验通过：TiKV 节点=3、全部心跳新鲜、maxReplicas=3、Raft 多数派=2（停 1 节点后剩 2 节点仍满足多数派提交），PD 健康成员=3", "[2026-12-28 17:23:01.271] 选定目标容器：zhitu-tikv1（store_id=1，停前 Leader 数=32）", "[2026-12-28 17:23:06.293] 故障前预热探针：total=23，成功率=100.0%，P95=8.0ms", "[2026-12-28 17:23:06.293] >>> 执行 ssh docker stop -t 5 zhitu-tikv1", "[2026-12-28 17:23:09.664] docker stop 返回：zhitu-tikv1，耗时 3371ms", "[2026-12-28 17:23:09.950] 停止后容器 Running 状态：false", "[2026-12-28 17:23:26.996] >>> 执行 ssh docker start zhitu-tikv1", "[2026-12-28 17:23:27.441] docker start 返回：zhitu-tikv1" ],
+    "createdAt" : 1798449832396
+  },
+  "crossDbLink" : {
+    "tidbTable" : "fault_experiment_record",
+    "tidbPrimaryKey" : 4,
+    "mongoCollection" : "fault_experiment_log",
+    "mongoObjectId" : "6b322aa834bd487130662e1d",
+    "mongoRecordIdField" : 4,
+    "joinDescription" : "通过 TiDB.mongo_log_id = Mongo._id 及 Mongo.recordId = TiDB.id 双向关联：TiDB 存实验检索与摘要元数据，Mongo 存故障前/中/后完整状态快照、选举时间线与详细日志。"
+  }
+}

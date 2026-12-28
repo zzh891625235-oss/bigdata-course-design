@@ -76,9 +76,12 @@ if /i "%~1"=="init" (
 
 REM 数据库连接参数（可在运行本文件前用 set DB_xxx=xxx 覆盖）
 REM 默认连 TiDB（4000 端口，root 无密码）；连 MySQL 请 set DB_PORT=3306 并设置 DB_PASSWORD
+if not defined DB_HOST set DB_HOST=192.168.71.129
 if not defined DB_PORT set DB_PORT=4000
 if not defined DB_PASSWORD set DB_PASSWORD=
-if not defined MONGO_URI set MONGO_URI=mongodb://127.0.0.1:27017/zhitu_ai
+if not defined MONGO_URI set MONGO_URI=mongodb://192.168.71.129:27017,192.168.71.129:27018,192.168.71.129:27019/zhitu_ai?replicaSet=rs0&w=majority
+if not defined PD_URL set PD_URL=http://192.168.71.129:2379
+if not defined VM_SSH_TARGET set VM_SSH_TARGET=zzh@192.168.71.129
 REM ============================================================
 REM  3. 检查服务端口是否已被占用
 REM ============================================================

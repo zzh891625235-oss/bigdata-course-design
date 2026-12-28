@@ -13,12 +13,15 @@ import java.util.Map;
  */
 public abstract class JsonTool implements AgentTool {
 
-    protected final ObjectMapper om = new ObjectMapper();
+    protected final ObjectMapper om = new ObjectMapper()
+            .registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule())
+            .disable(com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 
     protected String json(Object value) {
         try {
             return om.writeValueAsString(value);
         } catch (Exception e) {
+            org.slf4j.LoggerFactory.getLogger(JsonTool.class).warn("工具结果 JSON 序列化失败：{}", e.getMessage());
             return "{\"error\":\"结果序列化失败\"}";
         }
     }
