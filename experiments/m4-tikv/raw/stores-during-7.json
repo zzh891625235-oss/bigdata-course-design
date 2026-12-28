@@ -1,0 +1,119 @@
+{
+  "count": 3,
+  "stores": [
+    {
+      "store": {
+        "id": 1,
+        "address": "tikv1:20160",
+        "version": "7.5.0",
+        "peer_address": "tikv1:20160",
+        "status_address": "127.0.0.1:20180",
+        "git_hash": "bd8a0aabd08fd77687f788e0b45858ccd3516e4d",
+        "start_timestamp": 1798429451,
+        "deploy_path": "/",
+        "last_heartbeat": 1798436142373767967,
+        "node_state": 1,
+        "state_name": "Disconnected"
+      },
+      "status": {
+        "capacity": "78.19GiB",
+        "available": "56.06GiB",
+        "used_size": "2.54GiB",
+        "leader_count": 1,
+        "leader_weight": 1,
+        "leader_score": 1,
+        "leader_size": 16,
+        "region_count": 102,
+        "region_weight": 1,
+        "region_score": 54043.23302387354,
+        "region_size": 5543,
+        "slow_score": 1,
+        "slow_trend": {
+          "cause_value": 250017.01666666666,
+          "cause_rate": 0,
+          "result_value": 5,
+          "result_rate": 0
+        },
+        "start_ts": "2026-12-28T03:44:11Z",
+        "last_heartbeat_ts": "2026-12-28T05:35:42.373767967Z",
+        "uptime": "1h51m31.373767967s"
+      }
+    },
+    {
+      "store": {
+        "id": 4,
+        "address": "tikv2:20160",
+        "version": "7.5.0",
+        "peer_address": "tikv2:20160",
+        "status_address": "127.0.0.1:20180",
+        "git_hash": "bd8a0aabd08fd77687f788e0b45858ccd3516e4d",
+        "start_timestamp": 1798436108,
+        "deploy_path": "/",
+        "last_heartbeat": 1798436168118757373,
+        "node_state": 1,
+        "state_name": "Up"
+      },
+      "status": {
+        "capacity": "78.19GiB",
+        "available": "56.06GiB",
+        "used_size": "2.527GiB",
+        "leader_count": 47,
+        "leader_weight": 1,
+        "leader_score": 47,
+        "leader_size": 2562,
+        "region_count": 102,
+        "region_weight": 1,
+        "region_score": 53695.12077092784,
+        "region_size": 5543,
+        "slow_score": 1,
+        "slow_trend": {
+          "cause_value": 250020.76666666666,
+          "cause_rate": 0,
+          "result_value": 33.5,
+          "result_rate": 0
+        },
+        "start_ts": "2026-12-28T05:35:08Z",
+        "last_heartbeat_ts": "2026-12-28T05:36:08.118757373Z",
+        "uptime": "1m0.118757373s"
+      }
+    },
+    {
+      "store": {
+        "id": 11,
+        "address": "tikv3:20160",
+        "version": "7.5.0",
+        "peer_address": "tikv3:20160",
+        "status_address": "127.0.0.1:20180",
+        "git_hash": "bd8a0aabd08fd77687f788e0b45858ccd3516e4d",
+        "start_timestamp": 1798429451,
+        "deploy_path": "/",
+        "last_heartbeat": 1798436162550877894,
+        "node_state": 1,
+        "state_name": "Up"
+      },
+      "status": {
+        "capacity": "78.19GiB",
+        "available": "56.06GiB",
+        "used_size": "2.554GiB",
+        "leader_count": 54,
+        "leader_weight": 1,
+        "leader_score": 54,
+        "leader_size": 2965,
+        "region_count": 102,
+        "region_weight": 1,
+        "region_score": 54030.347444723084,
+        "region_size": 5543,
+        "slow_score": 1,
+        "slow_trend": {
+          "cause_value": 250020.58333333334,
+          "cause_rate": 0,
+          "result_value": 12.5,
+          "result_rate": 0
+        },
+        "start_ts": "2026-12-28T03:44:11Z",
+        "last_heartbeat_ts": "2026-12-28T05:36:02.550877894Z",
+        "uptime": "1h51m51.550877894s"
+      }
+    }
+  ]
+}

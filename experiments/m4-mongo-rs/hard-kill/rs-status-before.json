@@ -1,0 +1,199 @@
+{
+  set: 'rs0',
+  date: ISODate('2026-12-28T05:38:33.652Z'),
+  myState: 1,
+  term: Long('2'),
+  syncSourceHost: '',
+  syncSourceId: -1,
+  heartbeatIntervalMillis: Long('2000'),
+  majorityVoteCount: 2,
+  writeMajorityCount: 2,
+  votingMembersCount: 3,
+  writableVotingMembersCount: 3,
+  optimes: {
+    lastCommittedOpTime: {
+      ts: Timestamp({ t: 1798436306, i: 1 }),
+      t: Long('2')
+    },
+    lastCommittedWallTime: ISODate('2026-12-28T05:38:26.434Z'),
+    readConcernMajorityOpTime: {
+      ts: Timestamp({ t: 1798436306, i: 1 }),
+      t: Long('2')
+    },
+    appliedOpTime: {
+      ts: Timestamp({ t: 1798436306, i: 1 }),
+      t: Long('2')
+    },
+    durableOpTime: {
+      ts: Timestamp({ t: 1798436306, i: 1 }),
+      t: Long('2')
+    },
+    writtenOpTime: {
+      ts: Timestamp({ t: 1798436306, i: 1 }),
+      t: Long('2')
+    },
+    lastAppliedWallTime: ISODate('2026-12-28T05:38:26.434Z'),
+    lastDurableWallTime: ISODate('2026-12-28T05:38:26.434Z'),
+    lastWrittenWallTime: ISODate('2026-12-28T05:38:26.434Z')
+  },
+  lastStableRecoveryTimestamp: Timestamp({ t: 1798436273, i: 2 }),
+  electionCandidateMetrics: {
+    lastElectionReason: 'stepUpRequestSkipDryRun',
+    lastElectionDate: ISODate('2026-12-28T05:36:56.424Z'),
+    electionTerm: Long('2'),
+    lastCommittedOpTimeAtElection: {
+      ts: Timestamp({ t: 1798436216, i: 2 }),
+      t: Long('1')
+    },
+    lastSeenWrittenOpTimeAtElection: {
+      ts: Timestamp({ t: 1798436216, i: 2 }),
+      t: Long('1')
+    },
+    lastSeenOpTimeAtElection: {
+      ts: Timestamp({ t: 1798436216, i: 2 }),
+      t: Long('1')
+    },
+    numVotesNeeded: 2,
+    priorityAtElection: 1,
+    electionTimeoutMillis: Long('10000'),
+    priorPrimaryMemberId: 0,
+    numCatchUpOps: Long('0'),
+    newTermStartDate: ISODate('2026-12-28T05:36:56.432Z'),
+    wMajorityWriteAvailabilityDate: ISODate('2026-12-28T05:36:56.440Z')
+  },
+  electionParticipantMetrics: {
+    votedForCandidate: true,
+    electionTerm: Long('1'),
+    lastVoteDate: ISODate('2026-12-28T05:32:58.401Z'),
+    electionCandidateMemberId: 0,
+    voteReason: '',
+    lastWrittenOpTimeAtElection: {
+      ts: Timestamp({ t: 1798435966, i: 1 }),
+      t: Long('-1')
+    },
+    maxWrittenOpTimeInSet: {
+      ts: Timestamp({ t: 1798435966, i: 1 }),
+      t: Long('-1')
+    },
+    lastAppliedOpTimeAtElection: {
+      ts: Timestamp({ t: 1798435966, i: 1 }),
+      t: Long('-1')
+    },
+    maxAppliedOpTimeInSet: {
+      ts: Timestamp({ t: 1798435966, i: 1 }),
+      t: Long('-1')
+    },
+    priorityAtElection: 1
+  },
+  members: [
+    {
+      _id: 0,
+      name: '192.168.71.129:27017',
+      health: 1,
+      state: 2,
+      stateStr: 'SECONDARY',
+      uptime: 67,
+      optime: {
+        ts: Timestamp({ t: 1798436306, i: 1 }),
+        t: Long('2')
+      },
+      optimeDurable: {
+        ts: Timestamp({ t: 1798436306, i: 1 }),
+        t: Long('2')
+      },
+      optimeWritten: {
+        ts: Timestamp({ t: 1798436306, i: 1 }),
+        t: Long('2')
+      },
+      optimeDate: ISODate('2026-12-28T05:38:26.000Z'),
+      optimeDurableDate: ISODate('2026-12-28T05:38:26.000Z'),
+      optimeWrittenDate: ISODate('2026-12-28T05:38:26.000Z'),
+      lastAppliedWallTime: ISODate('2026-12-28T05:38:26.434Z'),
+      lastDurableWallTime: ISODate('2026-12-28T05:38:26.434Z'),
+      lastWrittenWallTime: ISODate('2026-12-28T05:38:26.434Z'),
+      lastHeartbeat: ISODate('2026-12-28T05:38:32.463Z'),
+      lastHeartbeatRecv: ISODate('2026-12-28T05:38:32.700Z'),
+      pingMs: Long('0'),
+      lastHeartbeatMessage: '',
+      syncSourceHost: '192.168.71.129:27018',
+      syncSourceId: 1,
+      infoMessage: '',
+      configVersion: 1,
+      configTerm: 2
+    },
+    {
+      _id: 1,
+      name: '192.168.71.129:27018',
+      health: 1,
+      state: 1,
+      stateStr: 'PRIMARY',
+      uptime: 462,
+      optime: {
+        ts: Timestamp({ t: 1798436306, i: 1 }),
+        t: Long('2')
+      },
+      optimeDate: ISODate('2026-12-28T05:38:26.000Z'),
+      optimeWritten: {
+        ts: Timestamp({ t: 1798436306, i: 1 }),
+        t: Long('2')
+      },
+      optimeWrittenDate: ISODate('2026-12-28T05:38:26.000Z'),
+      lastAppliedWallTime: ISODate('2026-12-28T05:38:26.434Z'),
+      lastDurableWallTime: ISODate('2026-12-28T05:38:26.434Z'),
+      lastWrittenWallTime: ISODate('2026-12-28T05:38:26.434Z'),
+      syncSourceHost: '',
+      syncSourceId: -1,
+      infoMessage: '',
+      electionTime: Timestamp({ t: 1798436216, i: 3 }),
+      electionDate: ISODate('2026-12-28T05:36:56.000Z'),
+      configVersion: 1,
+      configTerm: 2,
+      self: true,
+      lastHeartbeatMessage: ''
+    },
+    {
+      _id: 2,
+      name: '192.168.71.129:27019',
+      health: 1,
+      state: 2,
+      stateStr: 'SECONDARY',
+      uptime: 346,
+      optime: {
+        ts: Timestamp({ t: 1798436306, i: 1 }),
+        t: Long('2')
+      },
+      optimeDurable: {
+        ts: Timestamp({ t: 1798436306, i: 1 }),
+        t: Long('2')
+      },
+      optimeWritten: {
+        ts: Timestamp({ t: 1798436306, i: 1 }),
+        t: Long('2')
+      },
+      optimeDate: ISODate('2026-12-28T05:38:26.000Z'),
+      optimeDurableDate: ISODate('2026-12-28T05:38:26.000Z'),
+      optimeWrittenDate: ISODate('2026-12-28T05:38:26.000Z'),
+      lastAppliedWallTime: ISODate('2026-12-28T05:38:26.434Z'),
+      lastDurableWallTime: ISODate('2026-12-28T05:38:26.434Z'),
+      lastWrittenWallTime: ISODate('2026-12-28T05:38:26.434Z'),
+      lastHeartbeat: ISODate('2026-12-28T05:38:32.436Z'),
+      lastHeartbeatRecv: ISODate('2026-12-28T05:38:33.463Z'),
+      pingMs: Long('0'),
+      lastHeartbeatMessage: '',
+      syncSourceHost: '192.168.71.129:27018',
+      syncSourceId: 1,
+      infoMessage: '',
+      configVersion: 1,
+      configTerm: 2
+    }
+  ],
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1798436306, i: 1 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1798436306, i: 1 })
+}

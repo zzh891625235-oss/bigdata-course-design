@@ -15,7 +15,7 @@
 | 存储引擎 | 部署形态 | 承担的数据 | 选择理由 |
 | --- | --- | --- | --- |
 | **TiDB**（兼容 MySQL 协议） | 3 PD + 3 TiKV（Raft 3 副本）+ TiDB SQL 节点 | 用户、学生档案、学习计划、通知、成长记录、课程等 12 张结构化关系表；学习行为事件表 `learning_behavior_event`；OULAD 学习日志表 `learning_behavior_log` 与 `AUTO_RANDOM` 对照表 | 结构化强 Schema、多维条件聚合（GROUP BY 课程/事件类型/时间窗）、事务一致性；TiKV Raft 多副本支撑写扩展与故障切换实验；支持 `AUTO_RANDOM` 缓解单调主键写热点 |
-| **MongoDB** | 文档型数据库（M4 阶段升级为 3 节点副本集 `rs0`） | AI 对话消息 `chat_message`、AI 规划文档 `ai_plan`、成长简历文档 `resume`、学习事件原始上下文 `learning_event_context` | 半结构化 JSON 嵌套（上下文轨迹、计划条目、简历模块）无需固定列；天然适合存储 60~180KB 大文档与长文本；支持按 `eventId`、`userId` 建索引与跨库文档组装 |
+| **MongoDB** | 文档型数据库（3 节点副本集 `rs0`，端口 27017/27018/27019） | AI 对话消息 `chat_message`、AI 规划文档 `ai_plan`、成长简历文档 `resume`、学习事件原始上下文 `learning_event_context` | 半结构化 JSON 嵌套（上下文轨迹、计划条目、简历模块）无需固定列；天然适合存储 60~180KB 大文档与长文本；支持按 `eventId`、`userId` 建索引与跨库文档组装 |
 
 跨库关联方式：TiDB `learning_behavior_event.event_id` 与 MongoDB `learning_event_context.eventId` 通过应用层逻辑键关联（不使用数据库级外键），已抽样回查验证用户 ID、事件类型、时间与时长完全一致。
 
@@ -80,7 +80,7 @@
 | **M1 数据层** | TiDB 3 副本集群与 MongoDB 容器编排、建表 SQL、OULAD 导入与合成数据生成、分布验证脚本、样本导出 | ✅ 已完成并全量实跑 |
 | **M2 跨库核心功能** | ① 海量学习行为分析（TiDB 指标聚合 + Mongo 原始上下文回查）；② AI 动态学习规划（读取 TiDB 档案 + Mongo 历史规划/对话，**保留历史版本**）；③ 成长档案生成（TiDB 五类记录聚合 → Mongo 简历/总结，**保留版本**） | ✅ 已完成并实测（报告见 `experiments/m2-verify/`） |
 | **M3 存储性能测试模块** | 独立的「存储性能测试」前端页面 + 后端接口：批量写、单查询延迟、并发 10/50/100、热点读写、大文档读写、空间统计、P50/P99 汇总表与图表 | ✅ 已完成并实跑（报告与 SVG 图表见 `experiments/bench-m3/`） |
-| **M4 故障与降级演练** | ① TiKV Raft leader 故障切换（PD 观测 + 写入探针连续性 + 恢复后数据核对）；② MongoDB 3 节点副本集 `rs0` 选举演练；③ AI 服务降级演练（API 不可达/超时 → 本地规则模板降级 → 恢复一致性），保存全部原始日志 | 📋 待实施 |
+| **M4 故障与降级演练** | ① TiKV Raft leader 故障切换（0 写失败，最大跨 Region 尾延迟 15.18s，约 4.07s 起选出新 Leader）；② MongoDB 3 节点副本集 `rs0` 选举（SIGKILL 硬杀写中断约 9.31s、263 次确认写入三节点零丢失；优雅停机交接 0 失败）；③ AI 服务降级（`LLM → OFFLINE_RULE → LLM`，接口全程 200，历史版本全保留） | ✅ 已完成并实跑（总报告与原始日志见 `experiments/m4-report/`） |
 | **课程设计报告** | 按实训指导书模板撰写课程设计报告与演示材料 | 📋 待实施 |
 
 ---
@@ -113,6 +113,6 @@
 1. 按 [data-sources/README.md](data-sources/README.md) 下载 OULAD 数据集并放到指定目录。
 2. 按 [源码/部署说明.md](源码/部署说明.md) 在虚拟机启动容器集群并初始化 6 个 SQL 文件。
 3. 按 [README-课设操作手册.md](README-课设操作手册.md) 执行全量数据导入与 `verify-data.py` 验证。
-4. 在本机配置 `DB_HOST=192.168.71.129`、`MONGO_URI=mongodb://192.168.71.129:27017/zhitu_ai` 启动后端（`:8080`）与前端。
+4. 在本机配置 `DB_HOST=192.168.71.129`、`MONGO_URI=mongodb://192.168.71.129:27017,192.168.71.129:27018,192.168.71.129:27019/zhitu_ai?replicaSet=rs0` 启动后端（`:8080`）与前端。
 
 > 课程与业务说明：平台代码承载于大学生成长规划系统（含课程地图、竞赛推荐、AI 助手、成长档案等业务模块），其中「竞赛」相关业务表与事件类型（如竞赛浏览、竞赛训练）属于课设规定的行为数据维度。

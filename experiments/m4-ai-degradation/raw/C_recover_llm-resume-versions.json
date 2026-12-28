@@ -1,0 +1,131 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": [
+    {
+      "version": 5,
+      "mode": "LLM",
+      "createdAt": "2026-12-28 13:41:16",
+      "summary": "成长档案总结：智途大学 交通运输（2024），累计学习计划 280101 项（已完成 140231 项），学习行为事件 60194 次、行为累计时长 1218190 分钟，学习记录 0 条，成长档案记录 140077 项。",
+      "recordStats": {
+        "profileSchool": "智途大学",
+        "profileGrade": "2024",
+        "studyPlanTotal": 280101,
+        "studyPlanCompleted": 140231,
+        "behaviorEventCount": 60194,
+        "behaviorTotalMinutes": 1218190,
+        "learningRecordCount": 0,
+        "learningRecordMinutes": 0,
+        "growthRecordCount": 140077,
+        "growthRecordByType": {
+          "PROJECT": 27907,
+          "HONOR": 28011,
+          "COMPETITION": 28228,
+          "INTERNSHIP": 28051,
+          "CERTIFICATE": 27880
+        }
+      },
+      "targetPosition": "Java 后端开发工程师（实习）"
+    },
+    {
+      "version": 4,
+      "mode": "OFFLINE_RULE",
+      "createdAt": "2026-12-28 13:41:12",
+      "summary": "成长档案总结：智途大学 交通运输（2024），累计学习计划 280101 项（已完成 140231 项），学习行为事件 60194 次、行为累计时长 1218190 分钟，学习记录 0 条，成长档案记录 140077 项。",
+      "recordStats": {
+        "profileSchool": "智途大学",
+        "profileGrade": "2024",
+        "studyPlanTotal": 280101,
+        "studyPlanCompleted": 140231,
+        "behaviorEventCount": 60194,
+        "behaviorTotalMinutes": 1218190,
+        "learningRecordCount": 0,
+        "learningRecordMinutes": 0,
+        "growthRecordCount": 140077,
+        "growthRecordByType": {
+          "PROJECT": 27907,
+          "CERTIFICATE": 27880,
+          "INTERNSHIP": 28051,
+          "HONOR": 28011,
+          "COMPETITION": 28228
+        }
+      },
+      "targetPosition": "电气工程师"
+    },
+    {
+      "version": 3,
+      "mode": "LLM",
+      "createdAt": "2026-12-28 13:40:56",
+      "summary": "成长档案总结：智途大学 交通运输（2024），累计学习计划 280101 项（已完成 140231 项），学习行为事件 60194 次、行为累计时长 1218190 分钟，学习记录 0 条，成长档案记录 140077 项。",
+      "recordStats": {
+        "profileSchool": "智途大学",
+        "profileGrade": "2024",
+        "studyPlanTotal": 280101,
+        "studyPlanCompleted": 140231,
+        "behaviorEventCount": 60194,
+        "behaviorTotalMinutes": 1218190,
+        "learningRecordCount": 0,
+        "learningRecordMinutes": 0,
+        "growthRecordCount": 140077,
+        "growthRecordByType": {
+          "PROJECT": 27907,
+          "CERTIFICATE": 27880,
+          "INTERNSHIP": 28051,
+          "HONOR": 28011,
+          "COMPETITION": 28228
+        }
+      },
+      "targetPosition": "Java 后端开发工程师（实习）"
+    },
+    {
+      "version": 2,
+      "mode": "OFFLINE_RULE",
+      "createdAt": "2026-12-28 13:24:25",
+      "summary": "成长档案总结：智途大学 交通运输（2024），累计学习计划 280101 项（已完成 140231 项），学习行为事件 60194 次、行为累计时长 1218190 分钟，学习记录 0 条，成长档案记录 140077 项。",
+      "recordStats": {
+        "profileSchool": "智途大学",
+        "profileGrade": "2024",
+        "studyPlanTotal": 280101,
+        "studyPlanCompleted": 140231,
+        "behaviorEventCount": 60194,
+        "behaviorTotalMinutes": 1218190,
+        "learningRecordCount": 0,
+        "learningRecordMinutes": 0,
+        "growthRecordCount": 140077,
+        "growthRecordByType": {
+          "PROJECT": 27907,
+          "CERTIFICATE": 27880,
+          "INTERNSHIP": 28051,
+          "HONOR": 28011,
+          "COMPETITION": 28228
+        }
+      },
+      "targetPosition": "电气工程师"
+    },
+    {
+      "version": 1,
+      "mode": "OFFLINE_RULE",
+      "createdAt": "2026-12-28 13:24:24",
+      "summary": "成长档案总结：智途大学 交通运输（2024），累计学习计划 280101 项（已完成 140231 项），学习行为事件 60194 次、行为累计时长 1218190 分钟，学习记录 0 条，成长档案记录 140077 项。",
+      "recordStats": {
+        "profileSchool": "智途大学",
+        "profileGrade": "2024",
+        "studyPlanTotal": 280101,
+        "studyPlanCompleted": 140231,
+        "behaviorEventCount": 60194,
+        "behaviorTotalMinutes": 1218190,
+        "learningRecordCount": 0,
+        "learningRecordMinutes": 0,
+        "growthRecordCount": 140077,
+        "growthRecordByType": {
+          "PROJECT": 27907,
+          "CERTIFICATE": 27880,
+          "INTERNSHIP": 28051,
+          "HONOR": 28011,
+          "COMPETITION": 28228
+        }
+      },
+      "targetPosition": "电气工程师"
+    }
+  ]
+}

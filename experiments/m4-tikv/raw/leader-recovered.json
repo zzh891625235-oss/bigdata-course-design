@@ -1,0 +1,10 @@
+{
+  "name": "pd3",
+  "member_id": 4276097428945878878,
+  "peer_urls": [
+    "http://pd3:2380"
+  ],
+  "client_urls": [
+    "http://pd3:2379"
+  ]
+}

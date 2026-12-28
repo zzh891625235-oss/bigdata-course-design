@@ -145,7 +145,7 @@ $env:DB_HOST="192.168.71.129"
 $env:DB_PORT="4000"
 $env:DB_NAME="zhitu_ai"
 $env:DB_PASSWORD=""
-$env:MONGO_URI="mongodb://192.168.71.129:27017/zhitu_ai"
+$env:MONGO_URI="mongodb://192.168.71.129:27017,192.168.71.129:27018,192.168.71.129:27019/zhitu_ai?replicaSet=rs0&w=majority"
 mvn spring-boot:run
 ```
 

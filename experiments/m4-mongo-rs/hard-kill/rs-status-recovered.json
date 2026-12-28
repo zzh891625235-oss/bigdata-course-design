@@ -1,0 +1,174 @@
+{
+  set: 'rs0',
+  date: ISODate('2026-12-28T05:39:35.331Z'),
+  myState: 1,
+  term: Long('3'),
+  syncSourceHost: '',
+  syncSourceId: -1,
+  heartbeatIntervalMillis: Long('2000'),
+  majorityVoteCount: 2,
+  writeMajorityCount: 2,
+  votingMembersCount: 3,
+  writableVotingMembersCount: 3,
+  optimes: {
+    lastCommittedOpTime: {
+      ts: Timestamp({ t: 1798436375, i: 2 }),
+      t: Long('3')
+    },
+    lastCommittedWallTime: ISODate('2026-12-28T05:39:35.312Z'),
+    readConcernMajorityOpTime: {
+      ts: Timestamp({ t: 1798436375, i: 2 }),
+      t: Long('3')
+    },
+    appliedOpTime: {
+      ts: Timestamp({ t: 1798436375, i: 2 }),
+      t: Long('3')
+    },
+    durableOpTime: {
+      ts: Timestamp({ t: 1798436375, i: 2 }),
+      t: Long('3')
+    },
+    writtenOpTime: {
+      ts: Timestamp({ t: 1798436375, i: 2 }),
+      t: Long('3')
+    },
+    lastAppliedWallTime: ISODate('2026-12-28T05:39:35.312Z'),
+    lastDurableWallTime: ISODate('2026-12-28T05:39:35.312Z'),
+    lastWrittenWallTime: ISODate('2026-12-28T05:39:35.312Z')
+  },
+  lastStableRecoveryTimestamp: Timestamp({ t: 1798436365, i: 3 }),
+  electionCandidateMetrics: {
+    lastElectionReason: 'electionTimeout',
+    lastElectionDate: ISODate('2026-12-28T05:38:54.983Z'),
+    electionTerm: Long('3'),
+    lastCommittedOpTimeAtElection: {
+      ts: Timestamp({ t: 1798436324, i: 5 }),
+      t: Long('2')
+    },
+    lastSeenWrittenOpTimeAtElection: {
+      ts: Timestamp({ t: 1798436324, i: 5 }),
+      t: Long('2')
+    },
+    lastSeenOpTimeAtElection: {
+      ts: Timestamp({ t: 1798436324, i: 5 }),
+      t: Long('2')
+    },
+    numVotesNeeded: 2,
+    priorityAtElection: 1,
+    electionTimeoutMillis: Long('10000'),
+    numCatchUpOps: Long('0'),
+    newTermStartDate: ISODate('2026-12-28T05:38:54.990Z'),
+    wMajorityWriteAvailabilityDate: ISODate('2026-12-28T05:38:54.997Z')
+  },
+  members: [
+    {
+      _id: 0,
+      name: '192.168.71.129:27017',
+      health: 1,
+      state: 1,
+      stateStr: 'PRIMARY',
+      uptime: 130,
+      optime: {
+        ts: Timestamp({ t: 1798436375, i: 2 }),
+        t: Long('3')
+      },
+      optimeDate: ISODate('2026-12-28T05:39:35.000Z'),
+      optimeWritten: {
+        ts: Timestamp({ t: 1798436375, i: 2 }),
+        t: Long('3')
+      },
+      optimeWrittenDate: ISODate('2026-12-28T05:39:35.000Z'),
+      lastAppliedWallTime: ISODate('2026-12-28T05:39:35.312Z'),
+      lastDurableWallTime: ISODate('2026-12-28T05:39:35.312Z'),
+      lastWrittenWallTime: ISODate('2026-12-28T05:39:35.312Z'),
+      syncSourceHost: '',
+      syncSourceId: -1,
+      infoMessage: 'Could not find member to sync from',
+      electionTime: Timestamp({ t: 1798436334, i: 1 }),
+      electionDate: ISODate('2026-12-28T05:38:54.000Z'),
+      configVersion: 1,
+      configTerm: 3,
+      self: true,
+      lastHeartbeatMessage: ''
+    },
+    {
+      _id: 1,
+      name: '192.168.71.129:27018',
+      health: 1,
+      state: 2,
+      stateStr: 'SECONDARY',
+      uptime: 20,
+      optime: {
+        ts: Timestamp({ t: 1798436374, i: 5 }),
+        t: Long('3')
+      },
+      optimeDurable: {
+        ts: Timestamp({ t: 1798436374, i: 5 }),
+        t: Long('3')
+      },
+      optimeWritten: {
+        ts: Timestamp({ t: 1798436374, i: 5 }),
+        t: Long('3')
+      },
+      optimeDate: ISODate('2026-12-28T05:39:34.000Z'),
+      optimeDurableDate: ISODate('2026-12-28T05:39:34.000Z'),
+      optimeWrittenDate: ISODate('2026-12-28T05:39:34.000Z'),
+      lastAppliedWallTime: ISODate('2026-12-28T05:39:35.312Z'),
+      lastDurableWallTime: ISODate('2026-12-28T05:39:35.312Z'),
+      lastWrittenWallTime: ISODate('2026-12-28T05:39:35.312Z'),
+      lastHeartbeat: ISODate('2026-12-28T05:39:34.990Z'),
+      lastHeartbeatRecv: ISODate('2026-12-28T05:39:33.957Z'),
+      pingMs: Long('0'),
+      lastHeartbeatMessage: '',
+      syncSourceHost: '192.168.71.129:27017',
+      syncSourceId: 0,
+      infoMessage: '',
+      configVersion: 1,
+      configTerm: 3
+    },
+    {
+      _id: 2,
+      name: '192.168.71.129:27019',
+      health: 1,
+      state: 2,
+      stateStr: 'SECONDARY',
+      uptime: 129,
+      optime: {
+        ts: Timestamp({ t: 1798436374, i: 5 }),
+        t: Long('3')
+      },
+      optimeDurable: {
+        ts: Timestamp({ t: 1798436374, i: 5 }),
+        t: Long('3')
+      },
+      optimeWritten: {
+        ts: Timestamp({ t: 1798436374, i: 5 }),
+        t: Long('3')
+      },
+      optimeDate: ISODate('2026-12-28T05:39:34.000Z'),
+      optimeDurableDate: ISODate('2026-12-28T05:39:34.000Z'),
+      optimeWrittenDate: ISODate('2026-12-28T05:39:34.000Z'),
+      lastAppliedWallTime: ISODate('2026-12-28T05:39:35.312Z'),
+      lastDurableWallTime: ISODate('2026-12-28T05:39:35.312Z'),
+      lastWrittenWallTime: ISODate('2026-12-28T05:39:35.312Z'),
+      lastHeartbeat: ISODate('2026-12-28T05:39:34.995Z'),
+      lastHeartbeatRecv: ISODate('2026-12-28T05:39:34.994Z'),
+      pingMs: Long('0'),
+      lastHeartbeatMessage: '',
+      syncSourceHost: '192.168.71.129:27017',
+      syncSourceId: 0,
+      infoMessage: '',
+      configVersion: 1,
+      configTerm: 3
+    }
+  ],
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1798436375, i: 2 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1798436375, i: 2 })
+}

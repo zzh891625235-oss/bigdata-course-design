@@ -1,0 +1,72 @@
+{
+  "header": {
+    "cluster_id": 7724194951978175521
+  },
+  "members": [
+    {
+      "name": "pd2",
+      "member_id": 3486081234046183923,
+      "peer_urls": [
+        "http://pd2:2380"
+      ],
+      "client_urls": [
+        "http://pd2:2379"
+      ],
+      "deploy_path": "/",
+      "binary_version": "v7.5.1",
+      "git_hash": "d71a1a34df216ff54cd1002edb6d4eb37af0b18d"
+    },
+    {
+      "name": "pd3",
+      "member_id": 4276097428945878878,
+      "peer_urls": [
+        "http://pd3:2380"
+      ],
+      "client_urls": [
+        "http://pd3:2379"
+      ],
+      "deploy_path": "/",
+      "binary_version": "v7.5.1",
+      "git_hash": "d71a1a34df216ff54cd1002edb6d4eb37af0b18d"
+    },
+    {
+      "name": "pd1",
+      "member_id": 17107318113395953248,
+      "peer_urls": [
+        "http://pd1:2380"
+      ],
+      "client_urls": [
+        "http://pd1:2379"
+      ],
+      "deploy_path": "/",
+      "binary_version": "v7.5.1",
+      "git_hash": "d71a1a34df216ff54cd1002edb6d4eb37af0b18d"
+    }
+  ],
+  "leader": {
+    "name": "pd3",
+    "member_id": 4276097428945878878,
+    "peer_urls": [
+      "http://pd3:2380"
+    ],
+    "client_urls": [
+      "http://pd3:2379"
+    ],
+    "deploy_path": "/",
+    "binary_version": "v7.5.1",
+    "git_hash": "d71a1a34df216ff54cd1002edb6d4eb37af0b18d"
+  },
+  "etcd_leader": {
+    "name": "pd3",
+    "member_id": 4276097428945878878,
+    "peer_urls": [
+      "http://pd3:2380"
+    ],
+    "client_urls": [
+      "http://pd3:2379"
+    ],
+    "deploy_path": "/",
+    "binary_version": "v7.5.1",
+    "git_hash": "d71a1a34df216ff54cd1002edb6d4eb37af0b18d"
+  }
+}

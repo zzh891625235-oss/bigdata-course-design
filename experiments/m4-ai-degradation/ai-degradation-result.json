@@ -1,0 +1,222 @@
+{
+  "userId": 3,
+  "phases": [
+    {
+      "phase": "A_normal_llm",
+      "description": "Mock LLM 服务正常可达，验证真实 HTTP 推理链路（预期 mode=LLM）",
+      "calls": {
+        "plan": {
+          "httpBizCode": 200,
+          "elapsedMs": 232.5,
+          "message": "四年规划生成成功"
+        },
+        "resume": {
+          "httpBizCode": 200,
+          "elapsedMs": 2004.6,
+          "message": "简历生成成功"
+        }
+      },
+      "planVersionCount": 7,
+      "resumeVersionCount": 3,
+      "planVersions": [
+        [
+          7,
+          "LLM"
+        ],
+        [
+          6,
+          "OFFLINE_RULE"
+        ],
+        [
+          5,
+          "OFFLINE_RULE"
+        ],
+        [
+          4,
+          "OFFLINE_RULE"
+        ],
+        [
+          3,
+          "OFFLINE_RULE"
+        ],
+        [
+          2,
+          "OFFLINE_RULE"
+        ],
+        [
+          1,
+          "OFFLINE_RULE"
+        ]
+      ],
+      "resumeVersions": [
+        [
+          3,
+          "LLM"
+        ],
+        [
+          2,
+          "OFFLINE_RULE"
+        ],
+        [
+          1,
+          "OFFLINE_RULE"
+        ]
+      ],
+      "latestPlanMode": "LLM",
+      "latestResumeMode": "LLM"
+    },
+    {
+      "phase": "B_degrade_offline",
+      "description": "停止 Mock LLM 进程（AI API 不可达/连接拒绝），验证离线模板降级与历史版本保留（预期 mode=OFFLINE_RULE）",
+      "calls": {
+        "plan": {
+          "httpBizCode": 200,
+          "elapsedMs": 6267.0,
+          "message": "四年规划生成成功"
+        },
+        "resume": {
+          "httpBizCode": 200,
+          "elapsedMs": 7071.9,
+          "message": "简历生成成功"
+        }
+      },
+      "planVersionCount": 8,
+      "resumeVersionCount": 4,
+      "planVersions": [
+        [
+          8,
+          "OFFLINE_RULE"
+        ],
+        [
+          7,
+          "LLM"
+        ],
+        [
+          6,
+          "OFFLINE_RULE"
+        ],
+        [
+          5,
+          "OFFLINE_RULE"
+        ],
+        [
+          4,
+          "OFFLINE_RULE"
+        ],
+        [
+          3,
+          "OFFLINE_RULE"
+        ],
+        [
+          2,
+          "OFFLINE_RULE"
+        ],
+        [
+          1,
+          "OFFLINE_RULE"
+        ]
+      ],
+      "resumeVersions": [
+        [
+          4,
+          "OFFLINE_RULE"
+        ],
+        [
+          3,
+          "LLM"
+        ],
+        [
+          2,
+          "OFFLINE_RULE"
+        ],
+        [
+          1,
+          "OFFLINE_RULE"
+        ]
+      ],
+      "latestPlanMode": "OFFLINE_RULE",
+      "latestResumeMode": "OFFLINE_RULE"
+    },
+    {
+      "phase": "C_recover_llm",
+      "description": "重启 Mock LLM 服务，验证 AI 调用恢复且降级版本与正常版本全部保留（预期 mode=LLM）",
+      "calls": {
+        "plan": {
+          "httpBizCode": 200,
+          "elapsedMs": 97.9,
+          "message": "四年规划生成成功"
+        },
+        "resume": {
+          "httpBizCode": 200,
+          "elapsedMs": 916.7,
+          "message": "简历生成成功"
+        }
+      },
+      "planVersionCount": 9,
+      "resumeVersionCount": 5,
+      "planVersions": [
+        [
+          9,
+          "LLM"
+        ],
+        [
+          8,
+          "OFFLINE_RULE"
+        ],
+        [
+          7,
+          "LLM"
+        ],
+        [
+          6,
+          "OFFLINE_RULE"
+        ],
+        [
+          5,
+          "OFFLINE_RULE"
+        ],
+        [
+          4,
+          "OFFLINE_RULE"
+        ],
+        [
+          3,
+          "OFFLINE_RULE"
+        ],
+        [
+          2,
+          "OFFLINE_RULE"
+        ],
+        [
+          1,
+          "OFFLINE_RULE"
+        ]
+      ],
+      "resumeVersions": [
+        [
+          5,
+          "LLM"
+        ],
+        [
+          4,
+          "OFFLINE_RULE"
+        ],
+        [
+          3,
+          "LLM"
+        ],
+        [
+          2,
+          "OFFLINE_RULE"
+        ],
+        [
+          1,
+          "OFFLINE_RULE"
+        ]
+      ],
+      "latestPlanMode": "LLM",
+      "latestResumeMode": "LLM"
+    }
+  ],
+  "originalUserSettings": null
+}

@@ -1,0 +1,62 @@
+=== docker compose up mongo ===
+ Volume zhitu-cluster_mongo2-data Creating 
+ Container zhitu-mongo Recreate 
+ Volume zhitu-cluster_mongo3-data Creating 
+ Volume zhitu-cluster_mongo2-data Created 
+ Container zhitu-mongo2 Creating 
+ Volume zhitu-cluster_mongo3-data Created 
+ Container zhitu-mongo3 Creating 
+ Container zhitu-mongo3 Created 
+ Container zhitu-mongo2 Created 
+ Container zhitu-mongo Recreated 
+ Container zhitu-mongo3 Starting 
+ Container zhitu-mongo Starting 
+ Container zhitu-mongo2 Starting 
+ Container zhitu-mongo3 Started 
+ Container zhitu-mongo Started 
+ Container zhitu-mongo2 Started 
+=== rs.initiate ===
+INIT_ERR: BSON field 'ReplSetConfig._id' is the wrong type 'regex', expected type 'string'
+[1] WAIT no replset config has been received
+[2] WAIT no replset config has been received
+[3] WAIT no replset config has been received
+[4] WAIT no replset config has been received
+[5] WAIT no replset config has been received
+[6] WAIT no replset config has been received
+[7] WAIT no replset config has been received
+[8] WAIT no replset config has been received
+[9] WAIT no replset config has been received
+[10] WAIT no replset config has been received
+[11] WAIT no replset config has been received
+[12] WAIT no replset config has been received
+[13] WAIT no replset config has been received
+[14] WAIT no replset config has been received
+[15] WAIT no replset config has been received
+[16] WAIT no replset config has been received
+[17] WAIT no replset config has been received
+[18] WAIT no replset config has been received
+[19] WAIT no replset config has been received
+[20] WAIT no replset config has been received
+[21] WAIT no replset config has been received
+[22] WAIT no replset config has been received
+[23] WAIT no replset config has been received
+[24] WAIT no replset config has been received
+[25] WAIT no replset config has been received
+[26] WAIT no replset config has been received
+[27] WAIT no replset config has been received
+[28] WAIT no replset config has been received
+[29] WAIT no replset config has been received
+[30] WAIT no replset config has been received
+zhitu_ai> | | | | | | | | | {
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1798435966, i: 1 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1798435966, i: 1 })
+}
+
+zhitu_ai> 

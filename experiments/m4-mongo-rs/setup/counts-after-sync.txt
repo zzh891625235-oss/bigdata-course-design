@@ -1,0 +1,7 @@
+rs0 [direct: primary] zhitu_ai> STATE: 192.168.71.129:27017=PRIMARY, 192.168.71.129:27018=SECONDARY, 192.168.71.129:27019=SECONDARY
+
+rs0 [direct: primary] zhitu_ai> | | | | | | | port=27017 chat=1000000 context=100000 ai_plan=9 resume=2
+port=27018 chat=1000000 context=100000 ai_plan=9 resume=2
+port=27019 chat=1000000 context=100000 ai_plan=9 resume=2
+
+rs0 [direct: primary] zhitu_ai> 

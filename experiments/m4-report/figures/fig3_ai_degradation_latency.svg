@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" style="background:#fff;font-family:Microsoft YaHei,Arial,sans-serif">
+<text x="460.0" y="32" text-anchor="middle" font-size="19" font-weight="bold">AI 服务正常 → 降级 → 恢复：接口耗时与生成模式</text>
+<line x1="80" y1="355.0" x2="880" y2="355.0" stroke="#e5e7eb"/>
+<text x="70" y="359.0" text-anchor="end" font-size="11" fill="#6b7280">0</text>
+<line x1="80" y1="299.0" x2="880" y2="299.0" stroke="#e5e7eb"/>
+<text x="70" y="303.0" text-anchor="end" font-size="11" fill="#6b7280">1,700</text>
+<line x1="80" y1="243.0" x2="880" y2="243.0" stroke="#e5e7eb"/>
+<text x="70" y="247.0" text-anchor="end" font-size="11" fill="#6b7280">3,400</text>
+<line x1="80" y1="187.0" x2="880" y2="187.0" stroke="#e5e7eb"/>
+<text x="70" y="191.0" text-anchor="end" font-size="11" fill="#6b7280">5,100</text>
+<line x1="80" y1="131.0" x2="880" y2="131.0" stroke="#e5e7eb"/>
+<text x="70" y="135.0" text-anchor="end" font-size="11" fill="#6b7280">6,800</text>
+<line x1="80" y1="75.0" x2="880" y2="75.0" stroke="#e5e7eb"/>
+<text x="70" y="79.0" text-anchor="end" font-size="11" fill="#6b7280">8,500</text>
+<rect x="145.3" y="347.3" width="62" height="7.7" fill="#2563eb" rx="4"/>
+<text x="176.3" y="341.3" text-anchor="middle" font-size="11" font-weight="bold">232ms</text>
+<text x="176.3" y="365.3" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">LLM</text>
+<rect x="219.3" y="289.0" width="62" height="66.0" fill="#2563eb" rx="4"/>
+<text x="250.3" y="283.0" text-anchor="middle" font-size="11" font-weight="bold">2,005ms</text>
+<text x="250.3" y="307.0" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">LLM</text>
+<text x="213.3" y="379" text-anchor="middle" font-size="13" font-weight="bold">A_normal_llm</text>
+<text x="213.3" y="398" text-anchor="middle" font-size="11" fill="#4b5563">规划版本=7 / 简历版本=3</text>
+<rect x="412.0" y="148.6" width="62" height="206.4" fill="#f59e0b" rx="4"/>
+<text x="443.0" y="142.6" text-anchor="middle" font-size="11" font-weight="bold">6,267ms</text>
+<text x="443.0" y="166.6" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">OFFLINE_RULE</text>
+<rect x="486.0" y="122.0" width="62" height="233.0" fill="#f59e0b" rx="4"/>
+<text x="517.0" y="116.0" text-anchor="middle" font-size="11" font-weight="bold">7,072ms</text>
+<text x="517.0" y="140.0" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">OFFLINE_RULE</text>
+<text x="480.0" y="379" text-anchor="middle" font-size="13" font-weight="bold">B_degrade_offline</text>
+<text x="480.0" y="398" text-anchor="middle" font-size="11" fill="#4b5563">规划版本=8 / 简历版本=4</text>
+<rect x="678.7" y="351.8" width="62" height="3.2" fill="#2563eb" rx="4"/>
+<text x="709.7" y="345.8" text-anchor="middle" font-size="11" font-weight="bold">98ms</text>
+<text x="709.7" y="369.8" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">LLM</text>
+<rect x="752.7" y="324.8" width="62" height="30.2" fill="#2563eb" rx="4"/>
+<text x="783.7" y="318.8" text-anchor="middle" font-size="11" font-weight="bold">917ms</text>
+<text x="783.7" y="342.8" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">LLM</text>
+<text x="746.7" y="379" text-anchor="middle" font-size="13" font-weight="bold">C_recover_llm</text>
+<text x="746.7" y="398" text-anchor="middle" font-size="11" fill="#4b5563">规划版本=9 / 简历版本=5</text>
+<rect x="120" y="48" width="14" height="14" fill="#2563eb"/><text x="142" y="60" font-size="12">LLM 真实模型调用</text>
+<rect x="300" y="48" width="14" height="14" fill="#f59e0b"/><text x="322" y="60" font-size="12">OFFLINE_RULE 本地离线模板降级</text>
+</svg>

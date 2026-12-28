@@ -1,0 +1,35 @@
+[13:38:32] ========== MongoDB 副本集选举演练开始（2026-12-28 13:38:32）==========
+[13:38:32] 产物目录：/home/zzh/m4-artifacts/mongo-election-hard
+[13:38:32] 演练前副本集状态：192.168.71.129:27017=SECONDARY(health=1), 192.168.71.129:27018=PRIMARY(health=1), 192.168.71.129:27019=SECONDARY(health=1)
+[13:38:33] 当前 PRIMARY 地址：192.168.71.129:27018
+[13:38:33] 对应容器名：zhitu-mongo2
+[13:38:36] w:majority 写入探针容器已启动，预热 6 秒...
+[13:38:42] 预热完成，已记录 29 条探针
+cleared fault_probe_mongo
+[13:38:45] >>> docker kill zhitu-mongo2（SIGKILL 硬杀模拟 Primary 宕机，不做优雅交接），时刻 epoch_ms=1798436325015
+[13:38:45] docker kill 返回耗时：155ms，观察 28s 窗口...
+192.168.71.129:27017=PRIMARY(health=1), 192.168.71.129:27018=(not reachable/healthy)(health=0), 192.168.71.129:27019=SECONDARY(health=1)
+[13:39:14] >>> docker start zhitu-mongo2 恢复原 Primary，时刻 epoch_ms=1798436354401
+192.168.71.129:27017=PRIMARY(health=1), 192.168.71.129:27018=SECONDARY(health=1), 192.168.71.129:27019=SECONDARY(health=1)
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref("primaryPreferred") instead
+Setting read preference from "primary" to "primaryPreferred"
+node=zhitu-mongo count=263 chat_message=1000000
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref("primaryPreferred") instead
+Setting read preference from "primary" to "primaryPreferred"
+node=zhitu-mongo count=263 chat_message=1000000
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref("primaryPreferred") instead
+Setting read preference from "primary" to "primaryPreferred"
+node=zhitu-mongo2 count=263 chat_message=1000000
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref("primaryPreferred") instead
+Setting read preference from "primary" to "primaryPreferred"
+node=zhitu-mongo2 count=263 chat_message=1000000
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref("primaryPreferred") instead
+Setting read preference from "primary" to "primaryPreferred"
+node=zhitu-mongo3 count=263 chat_message=1000000
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref("primaryPreferred") instead
+Setting read preference from "primary" to "primaryPreferred"
+node=zhitu-mongo3 count=263 chat_message=1000000
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+ValueError: invalid literal for int() with base 10: '1798436325015\nkill_cmd_return_epoch_ms=1798436325170'
+[13:39:51] ========== MongoDB 选举演练完成：/home/zzh/m4-artifacts/mongo-election-hard ==========

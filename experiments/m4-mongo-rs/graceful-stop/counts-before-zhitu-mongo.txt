@@ -1,0 +1,3 @@
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref("primaryPreferred") instead
+Setting read preference from "primary" to "primaryPreferred"
+node=zhitu-mongo count=0 chat_message=1000000

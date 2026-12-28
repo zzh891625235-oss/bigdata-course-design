@@ -45,7 +45,7 @@ experiments/                    在虚拟机执行实验时生成的导入与压
 | `DB_PORT` | `4000` | `4000` |
 | `DB_NAME` | `zhitu_ai` | `zhitu_ai` |
 | `DB_PASSWORD` | 空 | 空（默认 root 无密码） |
-| `MONGO_URI` | `mongodb://127.0.0.1:27017/zhitu_ai` | `mongodb://192.168.71.129:27017/zhitu_ai` |
+| `MONGO_URI` | `mongodb://127.0.0.1:27017/zhitu_ai` | `mongodb://192.168.71.129:27017,192.168.71.129:27018,192.168.71.129:27019/zhitu_ai?replicaSet=rs0&w=majority` |
 | `AI_API_KEY` | 空（使用本地离线模板降级） | 按需配置，留空也能正常运行 |
 
 ## 4. 脚本速查（均在 `scripts/` 下）

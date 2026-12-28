@@ -1,0 +1,30 @@
+[13:35:40] ========== TiKV Raft Leader 故障演练开始（2026-12-28 13:35:40）==========
+[13:35:40] 产物目录：/home/zzh/m4-artifacts/tikv
+[13:35:41] 演练前 learning_behavior_event 行数=1000000，learning_behavior_log 行数=10655280
+store                 state        leaders   regions
+tikv1:20160            Up                36       102
+tikv3:20160            Up                35       102
+tikv2:20160            Up                31       102
+[13:35:41] 选定 Leader 最多的 TiKV 容器：zhitu-tikv1（store=tikv1）
+[13:35:41] 探针已启动（PID=29301），预热 5 秒...
+[13:35:46] 预热完成：已记录 24 条探针
+[13:35:46] >>> docker stop zhitu-tikv1 开始于 epoch_ms=1798436146272
+store                 state        leaders   regions
+tikv3:20160            Up                54       102
+tikv2:20160            Up                47       102
+tikv1:20160            Disconnected       1       102
+[13:36:11] >>> docker start zhitu-tikv1 开始于 epoch_ms=1798436171755
+store                 state        leaders   regions
+tikv2:20160            Up                37       102
+tikv3:20160            Up                37       102
+tikv1:20160            Up                28       102
+[13:36:37] 探针结束，共 190 条记录
+[13:36:37] 采集容器原始日志（since=2026-12-28T13:34:46）...
+[13:36:37] 恢复后业务表 learning_behavior_event 行数=1000000，探针表累计写入=190 行
+TiKV Raft Leader 故障演练探针统计（探针内容：单行 INSERT + 业务表点查）
+kill 时刻=1798436146272, start 恢复时刻=1798436171755, 故障持续=25.5s
+故障前预热期: 样本=24, OK=24, FAIL=0, 成功率=100.00%, 延迟P50=10ms, P99=18ms
+节点停止期间: 样本=48, OK=48, FAIL=0, 成功率=100.00%, 延迟P50=11ms, P99=15178ms
+恢复节点后  : 样本=118, OK=118, FAIL=0, 成功率=100.00%, 延迟P50=11ms, P99=44ms
+停止期间未发生探针失败。
+[13:36:37] ========== TiKV 演练完成：/home/zzh/m4-artifacts/tikv ==========

@@ -1,0 +1,13 @@
+MongoDB rs0 副本集选举演练统计（写入条件 w=majority, wtimeout=1500ms）
+故障前预热期: 样本=41, OK=41, FAIL=0, 成功率=100.00%, 写延迟P50=3ms, P99=6ms
+原 Primary 停止期间: 样本=104, OK=98, FAIL=6, 成功率=94.23%, 写延迟P50=3ms, P99=565ms
+原 Primary 恢复后  : 样本=155, OK=155, FAIL=0, 成功率=100.00%, 写延迟P50=3ms, P99=4ms
+首次写失败距 kill: 0.11s；最后写失败距 kill: 7.87s
+首次恢复成功写入距 kill: 9.42s（即副本集写不可用窗口约 9.31s）
+客户端收到 w:majority 成功确认的总写入次数 = 294
+三节点落盘核对: node=zhitu-mongo count=263 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo count=263 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo2 count=263 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo2 count=263 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo3 count=263 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo3 count=263 chat_message=1000000

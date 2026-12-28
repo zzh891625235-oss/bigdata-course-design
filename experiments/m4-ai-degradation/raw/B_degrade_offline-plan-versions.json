@@ -1,0 +1,62 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": [
+    {
+      "version": 8,
+      "mode": "OFFLINE_RULE",
+      "createdAt": "2026-12-28 13:41:05",
+      "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+      "contextSummary": "参考 MongoDB 历史规划 7 份、近期对话 5 条 + TiDB 学生档案"
+    },
+    {
+      "version": 7,
+      "mode": "LLM",
+      "createdAt": "2026-12-28 13:40:54",
+      "overview": "[MOCK-AI] 以就业为目标，围绕 Java 后端构建竞争力：大二打牢算法与工程基础，大三用实习和项目完成转变。",
+      "contextSummary": "参考 MongoDB 历史规划 6 份、近期对话 5 条 + TiDB 学生档案"
+    },
+    {
+      "version": 6,
+      "mode": "OFFLINE_RULE",
+      "createdAt": "2026-12-28 13:11:40",
+      "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+      "contextSummary": "参考 MongoDB 历史规划 5 份、近期对话 5 条 + TiDB 学生档案"
+    },
+    {
+      "version": 5,
+      "mode": "OFFLINE_RULE",
+      "createdAt": "2026-12-28 13:11:40",
+      "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+      "contextSummary": "参考 MongoDB 历史规划 4 份、近期对话 5 条 + TiDB 学生档案"
+    },
+    {
+      "version": 4,
+      "mode": "OFFLINE_RULE",
+      "createdAt": "2026-12-28 13:11:40",
+      "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+      "contextSummary": "参考 MongoDB 历史规划 3 份、近期对话 5 条 + TiDB 学生档案"
+    },
+    {
+      "version": 3,
+      "mode": "OFFLINE_RULE",
+      "createdAt": "2026-12-28 13:11:21",
+      "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+      "contextSummary": "参考 MongoDB 历史规划 2 份、近期对话 5 条 + TiDB 学生档案"
+    },
+    {
+      "version": 2,
+      "mode": "OFFLINE_RULE",
+      "createdAt": "2026-12-28 13:11:21",
+      "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+      "contextSummary": "参考 MongoDB 历史规划 1 份、近期对话 5 条 + TiDB 学生档案"
+    },
+    {
+      "version": 1,
+      "mode": "OFFLINE_RULE",
+      "createdAt": "2026-12-28 13:11:21",
+      "overview": "这是为你（机电 / 自动化 / 材料类 · 2024 · 目标前端开发）生成的规划框架。在「API 设置」中配置 Key 后，AI 会结合你的具体基础给出更贴合的版本。",
+      "contextSummary": "参考 MongoDB 历史规划 0 份、近期对话 5 条 + TiDB 学生档案"
+    }
+  ]
+}

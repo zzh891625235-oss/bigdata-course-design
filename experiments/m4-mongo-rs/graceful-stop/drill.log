@@ -1,0 +1,43 @@
+[13:36:45] ========== MongoDB 副本集选举演练开始（2026-12-28 13:36:45）==========
+[13:36:45] 产物目录：/home/zzh/m4-artifacts/mongo-election
+[13:36:46] 演练前副本集状态：192.168.71.129:27017=PRIMARY(health=1), 192.168.71.129:27018=SECONDARY(health=1), 192.168.71.129:27019=SECONDARY(health=1)
+[13:36:46] 当前 PRIMARY 地址：192.168.71.129:27017
+[13:36:46] 对应容器名：zhitu-mongo
+[13:36:50] w:majority 写入探针容器已启动，预热 6 秒...
+[13:36:56] 预热完成，已记录 29 条探针
+[13:36:56] >>> docker stop zhitu-mongo 模拟 Primary 宕机，时刻 epoch_ms=1798436216398
+[13:37:07] 已检测到新 PRIMARY（epoch_ms=1798436226570），继续观察 28s 窗口...
+192.168.71.129:27017=(not reachable/healthy)(health=0), 192.168.71.129:27018=PRIMARY(health=1), 192.168.71.129:27019=SECONDARY(health=1)
+[13:37:25] >>> docker start zhitu-mongo 恢复原 Primary，时刻 epoch_ms=1798436245160
+192.168.71.129:27017=SECONDARY(health=1), 192.168.71.129:27018=PRIMARY(health=1), 192.168.71.129:27019=SECONDARY(health=1)
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref("primaryPreferred") instead
+Setting read preference from "primary" to "primaryPreferred"
+node=zhitu-mongo count=326 chat_message=1000000
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref("primaryPreferred") instead
+Setting read preference from "primary" to "primaryPreferred"
+node=zhitu-mongo count=326 chat_message=1000000
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref("primaryPreferred") instead
+Setting read preference from "primary" to "primaryPreferred"
+node=zhitu-mongo2 count=326 chat_message=1000000
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref("primaryPreferred") instead
+Setting read preference from "primary" to "primaryPreferred"
+node=zhitu-mongo2 count=326 chat_message=1000000
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref("primaryPreferred") instead
+Setting read preference from "primary" to "primaryPreferred"
+node=zhitu-mongo3 count=326 chat_message=1000000
+DeprecationWarning: .setSecondaryOk() is deprecated. Use .setReadPref("primaryPreferred") instead
+Setting read preference from "primary" to "primaryPreferred"
+node=zhitu-mongo3 count=326 chat_message=1000000
+MongoDB rs0 副本集选举演练统计（写入条件 w=majority, wtimeout=1500ms）
+故障前预热期: 样本=29, OK=29, FAIL=0, 成功率=100.00%, 写延迟P50=3ms, P99=11ms
+原 Primary 停止期间: 样本=142, OK=142, FAIL=0, 成功率=100.00%, 写延迟P50=3ms, P99=5ms
+原 Primary 恢复后  : 样本=155, OK=155, FAIL=0, 成功率=100.00%, 写延迟P50=3ms, P99=4ms
+停止原 Primary 期间未出现写失败（异常，需核对探针是否正常工作）
+客户端收到 w:majority 成功确认的总写入次数 = 326
+三节点落盘核对: node=zhitu-mongo count=326 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo count=326 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo2 count=326 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo2 count=326 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo3 count=326 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo3 count=326 chat_message=1000000
+[13:38:02] ========== MongoDB 选举演练完成：/home/zzh/m4-artifacts/mongo-election ==========

@@ -1,0 +1,14 @@
+MongoDB rs0 副本集选举演练统计（写入条件 w=majority, wtimeout=1500ms）
+故障前预热期: 样本=29, OK=29, FAIL=0, 成功率=100.00%, 写延迟P50=3ms, P99=11ms
+原 Primary 停止期间: 样本=142, OK=142, FAIL=0, 成功率=100.00%, 写延迟P50=3ms, P99=5ms
+原 Primary 恢复后  : 样本=155, OK=155, FAIL=0, 成功率=100.00%, 写延迟P50=3ms, P99=4ms
+停止原 Primary 期间未出现写失败（异常，需核对探针是否正常工作）
+客户端收到 w:majority 成功确认的总写入次数 = 326
+三节点落盘核对: node=zhitu-mongo count=326 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo count=326 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo2 count=326 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo2 count=326 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo3 count=326 chat_message=1000000
+三节点落盘核对: node=zhitu-mongo3 count=326 chat_message=1000000
+
+[补充说明] 本组使用 docker stop 优雅停机：原生日志显示 MongoDB 在收到 SIGTERM 后立即执行 StepDown 与 Handing off election 将主角色移交给 27018，因此 0 写失败属于预期的优雅交接行为（并非探针异常）。

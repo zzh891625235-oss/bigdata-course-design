@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" style="background:#fff;font-family:Microsoft YaHei,Arial,sans-serif">
+<text x="480.0" y="30" text-anchor="middle" font-size="19" font-weight="bold">MongoDB rs0 副本集硬杀 Primary：w:majority 写入探针时序</text>
+<rect x="180.4" y="70" width="222.1" height="240" fill="#fee2e2" opacity="0.75"/>
+<rect x="402.5" y="70" width="479.0" height="240" fill="#dcfce7" opacity="0.45"/>
+<text x="188.4" y="88" font-size="12" font-weight="bold" fill="#dc2626">写不可用窗口 ≈ 9.31s（选举期）</text>
+<text x="442.9" y="88" font-size="12" fill="#15803d">新 Primary（27017）稳定服务</text>
+<text x="824.6" y="106" font-size="12" fill="#15803d">原节点重启恢复</text>
+<line x1="85" y1="310.0" x2="920" y2="310.0" stroke="#e5e7eb"/>
+<text x="75" y="314.0" text-anchor="end" font-size="11" fill="#6b7280">0ms</text>
+<line x1="85" y1="270.0" x2="920" y2="270.0" stroke="#e5e7eb"/>
+<text x="75" y="274.0" text-anchor="end" font-size="11" fill="#6b7280">300ms</text>
+<line x1="85" y1="230.0" x2="920" y2="230.0" stroke="#e5e7eb"/>
+<text x="75" y="234.0" text-anchor="end" font-size="11" fill="#6b7280">600ms</text>
+<line x1="85" y1="150.0" x2="920" y2="150.0" stroke="#e5e7eb"/>
+<text x="75" y="154.0" text-anchor="end" font-size="11" fill="#6b7280">1200ms</text>
+<line x1="85" y1="70.0" x2="920" y2="70.0" stroke="#e5e7eb"/>
+<text x="75" y="74.0" text-anchor="end" font-size="11" fill="#6b7280">1800ms</text>
+<text x="85.0" y="330" text-anchor="middle" font-size="11" fill="#6b7280">-4s</text>
+<text x="180.4" y="330" text-anchor="middle" font-size="11" fill="#6b7280">0s</text>
+<text x="275.9" y="330" text-anchor="middle" font-size="11" fill="#6b7280">4s</text>
+<text x="371.3" y="330" text-anchor="middle" font-size="11" fill="#6b7280">8s</text>
+<text x="466.7" y="330" text-anchor="middle" font-size="11" fill="#6b7280">12s</text>
+<text x="562.1" y="330" text-anchor="middle" font-size="11" fill="#6b7280">16s</text>
+<text x="657.6" y="330" text-anchor="middle" font-size="11" fill="#6b7280">20s</text>
+<text x="753.0" y="330" text-anchor="middle" font-size="11" fill="#6b7280">24s</text>
+<text x="848.4" y="330" text-anchor="middle" font-size="11" fill="#6b7280">28s</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.6" points="87.6,309.6 92.3,309.6 97.1,309.7 101.9,309.6 106.7,309.7 111.5,309.6 116.2,309.6 121.0,309.6 125.8,309.5 130.6,309.6 135.4,309.6 140.1,309.6 144.9,309.6 149.7,309.6 154.4,309.6 159.2,309.6 164.0,309.6 168.8,309.6 173.5,309.6 178.3,309.5 183.1,109.9 220.1,109.9 257.1,109.9 294.1,109.9 331.1,109.9 368.1,110.0 405.1,234.7 419.8,309.6 424.6,309.6 429.3,309.6 434.1,309.7 438.9,309.5 443.7,309.7 448.5,309.6 453.2,309.6 458.0,309.6 462.8,309.6 467.5,309.6 472.3,309.5 477.1,309.6 481.9,309.7 486.7,309.7 491.5,309.7 496.3,309.7 501.1,309.6 505.8,309.6 510.6,309.7 515.4,309.7 520.2,309.6 524.9,309.7 529.7,309.7 534.5,309.6 539.3,309.5 544.1,309.6 548.9,309.6 553.6,309.6 558.4,309.6 563.2,309.7 568.0,309.6 572.7,309.6 577.5,309.6 582.3,309.7 587.1,309.6 591.8,309.7 596.6,309.7 601.4,309.6 606.2,309.7 611.0,309.6 615.7,309.5 620.5,309.6 625.3,309.6 630.1,309.7 634.9,309.6 639.6,309.6 644.4,309.6 649.2,309.6 653.9,309.6 658.7,309.7 663.5,309.6 668.3,309.6 673.1,309.7 677.9,309.5 682.6,309.5 687.4,309.6 692.2,309.6 697.0,309.7 701.7,309.6 706.5,309.6 711.3,309.5 716.0,309.6 720.8,309.6 725.6,309.6 730.4,309.7 735.2,309.7 740.0,309.5 744.8,309.6 749.5,309.6 754.3,309.6 759.1,309.7 763.9,309.6 768.7,309.6 773.4,309.7 778.2,309.7 783.0,309.6 787.8,309.6 792.6,309.6 797.4,309.7 802.1,309.6 806.9,309.6 811.7,309.6 816.5,309.6 821.3,309.7 826.1,309.7 830.8,309.7 835.6,309.7 840.4,309.6 845.2,309.6 850.0,309.7 854.8,309.6 859.5,309.7 864.3,309.5 869.1,309.6 873.8,309.7 878.6,309.6 883.4,309.7 888.2,309.7 892.9,309.7 897.7,309.7 902.5,309.6 907.3,309.6 912.1,309.7 916.9,309.6"/>
+<circle cx="183.1" cy="109.9" r="5" fill="#dc2626"/>
+<circle cx="220.1" cy="109.9" r="5" fill="#dc2626"/>
+<circle cx="257.1" cy="109.9" r="5" fill="#dc2626"/>
+<circle cx="294.1" cy="109.9" r="5" fill="#dc2626"/>
+<circle cx="331.1" cy="109.9" r="5" fill="#dc2626"/>
+<circle cx="368.1" cy="110.0" r="5" fill="#dc2626"/>
+<circle cx="105" cy="355" r="5" fill="#dc2626"/><text x="117" y="359" font-size="12">写入失败点（共 6 次超时/连接失败，全部位于前 7.87s 内）</text>
+<text x="85" y="437" font-size="13" font-weight="bold">优雅停机交接 vs SIGKILL 硬杀对比（w:majority 探针）</text>
+<rect x="345" y="455" width="3" height="20" fill="#16a34a" rx="3"/>
+<text x="85" y="470" font-size="12">优雅停机 docker stop（交接选举）</text>
+<text x="358" y="470" font-size="12" font-weight="bold" fill="#16a34a">失败 0 次</text>
+<rect x="345" y="487" width="270" height="20" fill="#dc2626" rx="3"/>
+<text x="85" y="502" font-size="12">硬宕机 docker kill（故障选举）</text>
+<text x="625" y="502" font-size="12" font-weight="bold" fill="#dc2626">失败 6 次</text>
+</svg>
