@@ -19,6 +19,7 @@ const routes = [
       { path: 'growth', name: 'Growth', component: () => import('../views/Growth.vue'), meta: { title: '成长档案' } },
       { path: 'resume', name: 'Resume', component: () => import('../views/Resume.vue'), meta: { title: 'AI简历' } },
       { path: 'behavior', name: 'BehaviorAnalytics', component: () => import('../views/BehaviorAnalytics.vue'), meta: { title: '学习行为分析' } },
+      { path: 'oulad-analytics', name: 'OuladAnalytics', component: () => import('../views/OuladAnalytics.vue'), meta: { title: 'OULAD数据分析' } },
       { path: 'storage-bench', name: 'StorageBench', component: () => import('../views/StorageBench.vue'), meta: { title: '存储性能测试' } },
       { path: 'settings', name: 'Settings', component: () => import('../views/Settings.vue'), meta: { title: 'API设置' } },
       { path: 'admin', name: 'Admin', component: () => import('../views/Admin.vue'), meta: { title: '管理后台', requiresAdmin: true } },

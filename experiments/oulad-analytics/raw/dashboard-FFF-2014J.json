@@ -1,0 +1,2046 @@
+{
+  "httpTotalMs": 2482,
+  "response": {
+    "code": 200,
+    "message": "success",
+    "data": {
+      "filter": {
+        "codeModule": "FFF",
+        "codePresentation": "2014J"
+      },
+      "meta": {
+        "sourceTable": "learning_behavior_log",
+        "vleTable": "oulad_vle_resource",
+        "studentInfoTable": "oulad_student_info",
+        "courseTable": "oulad_course",
+        "dataset": "OULAD (Open University Learning Analytics Dataset)"
+      },
+      "kpi": {
+        "rowCount": 1210359,
+        "totalClicks": 5281809,
+        "distinctStudents": 2121,
+        "distinctSites": 449,
+        "avgClicksPerStudent": 2490.24,
+        "enrolledPairs": 2365,
+        "zeroClickPairs": 244,
+        "zeroClickPairPct": 10.32
+      },
+      "modules": [
+        {
+          "codeModule": "AAA",
+          "codePresentation": "2013J",
+          "recordCount": 180982,
+          "totalClicks": 648494,
+          "studentCount": 378,
+          "lengthDays": 268,
+          "avgClicksPerStudent": 1715.59
+        },
+        {
+          "codeModule": "AAA",
+          "codePresentation": "2014J",
+          "recordCount": 169316,
+          "totalClicks": 598158,
+          "studentCount": 357,
+          "lengthDays": 269,
+          "avgClicksPerStudent": 1675.51
+        },
+        {
+          "codeModule": "BBB",
+          "codePresentation": "2013B",
+          "recordCount": 403266,
+          "totalClicks": 1347911,
+          "studentCount": 1537,
+          "lengthDays": 240,
+          "avgClicksPerStudent": 876.98
+        },
+        {
+          "codeModule": "BBB",
+          "codePresentation": "2013J",
+          "recordCount": 452638,
+          "totalClicks": 1378656,
+          "studentCount": 1870,
+          "lengthDays": 268,
+          "avgClicksPerStudent": 737.25
+        },
+        {
+          "codeModule": "BBB",
+          "codePresentation": "2014B",
+          "recordCount": 273236,
+          "totalClicks": 833865,
+          "studentCount": 1294,
+          "lengthDays": 234,
+          "avgClicksPerStudent": 644.41
+        },
+        {
+          "codeModule": "BBB",
+          "codePresentation": "2014J",
+          "recordCount": 438424,
+          "totalClicks": 1673744,
+          "studentCount": 1921,
+          "lengthDays": 262,
+          "avgClicksPerStudent": 871.29
+        },
+        {
+          "codeModule": "CCC",
+          "codePresentation": "2014B",
+          "recordCount": 496181,
+          "totalClicks": 1889177,
+          "studentCount": 1681,
+          "lengthDays": 241,
+          "avgClicksPerStudent": 1123.84
+        },
+        {
+          "codeModule": "CCC",
+          "codePresentation": "2014J",
+          "recordCount": 711646,
+          "totalClicks": 2792972,
+          "studentCount": 2302,
+          "lengthDays": 269,
+          "avgClicksPerStudent": 1213.28
+        },
+        {
+          "codeModule": "DDD",
+          "codePresentation": "2013B",
+          "recordCount": 536837,
+          "totalClicks": 1387467,
+          "studentCount": 1214,
+          "lengthDays": 240,
+          "avgClicksPerStudent": 1142.89
+        },
+        {
+          "codeModule": "DDD",
+          "codePresentation": "2013J",
+          "recordCount": 680806,
+          "totalClicks": 1757214,
+          "studentCount": 1768,
+          "lengthDays": 261,
+          "avgClicksPerStudent": 993.9
+        },
+        {
+          "codeModule": "DDD",
+          "codePresentation": "2014B",
+          "recordCount": 379942,
+          "totalClicks": 947657,
+          "studentCount": 1116,
+          "lengthDays": 241,
+          "avgClicksPerStudent": 849.16
+        },
+        {
+          "codeModule": "DDD",
+          "codePresentation": "2014J",
+          "recordCount": 568901,
+          "totalClicks": 1437751,
+          "studentCount": 1647,
+          "lengthDays": 262,
+          "avgClicksPerStudent": 872.95
+        },
+        {
+          "codeModule": "EEE",
+          "codePresentation": "2013J",
+          "recordCount": 356262,
+          "totalClicks": 1535953,
+          "studentCount": 964,
+          "lengthDays": 268,
+          "avgClicksPerStudent": 1593.31
+        },
+        {
+          "codeModule": "EEE",
+          "codePresentation": "2014B",
+          "recordCount": 202224,
+          "totalClicks": 832038,
+          "studentCount": 624,
+          "lengthDays": 241,
+          "avgClicksPerStudent": 1333.39
+        },
+        {
+          "codeModule": "EEE",
+          "codePresentation": "2014J",
+          "recordCount": 402947,
+          "totalClicks": 1616236,
+          "studentCount": 1097,
+          "lengthDays": 269,
+          "avgClicksPerStudent": 1473.32
+        },
+        {
+          "codeModule": "FFF",
+          "codePresentation": "2013B",
+          "recordCount": 946765,
+          "totalClicks": 4220055,
+          "studentCount": 1510,
+          "lengthDays": 240,
+          "avgClicksPerStudent": 2794.74
+        },
+        {
+          "codeModule": "FFF",
+          "codePresentation": "2013J",
+          "recordCount": 1172101,
+          "totalClicks": 5116439,
+          "studentCount": 2098,
+          "lengthDays": 268,
+          "avgClicksPerStudent": 2438.72
+        },
+        {
+          "codeModule": "FFF",
+          "codePresentation": "2014B",
+          "recordCount": 685274,
+          "totalClicks": 2975619,
+          "studentCount": 1363,
+          "lengthDays": 241,
+          "avgClicksPerStudent": 2183.14
+        },
+        {
+          "codeModule": "FFF",
+          "codePresentation": "2014J",
+          "recordCount": 1210359,
+          "totalClicks": 5281809,
+          "studentCount": 2121,
+          "lengthDays": 269,
+          "avgClicksPerStudent": 2490.24
+        },
+        {
+          "codeModule": "GGG",
+          "codePresentation": "2013J",
+          "recordCount": 145995,
+          "totalClicks": 509091,
+          "studentCount": 895,
+          "lengthDays": 261,
+          "avgClicksPerStudent": 568.82
+        },
+        {
+          "codeModule": "GGG",
+          "codePresentation": "2014B",
+          "recordCount": 123319,
+          "totalClicks": 425165,
+          "studentCount": 773,
+          "lengthDays": 241,
+          "avgClicksPerStudent": 550.02
+        },
+        {
+          "codeModule": "GGG",
+          "codePresentation": "2014J",
+          "recordCount": 117859,
+          "totalClicks": 399628,
+          "studentCount": 698,
+          "lengthDays": 269,
+          "avgClicksPerStudent": 572.53
+        }
+      ],
+      "moduleSummary": [
+        {
+          "codeModule": "AAA",
+          "totalClicks": 1246652,
+          "recordCount": 350298,
+          "presentations": 2,
+          "clickPct": 3.15
+        },
+        {
+          "codeModule": "BBB",
+          "totalClicks": 5234176,
+          "recordCount": 1567564,
+          "presentations": 4,
+          "clickPct": 13.22
+        },
+        {
+          "codeModule": "CCC",
+          "totalClicks": 4682149,
+          "recordCount": 1207827,
+          "presentations": 2,
+          "clickPct": 11.82
+        },
+        {
+          "codeModule": "DDD",
+          "totalClicks": 5530089,
+          "recordCount": 2166486,
+          "presentations": 4,
+          "clickPct": 13.96
+        },
+        {
+          "codeModule": "EEE",
+          "totalClicks": 3984227,
+          "recordCount": 961433,
+          "presentations": 3,
+          "clickPct": 10.06
+        },
+        {
+          "codeModule": "FFF",
+          "totalClicks": 17593922,
+          "recordCount": 4014499,
+          "presentations": 4,
+          "clickPct": 44.42
+        },
+        {
+          "codeModule": "GGG",
+          "totalClicks": 1333884,
+          "recordCount": 387173,
+          "presentations": 3,
+          "clickPct": 3.37
+        }
+      ],
+      "dailyTrend": [
+        {
+          "date": -18,
+          "clicks": 26946,
+          "records": 8775
+        },
+        {
+          "date": -17,
+          "clicks": 13120,
+          "records": 4660
+        },
+        {
+          "date": -16,
+          "clicks": 8709,
+          "records": 3199
+        },
+        {
+          "date": -15,
+          "clicks": 6742,
+          "records": 2398
+        },
+        {
+          "date": -14,
+          "clicks": 6129,
+          "records": 2347
+        },
+        {
+          "date": -13,
+          "clicks": 7857,
+          "records": 2749
+        },
+        {
+          "date": -12,
+          "clicks": 6242,
+          "records": 2345
+        },
+        {
+          "date": -11,
+          "clicks": 9007,
+          "records": 3204
+        },
+        {
+          "date": -10,
+          "clicks": 8490,
+          "records": 2870
+        },
+        {
+          "date": -9,
+          "clicks": 7369,
+          "records": 2529
+        },
+        {
+          "date": -8,
+          "clicks": 5923,
+          "records": 2110
+        },
+        {
+          "date": -7,
+          "clicks": 7460,
+          "records": 2506
+        },
+        {
+          "date": -6,
+          "clicks": 9103,
+          "records": 3004
+        },
+        {
+          "date": -5,
+          "clicks": 13185,
+          "records": 4129
+        },
+        {
+          "date": -4,
+          "clicks": 15128,
+          "records": 4445
+        },
+        {
+          "date": -3,
+          "clicks": 16141,
+          "records": 4937
+        },
+        {
+          "date": -2,
+          "clicks": 22275,
+          "records": 6012
+        },
+        {
+          "date": -1,
+          "clicks": 22150,
+          "records": 6420
+        },
+        {
+          "date": 0,
+          "clicks": 39533,
+          "records": 10584
+        },
+        {
+          "date": 1,
+          "clicks": 35492,
+          "records": 9600
+        },
+        {
+          "date": 2,
+          "clicks": 47077,
+          "records": 12414
+        },
+        {
+          "date": 3,
+          "clicks": 40098,
+          "records": 10507
+        },
+        {
+          "date": 4,
+          "clicks": 35586,
+          "records": 9514
+        },
+        {
+          "date": 5,
+          "clicks": 31580,
+          "records": 8358
+        },
+        {
+          "date": 6,
+          "clicks": 26934,
+          "records": 7277
+        },
+        {
+          "date": 7,
+          "clicks": 25886,
+          "records": 7070
+        },
+        {
+          "date": 8,
+          "clicks": 30100,
+          "records": 8063
+        },
+        {
+          "date": 9,
+          "clicks": 35971,
+          "records": 8991
+        },
+        {
+          "date": 10,
+          "clicks": 32170,
+          "records": 8219
+        },
+        {
+          "date": 11,
+          "clicks": 31415,
+          "records": 7952
+        },
+        {
+          "date": 12,
+          "clicks": 28374,
+          "records": 7077
+        },
+        {
+          "date": 13,
+          "clicks": 26192,
+          "records": 6565
+        },
+        {
+          "date": 14,
+          "clicks": 25752,
+          "records": 6355
+        },
+        {
+          "date": 15,
+          "clicks": 37280,
+          "records": 8396
+        },
+        {
+          "date": 16,
+          "clicks": 42459,
+          "records": 9892
+        },
+        {
+          "date": 17,
+          "clicks": 40717,
+          "records": 9285
+        },
+        {
+          "date": 18,
+          "clicks": 39727,
+          "records": 9138
+        },
+        {
+          "date": 19,
+          "clicks": 33008,
+          "records": 8147
+        },
+        {
+          "date": 20,
+          "clicks": 30354,
+          "records": 7087
+        },
+        {
+          "date": 21,
+          "clicks": 33092,
+          "records": 7797
+        },
+        {
+          "date": 22,
+          "clicks": 47148,
+          "records": 11326
+        },
+        {
+          "date": 23,
+          "clicks": 50914,
+          "records": 12968
+        },
+        {
+          "date": 24,
+          "clicks": 38717,
+          "records": 9112
+        },
+        {
+          "date": 25,
+          "clicks": 29291,
+          "records": 6312
+        },
+        {
+          "date": 26,
+          "clicks": 25404,
+          "records": 5906
+        },
+        {
+          "date": 27,
+          "clicks": 19457,
+          "records": 4467
+        },
+        {
+          "date": 28,
+          "clicks": 22678,
+          "records": 4968
+        },
+        {
+          "date": 29,
+          "clicks": 27060,
+          "records": 5971
+        },
+        {
+          "date": 30,
+          "clicks": 29925,
+          "records": 6740
+        },
+        {
+          "date": 31,
+          "clicks": 30581,
+          "records": 6575
+        },
+        {
+          "date": 32,
+          "clicks": 25885,
+          "records": 5928
+        },
+        {
+          "date": 33,
+          "clicks": 25348,
+          "records": 5591
+        },
+        {
+          "date": 34,
+          "clicks": 20295,
+          "records": 4841
+        },
+        {
+          "date": 35,
+          "clicks": 19865,
+          "records": 4681
+        },
+        {
+          "date": 36,
+          "clicks": 23207,
+          "records": 5301
+        },
+        {
+          "date": 37,
+          "clicks": 27643,
+          "records": 6322
+        },
+        {
+          "date": 38,
+          "clicks": 23496,
+          "records": 5952
+        },
+        {
+          "date": 39,
+          "clicks": 23167,
+          "records": 5613
+        },
+        {
+          "date": 40,
+          "clicks": 20643,
+          "records": 5182
+        },
+        {
+          "date": 41,
+          "clicks": 15328,
+          "records": 4043
+        },
+        {
+          "date": 42,
+          "clicks": 19293,
+          "records": 4226
+        },
+        {
+          "date": 43,
+          "clicks": 22835,
+          "records": 5184
+        },
+        {
+          "date": 44,
+          "clicks": 26846,
+          "records": 6329
+        },
+        {
+          "date": 45,
+          "clicks": 26530,
+          "records": 6310
+        },
+        {
+          "date": 46,
+          "clicks": 26014,
+          "records": 6088
+        },
+        {
+          "date": 47,
+          "clicks": 24699,
+          "records": 6128
+        },
+        {
+          "date": 48,
+          "clicks": 21992,
+          "records": 5693
+        },
+        {
+          "date": 49,
+          "clicks": 23982,
+          "records": 6159
+        },
+        {
+          "date": 50,
+          "clicks": 35174,
+          "records": 8951
+        },
+        {
+          "date": 51,
+          "clicks": 44090,
+          "records": 11464
+        },
+        {
+          "date": 52,
+          "clicks": 29606,
+          "records": 7742
+        },
+        {
+          "date": 53,
+          "clicks": 21397,
+          "records": 5172
+        },
+        {
+          "date": 54,
+          "clicks": 17740,
+          "records": 4192
+        },
+        {
+          "date": 55,
+          "clicks": 13808,
+          "records": 3323
+        },
+        {
+          "date": 56,
+          "clicks": 13507,
+          "records": 3225
+        },
+        {
+          "date": 57,
+          "clicks": 15922,
+          "records": 3738
+        },
+        {
+          "date": 58,
+          "clicks": 20190,
+          "records": 4883
+        },
+        {
+          "date": 59,
+          "clicks": 19071,
+          "records": 4716
+        },
+        {
+          "date": 60,
+          "clicks": 19079,
+          "records": 4525
+        },
+        {
+          "date": 61,
+          "clicks": 18581,
+          "records": 4555
+        },
+        {
+          "date": 62,
+          "clicks": 13530,
+          "records": 3611
+        },
+        {
+          "date": 63,
+          "clicks": 13122,
+          "records": 3408
+        },
+        {
+          "date": 64,
+          "clicks": 16236,
+          "records": 4091
+        },
+        {
+          "date": 65,
+          "clicks": 19902,
+          "records": 5016
+        },
+        {
+          "date": 66,
+          "clicks": 18380,
+          "records": 5032
+        },
+        {
+          "date": 67,
+          "clicks": 16299,
+          "records": 4334
+        },
+        {
+          "date": 68,
+          "clicks": 14963,
+          "records": 4136
+        },
+        {
+          "date": 69,
+          "clicks": 10981,
+          "records": 2997
+        },
+        {
+          "date": 70,
+          "clicks": 9668,
+          "records": 2576
+        },
+        {
+          "date": 71,
+          "clicks": 11977,
+          "records": 3243
+        },
+        {
+          "date": 72,
+          "clicks": 15383,
+          "records": 4029
+        },
+        {
+          "date": 73,
+          "clicks": 14702,
+          "records": 4136
+        },
+        {
+          "date": 74,
+          "clicks": 13505,
+          "records": 3712
+        },
+        {
+          "date": 75,
+          "clicks": 12079,
+          "records": 3255
+        },
+        {
+          "date": 76,
+          "clicks": 8599,
+          "records": 2494
+        },
+        {
+          "date": 77,
+          "clicks": 9200,
+          "records": 2244
+        },
+        {
+          "date": 78,
+          "clicks": 11010,
+          "records": 2744
+        },
+        {
+          "date": 79,
+          "clicks": 11122,
+          "records": 2992
+        },
+        {
+          "date": 80,
+          "clicks": 9543,
+          "records": 2551
+        },
+        {
+          "date": 81,
+          "clicks": 6378,
+          "records": 1742
+        },
+        {
+          "date": 82,
+          "clicks": 2861,
+          "records": 842
+        },
+        {
+          "date": 83,
+          "clicks": 6178,
+          "records": 1606
+        },
+        {
+          "date": 84,
+          "clicks": 10008,
+          "records": 2564
+        },
+        {
+          "date": 85,
+          "clicks": 12345,
+          "records": 3129
+        },
+        {
+          "date": 86,
+          "clicks": 16542,
+          "records": 4145
+        },
+        {
+          "date": 87,
+          "clicks": 17163,
+          "records": 4484
+        },
+        {
+          "date": 88,
+          "clicks": 10497,
+          "records": 3128
+        },
+        {
+          "date": 89,
+          "clicks": 12085,
+          "records": 3456
+        },
+        {
+          "date": 90,
+          "clicks": 20032,
+          "records": 5648
+        },
+        {
+          "date": 91,
+          "clicks": 22985,
+          "records": 6354
+        },
+        {
+          "date": 92,
+          "clicks": 31735,
+          "records": 8381
+        },
+        {
+          "date": 93,
+          "clicks": 37774,
+          "records": 9368
+        },
+        {
+          "date": 94,
+          "clicks": 25874,
+          "records": 6591
+        },
+        {
+          "date": 95,
+          "clicks": 17702,
+          "records": 4381
+        },
+        {
+          "date": 96,
+          "clicks": 18327,
+          "records": 4332
+        },
+        {
+          "date": 97,
+          "clicks": 14164,
+          "records": 3399
+        },
+        {
+          "date": 98,
+          "clicks": 15357,
+          "records": 3358
+        },
+        {
+          "date": 99,
+          "clicks": 19834,
+          "records": 4157
+        },
+        {
+          "date": 100,
+          "clicks": 24001,
+          "records": 5111
+        },
+        {
+          "date": 101,
+          "clicks": 21073,
+          "records": 4595
+        },
+        {
+          "date": 102,
+          "clicks": 17960,
+          "records": 3850
+        },
+        {
+          "date": 103,
+          "clicks": 18048,
+          "records": 3908
+        },
+        {
+          "date": 104,
+          "clicks": 14000,
+          "records": 3098
+        },
+        {
+          "date": 105,
+          "clicks": 14595,
+          "records": 3123
+        },
+        {
+          "date": 106,
+          "clicks": 18337,
+          "records": 3717
+        },
+        {
+          "date": 107,
+          "clicks": 20123,
+          "records": 4264
+        },
+        {
+          "date": 108,
+          "clicks": 19053,
+          "records": 4030
+        },
+        {
+          "date": 109,
+          "clicks": 17002,
+          "records": 3646
+        },
+        {
+          "date": 110,
+          "clicks": 14537,
+          "records": 3128
+        },
+        {
+          "date": 111,
+          "clicks": 11408,
+          "records": 2675
+        },
+        {
+          "date": 112,
+          "clicks": 15827,
+          "records": 3102
+        },
+        {
+          "date": 113,
+          "clicks": 19447,
+          "records": 3508
+        },
+        {
+          "date": 114,
+          "clicks": 19955,
+          "records": 4253
+        },
+        {
+          "date": 115,
+          "clicks": 19024,
+          "records": 4089
+        },
+        {
+          "date": 116,
+          "clicks": 17604,
+          "records": 3721
+        },
+        {
+          "date": 117,
+          "clicks": 16030,
+          "records": 3360
+        },
+        {
+          "date": 118,
+          "clicks": 11161,
+          "records": 2608
+        },
+        {
+          "date": 119,
+          "clicks": 11403,
+          "records": 2792
+        },
+        {
+          "date": 120,
+          "clicks": 14681,
+          "records": 3359
+        },
+        {
+          "date": 121,
+          "clicks": 17207,
+          "records": 3948
+        },
+        {
+          "date": 122,
+          "clicks": 15687,
+          "records": 3637
+        },
+        {
+          "date": 123,
+          "clicks": 14151,
+          "records": 3328
+        },
+        {
+          "date": 124,
+          "clicks": 14107,
+          "records": 3375
+        },
+        {
+          "date": 125,
+          "clicks": 10988,
+          "records": 2594
+        },
+        {
+          "date": 126,
+          "clicks": 12735,
+          "records": 3166
+        },
+        {
+          "date": 127,
+          "clicks": 14936,
+          "records": 3882
+        },
+        {
+          "date": 128,
+          "clicks": 19936,
+          "records": 4851
+        },
+        {
+          "date": 129,
+          "clicks": 18014,
+          "records": 4651
+        },
+        {
+          "date": 130,
+          "clicks": 18745,
+          "records": 4838
+        },
+        {
+          "date": 131,
+          "clicks": 18337,
+          "records": 4573
+        },
+        {
+          "date": 132,
+          "clicks": 18106,
+          "records": 4554
+        },
+        {
+          "date": 133,
+          "clicks": 22705,
+          "records": 5496
+        },
+        {
+          "date": 134,
+          "clicks": 32946,
+          "records": 7969
+        },
+        {
+          "date": 135,
+          "clicks": 43678,
+          "records": 10188
+        },
+        {
+          "date": 136,
+          "clicks": 33107,
+          "records": 7681
+        },
+        {
+          "date": 137,
+          "clicks": 18276,
+          "records": 4348
+        },
+        {
+          "date": 138,
+          "clicks": 19089,
+          "records": 4299
+        },
+        {
+          "date": 139,
+          "clicks": 16724,
+          "records": 3719
+        },
+        {
+          "date": 140,
+          "clicks": 19278,
+          "records": 4077
+        },
+        {
+          "date": 141,
+          "clicks": 24261,
+          "records": 5003
+        },
+        {
+          "date": 142,
+          "clicks": 26239,
+          "records": 5781
+        },
+        {
+          "date": 143,
+          "clicks": 23601,
+          "records": 5009
+        },
+        {
+          "date": 144,
+          "clicks": 20360,
+          "records": 4423
+        },
+        {
+          "date": 145,
+          "clicks": 18417,
+          "records": 4186
+        },
+        {
+          "date": 146,
+          "clicks": 16113,
+          "records": 3584
+        },
+        {
+          "date": 147,
+          "clicks": 17144,
+          "records": 3963
+        },
+        {
+          "date": 148,
+          "clicks": 20962,
+          "records": 4608
+        },
+        {
+          "date": 149,
+          "clicks": 26190,
+          "records": 5602
+        },
+        {
+          "date": 150,
+          "clicks": 21115,
+          "records": 4635
+        },
+        {
+          "date": 151,
+          "clicks": 22123,
+          "records": 5037
+        },
+        {
+          "date": 152,
+          "clicks": 18269,
+          "records": 3931
+        },
+        {
+          "date": 153,
+          "clicks": 13670,
+          "records": 3154
+        },
+        {
+          "date": 154,
+          "clicks": 22441,
+          "records": 3719
+        },
+        {
+          "date": 155,
+          "clicks": 21536,
+          "records": 4190
+        },
+        {
+          "date": 156,
+          "clicks": 22861,
+          "records": 4454
+        },
+        {
+          "date": 157,
+          "clicks": 20784,
+          "records": 3942
+        },
+        {
+          "date": 158,
+          "clicks": 21975,
+          "records": 4114
+        },
+        {
+          "date": 159,
+          "clicks": 17195,
+          "records": 3522
+        },
+        {
+          "date": 160,
+          "clicks": 15601,
+          "records": 2890
+        },
+        {
+          "date": 161,
+          "clicks": 12734,
+          "records": 2648
+        },
+        {
+          "date": 162,
+          "clicks": 14019,
+          "records": 2925
+        },
+        {
+          "date": 163,
+          "clicks": 17587,
+          "records": 3820
+        },
+        {
+          "date": 164,
+          "clicks": 18836,
+          "records": 3765
+        },
+        {
+          "date": 165,
+          "clicks": 16252,
+          "records": 3480
+        },
+        {
+          "date": 166,
+          "clicks": 12669,
+          "records": 2987
+        },
+        {
+          "date": 167,
+          "clicks": 11701,
+          "records": 2643
+        },
+        {
+          "date": 168,
+          "clicks": 11566,
+          "records": 2450
+        },
+        {
+          "date": 169,
+          "clicks": 12662,
+          "records": 2703
+        },
+        {
+          "date": 170,
+          "clicks": 15861,
+          "records": 3448
+        },
+        {
+          "date": 171,
+          "clicks": 13263,
+          "records": 2991
+        },
+        {
+          "date": 172,
+          "clicks": 14608,
+          "records": 3161
+        },
+        {
+          "date": 173,
+          "clicks": 12271,
+          "records": 2636
+        },
+        {
+          "date": 174,
+          "clicks": 9728,
+          "records": 2075
+        },
+        {
+          "date": 175,
+          "clicks": 11364,
+          "records": 2395
+        },
+        {
+          "date": 176,
+          "clicks": 11408,
+          "records": 2582
+        },
+        {
+          "date": 177,
+          "clicks": 16160,
+          "records": 3230
+        },
+        {
+          "date": 178,
+          "clicks": 15327,
+          "records": 3236
+        },
+        {
+          "date": 179,
+          "clicks": 13533,
+          "records": 2804
+        },
+        {
+          "date": 180,
+          "clicks": 10138,
+          "records": 2277
+        },
+        {
+          "date": 181,
+          "clicks": 10631,
+          "records": 2115
+        },
+        {
+          "date": 182,
+          "clicks": 10160,
+          "records": 1903
+        },
+        {
+          "date": 183,
+          "clicks": 10467,
+          "records": 2037
+        },
+        {
+          "date": 184,
+          "clicks": 12756,
+          "records": 2624
+        },
+        {
+          "date": 185,
+          "clicks": 11642,
+          "records": 2742
+        },
+        {
+          "date": 186,
+          "clicks": 10526,
+          "records": 2705
+        },
+        {
+          "date": 187,
+          "clicks": 9849,
+          "records": 2527
+        },
+        {
+          "date": 188,
+          "clicks": 8004,
+          "records": 2011
+        },
+        {
+          "date": 189,
+          "clicks": 10051,
+          "records": 2372
+        },
+        {
+          "date": 190,
+          "clicks": 13129,
+          "records": 2922
+        },
+        {
+          "date": 191,
+          "clicks": 12660,
+          "records": 3467
+        },
+        {
+          "date": 192,
+          "clicks": 14143,
+          "records": 3428
+        },
+        {
+          "date": 193,
+          "clicks": 14367,
+          "records": 3511
+        },
+        {
+          "date": 194,
+          "clicks": 14008,
+          "records": 3518
+        },
+        {
+          "date": 195,
+          "clicks": 12159,
+          "records": 3217
+        },
+        {
+          "date": 196,
+          "clicks": 14180,
+          "records": 3624
+        },
+        {
+          "date": 197,
+          "clicks": 23006,
+          "records": 5307
+        },
+        {
+          "date": 198,
+          "clicks": 32684,
+          "records": 7146
+        },
+        {
+          "date": 199,
+          "clicks": 24156,
+          "records": 4774
+        },
+        {
+          "date": 200,
+          "clicks": 13190,
+          "records": 2769
+        },
+        {
+          "date": 201,
+          "clicks": 13006,
+          "records": 2577
+        },
+        {
+          "date": 202,
+          "clicks": 12144,
+          "records": 2458
+        },
+        {
+          "date": 203,
+          "clicks": 12554,
+          "records": 2479
+        },
+        {
+          "date": 204,
+          "clicks": 15656,
+          "records": 2986
+        },
+        {
+          "date": 205,
+          "clicks": 16045,
+          "records": 3486
+        },
+        {
+          "date": 206,
+          "clicks": 20706,
+          "records": 3633
+        },
+        {
+          "date": 207,
+          "clicks": 20451,
+          "records": 3748
+        },
+        {
+          "date": 208,
+          "clicks": 19078,
+          "records": 3229
+        },
+        {
+          "date": 209,
+          "clicks": 13172,
+          "records": 2503
+        },
+        {
+          "date": 210,
+          "clicks": 12382,
+          "records": 2466
+        },
+        {
+          "date": 211,
+          "clicks": 17018,
+          "records": 2982
+        },
+        {
+          "date": 212,
+          "clicks": 22705,
+          "records": 4016
+        },
+        {
+          "date": 213,
+          "clicks": 22952,
+          "records": 4281
+        },
+        {
+          "date": 214,
+          "clicks": 20321,
+          "records": 4125
+        },
+        {
+          "date": 215,
+          "clicks": 19761,
+          "records": 3910
+        },
+        {
+          "date": 216,
+          "clicks": 15122,
+          "records": 2944
+        },
+        {
+          "date": 217,
+          "clicks": 22729,
+          "records": 3622
+        },
+        {
+          "date": 218,
+          "clicks": 23637,
+          "records": 4020
+        },
+        {
+          "date": 219,
+          "clicks": 25628,
+          "records": 4611
+        },
+        {
+          "date": 220,
+          "clicks": 21394,
+          "records": 4015
+        },
+        {
+          "date": 221,
+          "clicks": 20141,
+          "records": 3797
+        },
+        {
+          "date": 222,
+          "clicks": 18121,
+          "records": 3446
+        },
+        {
+          "date": 223,
+          "clicks": 13836,
+          "records": 2764
+        },
+        {
+          "date": 224,
+          "clicks": 18798,
+          "records": 3424
+        },
+        {
+          "date": 225,
+          "clicks": 24596,
+          "records": 4209
+        },
+        {
+          "date": 226,
+          "clicks": 25903,
+          "records": 4669
+        },
+        {
+          "date": 227,
+          "clicks": 25928,
+          "records": 4293
+        },
+        {
+          "date": 228,
+          "clicks": 22206,
+          "records": 4224
+        },
+        {
+          "date": 229,
+          "clicks": 19923,
+          "records": 3642
+        },
+        {
+          "date": 230,
+          "clicks": 19500,
+          "records": 3607
+        },
+        {
+          "date": 231,
+          "clicks": 19733,
+          "records": 3394
+        },
+        {
+          "date": 232,
+          "clicks": 24417,
+          "records": 4201
+        },
+        {
+          "date": 233,
+          "clicks": 31829,
+          "records": 5157
+        },
+        {
+          "date": 234,
+          "clicks": 28906,
+          "records": 5229
+        },
+        {
+          "date": 235,
+          "clicks": 32482,
+          "records": 5536
+        },
+        {
+          "date": 236,
+          "clicks": 33975,
+          "records": 5488
+        },
+        {
+          "date": 237,
+          "clicks": 33482,
+          "records": 5436
+        },
+        {
+          "date": 238,
+          "clicks": 39599,
+          "records": 6474
+        },
+        {
+          "date": 239,
+          "clicks": 56164,
+          "records": 8592
+        },
+        {
+          "date": 240,
+          "clicks": 73321,
+          "records": 10882
+        },
+        {
+          "date": 241,
+          "clicks": 49712,
+          "records": 6835
+        },
+        {
+          "date": 242,
+          "clicks": 5269,
+          "records": 1361
+        },
+        {
+          "date": 243,
+          "clicks": 2520,
+          "records": 889
+        },
+        {
+          "date": 244,
+          "clicks": 1951,
+          "records": 631
+        },
+        {
+          "date": 245,
+          "clicks": 1374,
+          "records": 512
+        },
+        {
+          "date": 246,
+          "clicks": 1773,
+          "records": 721
+        },
+        {
+          "date": 247,
+          "clicks": 1453,
+          "records": 581
+        },
+        {
+          "date": 248,
+          "clicks": 1349,
+          "records": 601
+        },
+        {
+          "date": 249,
+          "clicks": 1101,
+          "records": 518
+        },
+        {
+          "date": 250,
+          "clicks": 907,
+          "records": 382
+        },
+        {
+          "date": 251,
+          "clicks": 759,
+          "records": 402
+        },
+        {
+          "date": 252,
+          "clicks": 514,
+          "records": 253
+        },
+        {
+          "date": 253,
+          "clicks": 654,
+          "records": 338
+        },
+        {
+          "date": 254,
+          "clicks": 1155,
+          "records": 463
+        },
+        {
+          "date": 255,
+          "clicks": 890,
+          "records": 416
+        },
+        {
+          "date": 256,
+          "clicks": 708,
+          "records": 368
+        },
+        {
+          "date": 257,
+          "clicks": 560,
+          "records": 302
+        },
+        {
+          "date": 258,
+          "clicks": 645,
+          "records": 326
+        },
+        {
+          "date": 259,
+          "clicks": 452,
+          "records": 233
+        },
+        {
+          "date": 260,
+          "clicks": 438,
+          "records": 265
+        },
+        {
+          "date": 261,
+          "clicks": 734,
+          "records": 414
+        },
+        {
+          "date": 262,
+          "clicks": 714,
+          "records": 357
+        },
+        {
+          "date": 263,
+          "clicks": 485,
+          "records": 290
+        },
+        {
+          "date": 264,
+          "clicks": 615,
+          "records": 289
+        },
+        {
+          "date": 265,
+          "clicks": 432,
+          "records": 253
+        },
+        {
+          "date": 266,
+          "clicks": 333,
+          "records": 175
+        },
+        {
+          "date": 267,
+          "clicks": 445,
+          "records": 226
+        },
+        {
+          "date": 268,
+          "clicks": 504,
+          "records": 287
+        },
+        {
+          "date": 269,
+          "clicks": 486,
+          "records": 288
+        }
+      ],
+      "rhythm": {
+        "preCourseClicks": 211976,
+        "preCourseClicksPct": 4.01,
+        "topPeaks": [
+          {
+            "date": 240,
+            "clicks": 73321
+          },
+          {
+            "date": 239,
+            "clicks": 56164
+          },
+          {
+            "date": 23,
+            "clicks": 50914
+          },
+          {
+            "date": 241,
+            "clicks": 49712
+          },
+          {
+            "date": 22,
+            "clicks": 47148
+          }
+        ]
+      },
+      "activityTypes": [
+        {
+          "activityType": "oucontent",
+          "label": "课件阅读",
+          "fullLabel": "课件阅读(oucontent)",
+          "totalClicks": 2017919,
+          "recordCount": 321499,
+          "distinctSites": 103,
+          "clickPct": 38.21
+        },
+        {
+          "activityType": "quiz",
+          "label": "在线测验",
+          "fullLabel": "在线测验(quiz)",
+          "totalClicks": 1160055,
+          "recordCount": 110110,
+          "distinctSites": 11,
+          "clickPct": 21.96
+        },
+        {
+          "activityType": "homepage",
+          "label": "课程主页",
+          "fullLabel": "课程主页(homepage)",
+          "totalClicks": 716869,
+          "recordCount": 157590,
+          "distinctSites": 1,
+          "clickPct": 13.57
+        },
+        {
+          "activityType": "forumng",
+          "label": "课程论坛",
+          "fullLabel": "课程论坛(forumng)",
+          "totalClicks": 690009,
+          "recordCount": 218260,
+          "distinctSites": 6,
+          "clickPct": 13.06
+        },
+        {
+          "activityType": "subpage",
+          "label": "子页面",
+          "fullLabel": "子页面(subpage)",
+          "totalClicks": 471788,
+          "recordCount": 261219,
+          "distinctSites": 51,
+          "clickPct": 8.93
+        },
+        {
+          "activityType": "resource",
+          "label": "资料文档",
+          "fullLabel": "资料文档(resource)",
+          "totalClicks": 65816,
+          "recordCount": 49036,
+          "distinctSites": 80,
+          "clickPct": 1.25
+        },
+        {
+          "activityType": "url",
+          "label": "外部链接",
+          "fullLabel": "外部链接(url)",
+          "totalClicks": 48348,
+          "recordCount": 36631,
+          "distinctSites": 132,
+          "clickPct": 0.92
+        },
+        {
+          "activityType": "ouwiki",
+          "label": "课程维基",
+          "fullLabel": "课程维基(ouwiki)",
+          "totalClicks": 46525,
+          "recordCount": 15559,
+          "distinctSites": 6,
+          "clickPct": 0.88
+        },
+        {
+          "activityType": "questionnaire",
+          "label": "问卷调查",
+          "fullLabel": "问卷调查(questionnaire)",
+          "totalClicks": 17166,
+          "recordCount": 14153,
+          "distinctSites": 15,
+          "clickPct": 0.33
+        },
+        {
+          "activityType": "dataplus",
+          "label": "数据工具",
+          "fullLabel": "数据工具(dataplus)",
+          "totalClicks": 14922,
+          "recordCount": 4069,
+          "distinctSites": 5,
+          "clickPct": 0.28
+        },
+        {
+          "activityType": "oucollaborate",
+          "label": "协作空间",
+          "fullLabel": "协作空间(oucollaborate)",
+          "totalClicks": 11974,
+          "recordCount": 7316,
+          "distinctSites": 14,
+          "clickPct": 0.23
+        },
+        {
+          "activityType": "htmlactivity",
+          "label": "HTML互动页",
+          "fullLabel": "HTML互动页(htmlactivity)",
+          "totalClicks": 9239,
+          "recordCount": 6835,
+          "distinctSites": 4,
+          "clickPct": 0.17
+        },
+        {
+          "activityType": "page",
+          "label": "静态页面",
+          "fullLabel": "静态页面(page)",
+          "totalClicks": 8352,
+          "recordCount": 7041,
+          "distinctSites": 16,
+          "clickPct": 0.16
+        },
+        {
+          "activityType": "glossary",
+          "label": "术语表",
+          "fullLabel": "术语表(glossary)",
+          "totalClicks": 1707,
+          "recordCount": 351,
+          "distinctSites": 1,
+          "clickPct": 0.03
+        },
+        {
+          "activityType": "dualpane",
+          "label": "双栏阅读",
+          "fullLabel": "双栏阅读(dualpane)",
+          "totalClicks": 1118,
+          "recordCount": 688,
+          "distinctSites": 2,
+          "clickPct": 0.02
+        },
+        {
+          "activityType": "repeatactivity",
+          "label": "重复练习",
+          "fullLabel": "重复练习(repeatactivity)",
+          "totalClicks": 2,
+          "recordCount": 2,
+          "distinctSites": 2,
+          "clickPct": 0.0
+        }
+      ],
+      "studentTiers": [
+        {
+          "tier": "低活跃 (<500)",
+          "min": 0,
+          "studentCount": 549,
+          "studentPct": 25.88,
+          "totalClicks": 98431,
+          "clickPct": 1.86
+        },
+        {
+          "tier": "中低活跃 (500-2k)",
+          "min": 500,
+          "studentCount": 518,
+          "studentPct": 24.42,
+          "totalClicks": 625958,
+          "clickPct": 11.85
+        },
+        {
+          "tier": "中等活跃 (2k-5k)",
+          "min": 2000,
+          "studentCount": 768,
+          "studentPct": 36.21,
+          "totalClicks": 2529337,
+          "clickPct": 47.89
+        },
+        {
+          "tier": "较活跃 (5k-1w)",
+          "min": 5000,
+          "studentCount": 264,
+          "studentPct": 12.45,
+          "totalClicks": 1716714,
+          "clickPct": 32.5
+        },
+        {
+          "tier": "高活跃 (1w-2w)",
+          "min": 10000,
+          "studentCount": 22,
+          "studentPct": 1.04,
+          "totalClicks": 311369,
+          "clickPct": 5.9
+        },
+        {
+          "tier": "超高活跃 (2w+)",
+          "min": 20000,
+          "studentCount": 0,
+          "studentPct": 0.0,
+          "totalClicks": 0,
+          "clickPct": 0.0
+        }
+      ],
+      "pareto": {
+        "items": [
+          {
+            "label": "Top 1%",
+            "topPct": 1,
+            "studentCount": 22,
+            "clickSharePct": 5.9
+          },
+          {
+            "label": "Top 5%",
+            "topPct": 5,
+            "studentCount": 107,
+            "clickSharePct": 18.94
+          },
+          {
+            "label": "Top 10%",
+            "topPct": 10,
+            "studentCount": 213,
+            "clickSharePct": 31.17
+          },
+          {
+            "label": "Top 20%",
+            "topPct": 20,
+            "studentCount": 425,
+            "clickSharePct": 50.46
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "result": "Distinction",
+          "label": "优异(Distinction)",
+          "enrolledCount": 258,
+          "activeCount": 258,
+          "zeroClickCount": 0,
+          "totalClicks": 1359044,
+          "avgClicks": 5267.61,
+          "avgActiveDays": 153.03
+        },
+        {
+          "result": "Pass",
+          "label": "通过(Pass)",
+          "enrolledCount": 859,
+          "activeCount": 859,
+          "zeroClickCount": 0,
+          "totalClicks": 3108819,
+          "avgClicks": 3619.11,
+          "avgActiveDays": 112.91
+        },
+        {
+          "result": "Fail",
+          "label": "未通过(Fail)",
+          "enrolledCount": 393,
+          "activeCount": 386,
+          "zeroClickCount": 7,
+          "totalClicks": 466472,
+          "avgClicks": 1186.95,
+          "avgActiveDays": 42.91
+        },
+        {
+          "result": "Withdrawn",
+          "label": "退课(Withdrawn)",
+          "enrolledCount": 855,
+          "activeCount": 618,
+          "zeroClickCount": 237,
+          "totalClicks": 347474,
+          "avgClicks": 406.4,
+          "avgActiveDays": 16.18
+        }
+      ],
+      "insights": [
+        "当前范围「FFF / 2014J」共 1,210,359 条行为记录、累计 5,281,809 次真实点击，覆盖去重学生 2,121 人、学习资源 449 个。",
+        "资源类型上，「课件阅读」(oucontent) 与「在线测验」(quiz) 合计贡献 60.17% 的点击量，是学习平台最核心的两类交互。",
+        "学习节律上，点击最高峰出现在相对开课第 240 天（单日 73,321 次）；开课前（event_date < 0）预习点击占 4.01%，曲线上可观察到随作业与测验周期起伏的规律性峰值。",
+        "学生活跃度呈明显长尾分布：前 10% 高活跃学生贡献了 31.17% 的总点击量，印证了课设针对热点 Key 与热点用户做专项倾斜测试的必要性。",
+        "学业结局与学习投入强相关：优异生（Distinction）平均每人点击 5268 次、活跃 153.0 天；而退课生（Withdrawn）平均仅点击 406 次（优异生约为其 12.96 倍），说明早期点击行为可用于学业风险预警。"
+      ],
+      "cost": {
+        "cacheHit": false,
+        "parallelWallMs": 2373,
+        "totalBackendMs": 2474,
+        "cacheTtlSeconds": 600
+      },
+      "suggestedStudents": [
+        {
+          "studentId": 80868,
+          "tag": "超高活跃热点生"
+        },
+        {
+          "studentId": 630905,
+          "tag": "超高活跃热点生"
+        },
+        {
+          "studentId": 188278,
+          "tag": "中等活跃典型生"
+        },
+        {
+          "studentId": 159954,
+          "tag": "退课低活跃典型生"
+        }
+      ]
+    }
+  }
+}
