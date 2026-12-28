@@ -1,0 +1,182 @@
+[
+  {
+    "mongo_eventId": 3,
+    "mongo_userId": 28,
+    "mongo_eventType": "COURSE_STUDY",
+    "mongo_occurredAt": "2025-01-01 08:01:52",
+    "mongo_sessionId": "sess-28-964272",
+    "tidb_row_matched": [
+      3,
+      28,
+      422,
+      "COURSE_STUDY",
+      "2025-01-01 08:01:52",
+      4141,
+      "PC"
+    ],
+    "user_match": true,
+    "type_match": true
+  },
+  {
+    "mongo_eventId": 17,
+    "mongo_userId": 238,
+    "mongo_eventType": "PLAN_COMPLETE",
+    "mongo_occurredAt": "2025-01-01 08:14:58",
+    "mongo_sessionId": "sess-238-964272",
+    "tidb_row_matched": [
+      17,
+      238,
+      414,
+      "PLAN_COMPLETE",
+      "2025-01-01 08:14:58",
+      0,
+      "PC"
+    ],
+    "user_match": true,
+    "type_match": true
+  },
+  {
+    "mongo_eventId": 23,
+    "mongo_userId": 3,
+    "mongo_eventType": "VIEW_COURSE",
+    "mongo_occurredAt": "2025-01-01 08:20:35",
+    "mongo_sessionId": "sess-3-964272",
+    "tidb_row_matched": [
+      23,
+      3,
+      5,
+      "VIEW_COURSE",
+      "2025-01-01 08:20:35",
+      323,
+      "ANDROID"
+    ],
+    "user_match": true,
+    "type_match": true
+  },
+  {
+    "mongo_eventId": 30,
+    "mongo_userId": 37052,
+    "mongo_eventType": "CHECK_IN",
+    "mongo_occurredAt": "2025-01-01 08:27:08",
+    "mongo_sessionId": "sess-37052-964272",
+    "tidb_row_matched": [
+      30,
+      37052,
+      1767,
+      "CHECK_IN",
+      "2025-01-01 08:27:08",
+      0,
+      "IOS"
+    ],
+    "user_match": true,
+    "type_match": true
+  },
+  {
+    "mongo_eventId": 41,
+    "mongo_userId": 82039,
+    "mongo_eventType": "CHECK_IN",
+    "mongo_occurredAt": "2025-01-01 08:37:26",
+    "mongo_sessionId": "sess-82039-964273",
+    "tidb_row_matched": [
+      41,
+      82039,
+      3,
+      "CHECK_IN",
+      "2025-01-01 08:37:26",
+      0,
+      "PC"
+    ],
+    "user_match": true,
+    "type_match": true
+  },
+  {
+    "mongo_eventId": 45,
+    "mongo_userId": 7,
+    "mongo_eventType": "COURSE_STUDY",
+    "mongo_occurredAt": "2025-01-01 08:41:11",
+    "mongo_sessionId": "sess-7-964273",
+    "tidb_row_matched": [
+      45,
+      7,
+      1026,
+      "COURSE_STUDY",
+      "2025-01-01 08:41:11",
+      5169,
+      "IOS"
+    ],
+    "user_match": true,
+    "type_match": true
+  },
+  {
+    "mongo_eventId": 46,
+    "mongo_userId": 7,
+    "mongo_eventType": "FAVORITE",
+    "mongo_occurredAt": "2025-01-01 08:42:07",
+    "mongo_sessionId": "sess-7-964273",
+    "tidb_row_matched": [
+      46,
+      7,
+      1,
+      "FAVORITE",
+      "2025-01-01 08:42:07",
+      15,
+      "TABLET"
+    ],
+    "user_match": true,
+    "type_match": true
+  },
+  {
+    "mongo_eventId": 65,
+    "mongo_userId": 22969,
+    "mongo_eventType": "COMPETITION_VIEW",
+    "mongo_occurredAt": "2025-01-01 08:59:54",
+    "mongo_sessionId": "sess-22969-964273",
+    "tidb_row_matched": [
+      65,
+      22969,
+      null,
+      "COMPETITION_VIEW",
+      "2025-01-01 08:59:54",
+      372,
+      "PC"
+    ],
+    "user_match": true,
+    "type_match": true
+  },
+  {
+    "mongo_eventId": 78,
+    "mongo_userId": 44067,
+    "mongo_eventType": "VIEW_COURSE",
+    "mongo_occurredAt": "2025-01-01 09:12:04",
+    "mongo_sessionId": "sess-44067-964274",
+    "tidb_row_matched": [
+      78,
+      44067,
+      47,
+      "VIEW_COURSE",
+      "2025-01-01 09:12:04",
+      251,
+      "PC"
+    ],
+    "user_match": true,
+    "type_match": true
+  },
+  {
+    "mongo_eventId": 87,
+    "mongo_userId": 6,
+    "mongo_eventType": "COMPETITION_VIEW",
+    "mongo_occurredAt": "2025-01-01 09:20:29",
+    "mongo_sessionId": "sess-6-964274",
+    "tidb_row_matched": [
+      87,
+      6,
+      null,
+      "COMPETITION_VIEW",
+      "2025-01-01 09:20:29",
+      77,
+      "PC"
+    ],
+    "user_match": true,
+    "type_match": true
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "bilibili_resource": 262,
+  "competition": 101,
+  "course": 3941,
+  "growth_record": 1000000,
+  "knowledge_point": 6,
+  "learning_behavior_event": 1000000,
+  "learning_behavior_log": 10655280,
+  "learning_behavior_log_opt": 1000000,
+  "learning_record": 6,
+  "major": 175,
+  "notification": 1000000,
+  "student_profile": 100001,
+  "study_plan": 2000000,
+  "user": 100002,
+  "user_settings": 0,
+  "mongo_stats": {
+    "chat_message": {
+      "count": 1000000,
+      "size_MB": 1512.1,
+      "storageSize_MB": 280.0,
+      "avgObjSize": 1585
+    },
+    "learning_event_context": {
+      "count": 100000,
+      "size_MB": 94.45,
+      "storageSize_MB": 15.77,
+      "avgObjSize": 990
+    }
+  },
+  "cross_join_all_match": true,
+  "growth_max_full_length": 6185,
+  "growth_max_id": 707542
+}
