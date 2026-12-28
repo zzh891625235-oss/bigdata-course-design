@@ -25,6 +25,36 @@
         </nav>
 
         <div class="header-right">
+          <!-- 皮肤主题切换：T 恤轮廓图标 -->
+          <el-popover placement="bottom-end" :width="318" trigger="click" popper-class="skin-popover">
+            <template #reference>
+              <div class="icon-btn skin-btn" :title="'皮肤主题：' + currentSkin.name">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8.6 3.6L3.8 6.4L1.9 10.7L5.5 12.3L7.2 9.6L7.2 20.2L16.8 20.2L16.8 9.6L18.5 12.3L22.1 10.7L20.2 6.4L15.4 3.6C14.7 5.1 13.5 5.8 12 5.8C10.5 5.8 9.3 5.1 8.6 3.6Z" />
+                </svg>
+              </div>
+            </template>
+            <div class="skin-panel">
+              <div class="skin-panel-head">
+                <span class="sp-title">皮肤主题</span>
+                <span class="sp-sub">共 {{ skins.length }} 款 · 点击即换</span>
+              </div>
+              <div class="skin-grid">
+                <div v-for="s in skins" :key="s.id" class="skin-card" :class="{ active: currentSkinId === s.id }" @click="selectSkin(s.id)">
+                  <div class="skin-thumb" :style="{ background: s.preview.bg, borderColor: 'rgba(128,140,165,.25)' }">
+                    <span class="st-accent" :style="{ background: s.preview.accent }"></span>
+                    <span class="st-card" :style="{ background: s.preview.card }"></span>
+                  </div>
+                  <div class="skin-info">
+                    <span class="skin-name">{{ s.name }}</span>
+                    <el-icon v-if="currentSkinId === s.id" class="skin-check" :size="13"><Check /></el-icon>
+                  </div>
+                </div>
+              </div>
+              <div class="skin-panel-foot">自动记忆你的选择，刷新页面保持生效</div>
+            </div>
+          </el-popover>
+
           <!-- 站内通知 -->
           <el-popover placement="bottom-end" :width="330" trigger="click" @show="loadNotifications">
             <template #reference>
@@ -92,6 +122,18 @@
         <transition name="page"><component :is="Component" /></transition>
       </router-view>
     </main>
+
+    <!-- 全系统统一页脚：简洁提示信息 -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div class="footer-main">
+          <span>智途AI · 大学生成长行为异构数据存储与分析平台</span>
+          <span class="footer-sep">·</span>
+          <span>TiDB 分布式集群 + MongoDB 副本集</span>
+        </div>
+        <div class="footer-note">提示：B站课堂课程采用「课程名 + UP主」搜索直达，若视频下架导致 BV 号或链接失效，请以 B 站实时搜索结果为准；AI 生成内容仅供参考，请以学校官方培养方案与通知为准。</div>
+      </div>
+    </footer>
   </div>
 </template>
 
@@ -99,10 +141,11 @@
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '../stores/user'
-import { Setting, User, Edit, SwitchButton, Bell, DataAnalysis } from '@element-plus/icons-vue'
+import { Setting, User, Edit, SwitchButton, Bell, DataAnalysis, Check } from '@element-plus/icons-vue'
 import { getNotificationsApi, getUnreadCountApi, markReadApi, markAllReadApi } from '../api/notification'
 import { getProfileApi } from '../api/profile'
 import AppBackground from '../components/AppBackground.vue'
+import { SKINS, getSkinMeta, applySkin } from '../utils/theme'
 
 const route = useRoute()
 const router = useRouter()
@@ -111,6 +154,14 @@ const userStore = useUserStore()
 const notifications = ref([])
 const unread = ref(0)
 const showProfileTip = ref(false)
+const skins = SKINS
+const currentSkinId = ref(document.documentElement.getAttribute('data-skin') || 'dark-emerald')
+const currentSkin = computed(() => getSkinMeta(currentSkinId.value))
+
+function selectSkin(id) {
+  applySkin(id)
+  currentSkinId.value = id
+}
 const PROFILE_TIP_KEY = 'zhitu_profile_tip_dismissed'
 let pollTimer = null
 
@@ -216,44 +267,69 @@ function handleLogout() {
   .profile-tip{width:calc(100% - 24px);flex-wrap:wrap}
 }
 
-/* 信号扫光：每次切模块从左侧扫过一条绿线 */
+/* 信号扫光：每次切模块扫过一道主题色光 */
 .route-sweep{position:absolute;top:0;left:0;right:0;height:1px;pointer-events:none;overflow:hidden;z-index:2}
-.route-sweep::after{content:'';position:absolute;top:0;left:0;width:38%;height:100%;background:linear-gradient(90deg,transparent,rgba(139,195,74,.75),transparent);animation:sweep 1.1s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes sweep{0%{transform:translateX(-110%);opacity:0}18%{opacity:1}100%{transform:translateX(300%);opacity:0}}
+.route-sweep::after{content:'';position:absolute;top:0;left:0;width:38%;height:100%;background:linear-gradient(90deg,transparent,var(--signal),transparent);opacity:.7;animation:sweep 1.1s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes sweep{0%{transform:translateX(-110%);opacity:0}18%{opacity:.8}100%{transform:translateX(300%);opacity:0}}
 
-.header{position:sticky;top:0;z-index:100;background:rgba(8,10,9,.55);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.04)}
-.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;padding:0 28px;height:52px;gap:20px}
-.logo{display:flex;align-items:center;gap:8px;cursor:pointer}
+.header{position:sticky;top:0;z-index:100;background:var(--header-bg);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);border-bottom:1px solid var(--border-soft);transition:background .3s ease}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;padding:0 20px;height:52px;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;cursor:pointer;flex-shrink:0}
 .logo-dot{width:5px;height:5px;border-radius:50%;background:var(--signal);animation:breathe 4s ease-in-out infinite}
-.logo-word{font-size:13px;font-weight:500;color:#fff;letter-spacing:.15em}
+.logo-word{font-size:13px;font-weight:600;color:var(--text-strong);letter-spacing:.15em}
 .nav{display:flex;gap:2px;flex:1;overflow-x:auto}
 .nav::-webkit-scrollbar{display:none}
-.nav-item{padding:5px 12px;border-radius:6px;font-size:12.5px;font-weight:400;color:var(--mist);white-space:nowrap;transition:all var(--transition)}
-.nav-item:hover{color:#fff;background:rgba(255,255,255,.03)}
+.nav-item{padding:5px 9px;border-radius:6px;font-size:12.5px;font-weight:400;color:var(--text-sub-c);white-space:nowrap;transition:all var(--transition-fast)}
+.nav-item:hover{color:var(--text-strong);background:var(--hover-bg-c)}
 .nav-item.active{color:var(--signal);background:var(--signal-dim);font-weight:500}
-.header-right{display:flex;align-items:center;gap:4px;margin-left:auto}
-.icon-btn{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--mist);transition:all var(--transition);position:relative}
-.icon-btn:hover{color:#fff;background:rgba(255,255,255,.04)}
+.header-right{display:flex;align-items:center;gap:4px;margin-left:auto;flex-shrink:0}
+.icon-btn{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--text-sub-c);transition:all var(--transition-fast);position:relative;cursor:pointer}
+.icon-btn:hover{color:var(--signal);background:var(--hover-bg-c)}
+.skin-btn svg{transition:transform .25s ease}
+.skin-btn:hover svg{transform:rotate(-8deg) scale(1.08)}
 .notify-btn{cursor:pointer}
 .badge{position:absolute;top:1px;right:1px;min-width:14px;height:14px;padding:0 3px;border-radius:7px;background:#EF5350;color:#fff;font-size:9px;line-height:14px;text-align:center;font-weight:600}
-.user-chip{display:flex;align-items:center;gap:6px;cursor:pointer;padding:2px 8px 2px 2px;border-radius:16px;font-size:13px;color:var(--mist);transition:all var(--transition)}
-.user-chip:hover{background:rgba(255,255,255,.04);color:#fff}
+.user-chip{display:flex;align-items:center;gap:6px;cursor:pointer;padding:2px 8px 2px 2px;border-radius:16px;font-size:13px;color:var(--text-sub-c);transition:all var(--transition-fast)}
+.user-chip:hover{background:var(--hover-bg-c);color:var(--text-strong)}
 .main-content{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:24px;position:relative;z-index:1}
+
+/* 全系统统一页脚：简洁提示文字 */
+.app-footer{position:relative;z-index:1;border-top:1px solid var(--border-soft);background:var(--footer-bg);margin-top:12px;transition:background .3s ease}
+.footer-inner{max-width:1200px;margin:0 auto;padding:14px 24px 18px;text-align:center}
+.footer-main{font-size:12px;color:var(--text-sub-c);font-weight:500;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.footer-sep{color:var(--text-mute-c)}
+.footer-note{font-size:11.5px;color:var(--text-mute-c);line-height:1.65;margin-top:4px}
+
+/* 皮肤选择面板（popover 在 scoped 下用 :deep 或全局样式） */
+.skin-panel{display:flex;flex-direction:column;gap:10px}
+.skin-panel-head{display:flex;align-items:baseline;justify-content:space-between;padding:2px 2px 8px;border-bottom:1px solid var(--border-soft)}
+.sp-title{font-size:13.5px;font-weight:600;color:var(--text-strong)}
+.sp-sub{font-size:11px;color:var(--text-mute-c)}
+.skin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.skin-card{border:1.5px solid var(--border);border-radius:9px;padding:8px;cursor:pointer;transition:all .2s ease;background:var(--subtle-bg-c)}
+.skin-card:hover{border-color:var(--accent-border);transform:translateY(-1px)}
+.skin-card.active{border-color:var(--signal);background:var(--signal-dim)}
+.skin-thumb{height:44px;border-radius:6px;border:1px solid;position:relative;overflow:hidden;margin-bottom:6px;padding:7px;display:flex;flex-direction:column;justify-content:flex-end}
+.st-accent{position:absolute;top:7px;left:7px;width:26px;height:4px;border-radius:3px}
+.st-card{display:block;width:70%;height:14px;border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.12)}
+.skin-info{display:flex;align-items:center;justify-content:space-between}
+.skin-name{font-size:12px;font-weight:500;color:var(--text-strong)}
+.skin-check{color:var(--signal)}
+.skin-panel-foot{font-size:10.5px;color:var(--text-mute-c);text-align:center;padding-top:2px}
 
 /* 通知面板（popover 内容） */
 .notify-panel{max-height:400px;display:flex;flex-direction:column}
-.np-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--border-soft);font-size:13px;color:#fff}
+.np-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--border-soft);font-size:13px;color:var(--text-strong)}
 .np-body{overflow-y:auto;margin-top:4px}
 .np-item{padding:9px 10px;border-radius:7px;cursor:pointer;transition:background .2s}
-.np-item:hover{background:rgba(255,255,255,.04)}
-.np-item.unread{background:rgba(139,195,74,.06)}
-.np-title{font-size:13px;color:#fff;font-weight:500;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.np-item:hover{background:var(--hover-bg-c)}
+.np-item.unread{background:var(--signal-dim)}
+.np-title{font-size:13px;color:var(--text-strong);font-weight:500;margin-bottom:3px;display:flex;align-items:center;gap:6px}
 .np-item.unread .np-title::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--signal);flex-shrink:0}
-.np-content{font-size:12px;color:var(--mist);line-height:1.55;font-weight:300}
-.np-time{font-size:10px;color:var(--fog);margin-top:4px}
-.np-empty{text-align:center;padding:32px 0;color:var(--fog);font-size:13px}
+.np-content{font-size:12px;color:var(--text-sub-c);line-height:1.55;font-weight:300}
+.np-time{font-size:10px;color:var(--text-mute-c);margin-top:4px}
+.np-empty{text-align:center;padding:32px 0;color:var(--text-mute-c);font-size:13px}
 
-/* 移动端：导航换行成第二行横向滚动，避免 8 个菜单项被挤压换行错乱 */
 @media (max-width:820px){
   .header-inner{flex-wrap:wrap;height:auto;min-height:50px;padding:0 14px;gap:8px;padding-top:6px}
   .logo-word{display:none}
@@ -261,5 +337,6 @@ function handleLogout() {
   .nav{order:3;flex:1 0 100%;gap:0;padding-bottom:6px}
   .nav-item{padding:6px 11px;font-size:12px}
   .main-content{padding:14px}
+  .footer-inner{padding:12px 14px 16px}
 }
 </style>

@@ -34,6 +34,31 @@ const FPS = 40
 const cv = ref(null)
 const route = useRoute()
 
+let pal = {
+  lineNear: 'rgba(255,255,255,.085)',
+  lineFar: 'rgba(255,255,255,.04)',
+  accent: '139,195,74',
+  nodeDim: '255,255,255',
+  nodeHot: '196,240,150'
+}
+
+function readPalette () {
+  const cs = getComputedStyle(document.documentElement)
+  const val = (k, fallback) => (cs.getPropertyValue(k) || '').trim() || fallback
+  pal = {
+    lineNear: val('--cv-line-near', pal.lineNear),
+    lineFar: val('--cv-line-far', pal.lineFar),
+    accent: val('--cv-accent', pal.accent),
+    nodeDim: val('--cv-node-dim', pal.nodeDim),
+    nodeHot: val('--cv-node-hot', pal.nodeHot)
+  }
+}
+
+function onSkinChange () {
+  readPalette()
+  if (reduced) draw(0)
+}
+
 let ctx = null
 let W = 0
 let H = 0
@@ -185,7 +210,7 @@ function draw (dt) {
         ctx.lineTo(X[j], Y[j])
       }
     }
-    ctx.strokeStyle = isNear ? 'rgba(255,255,255,.072)' : 'rgba(255,255,255,.032)'
+    ctx.strokeStyle = isNear ? pal.lineNear : pal.lineFar
     ctx.lineWidth = 1
     ctx.stroke()
   }
@@ -201,7 +226,7 @@ function draw (dt) {
       const d2 = dx * dx + dy * dy
       if (d2 > LINK2) continue
       const alpha = Math.min(0.46, act * (1 - d2 / LINK2) * 0.6)
-      ctx.strokeStyle = 'rgba(139,195,74,' + alpha.toFixed(3) + ')'
+      ctx.strokeStyle = 'rgba(' + pal.accent + ',' + alpha.toFixed(3) + ')'
       ctx.lineWidth = 1
       ctx.beginPath()
       ctx.moveTo(X[i], Y[i])
@@ -219,8 +244,8 @@ function draw (dt) {
 
     if (act > 0.16) {
       const g = ctx.createRadialGradient(X[i], Y[i], 0, X[i], Y[i], r * 7)
-      g.addColorStop(0, 'rgba(139,195,74,' + (0.3 * act).toFixed(3) + ')')
-      g.addColorStop(1, 'rgba(139,195,74,0)')
+      g.addColorStop(0, 'rgba(' + pal.accent + ',' + (0.3 * act).toFixed(3) + ')')
+      g.addColorStop(1, 'rgba(' + pal.accent + ',0)')
       ctx.fillStyle = g
       ctx.beginPath()
       ctx.arc(X[i], Y[i], r * 7, 0, TAU)
@@ -228,8 +253,8 @@ function draw (dt) {
     }
 
     ctx.fillStyle = act > 0.1
-      ? 'rgba(196,240,150,' + Math.min(1, alpha).toFixed(3) + ')'
-      : 'rgba(255,255,255,' + Math.min(1, alpha).toFixed(3) + ')'
+      ? 'rgba(' + pal.nodeHot + ',' + Math.min(1, alpha).toFixed(3) + ')'
+      : 'rgba(' + pal.nodeDim + ',' + Math.min(1, alpha).toFixed(3) + ')'
     ctx.beginPath()
     ctx.arc(X[i], Y[i], r, 0, TAU)
     ctx.fill()
@@ -253,8 +278,8 @@ function draw (dt) {
     const ty = ay + (by - ay) * tail
 
     const grad = ctx.createLinearGradient(tx, ty, cx, cy)
-    grad.addColorStop(0, 'rgba(139,195,74,0)')
-    grad.addColorStop(1, 'rgba(200,242,150,.85)')
+    grad.addColorStop(0, 'rgba(' + pal.accent + ',0)')
+    grad.addColorStop(1, 'rgba(' + pal.nodeHot + ',.85)')
     ctx.strokeStyle = grad
     ctx.lineWidth = 1.4
     ctx.beginPath()
@@ -262,7 +287,7 @@ function draw (dt) {
     ctx.lineTo(cx, cy)
     ctx.stroke()
 
-    ctx.fillStyle = 'rgba(226,255,190,.95)'
+    ctx.fillStyle = 'rgba(' + pal.nodeHot + ',.95)'
     ctx.beginPath()
     ctx.arc(cx, cy, 1.6, 0, TAU)
     ctx.fill()
@@ -321,6 +346,8 @@ function onResize () {
 }
 
 onMounted(() => {
+  readPalette()
+  window.addEventListener('skin-change', onSkinChange)
   reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   resize()
   if (reduced) {
@@ -334,6 +361,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  window.removeEventListener('skin-change', onSkinChange)
   running = false
   if (raf) cancelAnimationFrame(raf)
   if (resizeTimer) clearTimeout(resizeTimer)
@@ -355,7 +383,8 @@ watch(() => route.path, () => {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #030303;
+  background: var(--bg-page);
+  transition: background .35s ease;
 }
 
 /* 极缓的三团光雾：给纯黑一点色温层次，不参与重绘（纯 transform 动画） */
@@ -368,19 +397,19 @@ watch(() => route.path, () => {
 .ab-a {
   width: 78vw; height: 78vw;
   left: -26vw; top: -30vw;
-  background: radial-gradient(circle, rgba(139, 195, 74, .16) 0%, rgba(139, 195, 74, 0) 66%);
+  background: var(--aurora-a);
   animation: ab-drift-a 34s ease-in-out infinite alternate;
 }
 .ab-b {
   width: 64vw; height: 64vw;
   right: -22vw; top: 14vh;
-  background: radial-gradient(circle, rgba(64, 145, 120, .13) 0%, rgba(64, 145, 120, 0) 66%);
+  background: var(--aurora-b);
   animation: ab-drift-b 47s ease-in-out infinite alternate;
 }
 .ab-c {
   width: 60vw; height: 60vw;
   left: 22vw; bottom: -30vw;
-  background: radial-gradient(circle, rgba(139, 195, 74, .1) 0%, rgba(139, 195, 74, 0) 70%);
+  background: var(--aurora-c);
   animation: ab-drift-c 59s ease-in-out infinite alternate;
 }
 
@@ -395,8 +424,8 @@ watch(() => route.path, () => {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 72px 72px;
   -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 38%, #000 12%, transparent 78%);
   mask-image: radial-gradient(ellipse 78% 68% at 50% 38%, #000 12%, transparent 78%);
@@ -405,9 +434,7 @@ watch(() => route.path, () => {
 .ab-vignette {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 135% 105% at 50% 44%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, .5) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, .3) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, .32) 100%);
+  background: var(--bg-vignette);
 }
 
 @keyframes ab-drift-a {

@@ -58,7 +58,7 @@
       </div>
 
       <div class="comp-grid">
-        <div class="comp-card" v-for="comp in filteredComps" :key="comp.id" :class="'diff-' + comp.difficulty">
+        <div class="comp-card" v-for="comp in pagedComps" :key="comp.id" :class="'diff-' + comp.difficulty">
           <div class="card-accent" :class="'diff-' + comp.difficulty"></div>
           <div class="card-body">
             <div class="card-header-row">
@@ -114,6 +114,17 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- 每页 6 个 + 分页导航 -->
+      <div class="pager-wrap" v-if="filteredComps.length">
+        <el-pagination
+          layout="total, prev, pager, next"
+          :current-page="compPage"
+          :page-size="COMP_PAGE_SIZE"
+          :total="filteredComps.length"
+          @current-change="p => (compPage = p)"
+        />
       </div>
     </template>
 
@@ -180,7 +191,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { TrophyBase, Search, Calendar, Timer, List, MagicStick, Link, Loading, InfoFilled, Promotion } from '@element-plus/icons-vue'
 import { getCompetitionsApi } from '../api/competition'
@@ -202,6 +213,8 @@ const joinedIds = ref([])
 
 // 专业对口过滤：默认只看对口，避免土木/护理/会计的学生一进来就看到满屏程序设计竞赛
 const onlyMatch = ref(true)
+const COMP_PAGE_SIZE = 6
+const compPage = ref(1)
 const myMajorName = ref('')
 
 const hasMajorInfo = computed(() => !!myMajorName.value)
@@ -230,6 +243,13 @@ const filteredComps = computed(() => competitions.value.filter(c => {
   if (filterDiff.value && c.difficulty !== filterDiff.value) return false
   return true
 }))
+
+const pagedComps = computed(() => {
+  const start = (compPage.value - 1) * COMP_PAGE_SIZE
+  return filteredComps.value.slice(start, start + COMP_PAGE_SIZE)
+})
+
+watch([searchText, filterType, filterDiff, onlyMatch, onlyOpen], () => { compPage.value = 1 })
 
 // 类型下拉从后端返回的竞赛数据里派生，保证任何类型都能被筛到（数据库里已有 20+ 种类型）
 const typeOptions = computed(() => {
@@ -308,16 +328,16 @@ async function loadMajorContext() {
 .page-hero p { color: var(--text-secondary); margin-top: 6px; font-size: 14px; }
 
 /* 标签切换 */
-.tab-bar { display: flex; justify-content: center; gap: 4px; margin-bottom: 28px; background: rgba(255,255,255,.04); border-radius: 12px; padding: 4px; width: fit-content; margin-left: auto; margin-right: auto; }
+.tab-bar { display: flex; justify-content: center; gap: 4px; margin-bottom: 28px; background: var(--seg-track); border-radius: 12px; padding: 4px; width: fit-content; margin-left: auto; margin-right: auto; }
 .tab-item {
   display: flex; align-items: center; gap: 6px; padding: 10px 22px; border-radius: 10px;
-  cursor: pointer; font-size: 14px; font-weight: 500; color: var(--text-secondary); transition: all .2s;
+  cursor: pointer; font-size: 14px; font-weight: 500; color: var(--text-sub-c); transition: all .2s;
 }
-.tab-item.active { background:var(--glass); color: var(--primary); box-shadow: var(--shadow-sm); }
-.tab-item:hover:not(.active) { color: var(--text); }
+.tab-item.active { background: var(--seg-active); color: var(--signal); box-shadow: var(--seg-active-shadow); }
+.tab-item:hover:not(.active) { color: var(--text-strong); }
 .tab-badge {
-  background: var(--primary); color: #fff; border-radius: 10px;
-  padding: 1px 7px; font-size: 11px; font-weight: 600;
+  background: var(--signal); color: var(--on-signal); border-radius: 10px;
+  padding: 1px 7px; font-size: 11px; font-weight: 600; line-height: 1.45;
 }
 
 .filter-bar { display: flex; gap: 12px; margin-bottom: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
@@ -343,7 +363,7 @@ async function loadMajorContext() {
 .majors-label { font-size: 11px; color: var(--fog); flex-shrink: 0; }
 .major-chip {
   font-size: 11px; padding: 2px 8px; border-radius: 6px;
-  background: rgba(255,255,255,.05); color: var(--text-secondary);
+  background: var(--subtle-bg-c); color: var(--text-secondary);
   border: 1px solid var(--border); white-space: nowrap;
 }
 .major-chip.mine { color: var(--primary); border-color: var(--primary); background: rgba(79,209,197,.08); }
@@ -369,7 +389,7 @@ async function loadMajorContext() {
 .countdown-text { font-size: 13px; margin-bottom: 4px; color: var(--text-secondary); }
 .countdown-text strong { color: var(--primary); font-size: 16px; }
 .countdown-text.expired { color: #EF5350; }
-.card-footer { display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 14px 22px; border-top: 1px solid var(--border); background: rgba(255,255,255,.02); }
+.card-footer { display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 14px 22px; border-top: 1px solid var(--border); background: var(--subtle-bg-c); }
 .footer-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
 .footer-row .el-button { margin-left: 0; }
 .reg-btn { flex-shrink: 0; }
@@ -418,7 +438,7 @@ async function loadMajorContext() {
 .score-label { position: absolute; bottom: 16px; font-size: 10px; color: var(--text-muted); }
 
 .rec-tags { display: flex; gap: 8px; margin-bottom: 14px; }
-.rec-reasons { background: rgba(255,255,255,.025); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 14px; }
+.rec-reasons { background: var(--subtle-bg-c); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 14px; }
 .reason-title { font-weight: 600; font-size: 13px; margin-bottom: 10px; }
 .reason-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
 .reason-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }

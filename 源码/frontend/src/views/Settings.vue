@@ -59,6 +59,28 @@
       </div>
     </el-card>
 
+    <div class="info-card scope-card">
+      <h3>作用与影响范围</h3>
+      <div class="scope-list">
+        <div class="scope-item">
+          <span class="sc-tag">生效范围</span>
+          <p><b>仅对当前登录账号生效。</b>API Key、接口地址与模型名称绑定保存到你自己的账号配置中，不影响其他用户；点击「保存设置」后即时生效，无需重启服务。</p>
+        </div>
+        <div class="scope-item">
+          <span class="sc-tag">影响功能</span>
+          <p>作用于所有<b>调用大模型的 AI 功能</b>：AI 四年成长规划生成、AI 简历生成与润色、AI 助手对话问答等，这些功能会优先使用你在这里配置的 Key 与模型。</p>
+        </div>
+        <div class="scope-item">
+          <span class="sc-tag">不受影响</span>
+          <p><b>不调用大模型的功能完全不受影响</b>：OULAD 数据分析中心、学习行为分析、存储性能测试、B站课堂与竞赛资源浏览，以及此前已经保存的规划/简历历史版本。</p>
+        </div>
+        <div class="scope-item">
+          <span class="sc-tag">异常兜底</span>
+          <p>未填写个人 Key 时系统先尝试后端默认环境变量；当 Key 无效、欠费或网关连不上时，AI 功能会自动降级为本地规则模板生成完整结果并保留历史版本，页面不会报错中断。</p>
+        </div>
+      </div>
+    </div>
+
     <div class="info-card">
       <h3>如何获取 API Key？</h3>
       <div class="info-steps">
@@ -148,7 +170,7 @@ async function handleTest() {
 </script>
 
 <style scoped>
-.settings-page { max-width: 680px; margin: 0 auto; }
+.settings-page { max-width: 720px; margin: 0 auto; }
 .page-hero { text-align: center; padding: 36px 0 20px; }
 .page-hero h1 { font-size: 26px; font-weight: 700; color: var(--slate-900); }
 .page-hero p { color: var(--slate-500); margin-top: 6px; font-size: 14px; }
@@ -184,6 +206,16 @@ async function handleTest() {
 .status-badge.active { background: var(--teal-pale); color: #66BB6A; }
 .sb-dot { width: 8px; height: 8px; border-radius: 50%; background: #F5A524; }
 .status-badge.active .sb-dot { background: #66BB6A; }
+
+.scope-card { margin-bottom: 20px; }
+.scope-list { display: flex; flex-direction: column; gap: 12px; }
+.scope-item { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.65; }
+.scope-item p { flex: 1; color: var(--text-secondary); }
+.scope-item p b { color: var(--text-strong); font-weight: 600; }
+.sc-tag {
+  flex-shrink: 0; font-size: 11.5px; font-weight: 600; color: var(--signal);
+  background: var(--signal-dim); border-radius: 6px; padding: 2px 8px; margin-top: 2px; min-width: 64px; text-align: center;
+}
 
 .info-card { background:var(--glass); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 24px; }
 .info-card h3 { font-size: 16px; color: var(--slate-900); margin-bottom: 16px; }
