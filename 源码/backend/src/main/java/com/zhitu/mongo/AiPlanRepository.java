@@ -18,6 +18,10 @@ public interface AiPlanRepository extends MongoRepository<AiPlanDoc, String> {
 
     List<AiPlanDoc> findByUserIdAndPlanTypeOrderByCreatedAtDesc(Long userId, String planType);
 
+    Optional<AiPlanDoc> findFirstByUserIdAndPlanTypeOrderByVersionDesc(Long userId, String planType);
+
+    List<AiPlanDoc> findByUserIdAndPlanTypeOrderByVersionDesc(Long userId, String planType);
+
     long countByUserIdAndPlanType(Long userId, String planType);
 
     void deleteByUserIdAndPlanType(Long userId, String planType);

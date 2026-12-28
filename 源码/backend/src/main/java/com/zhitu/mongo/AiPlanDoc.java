@@ -27,7 +27,7 @@ public class AiPlanDoc {
 
     private Long userId;
 
-    /** FOUR_YEAR 等 */
+    /** FOUR_YEAR / WEEK / MONTH / WEAK / COMPETITION */
     private String planType;
 
     /** 规划正文，键名由 Prompt 约定 */
@@ -47,6 +47,17 @@ public class AiPlanDoc {
 
     /** 本次规划参考的跨库上下文摘要（TiDB 档案 + Mongo 历史规划与历史对话） */
     private String contextSummary;
+
+    /** 学生学习执行反馈（记录在当前版本中，供下次动态调整参考） */
+    private String feedback;
+
+    /** 自评执行完成度百分比 0~100 */
+    private Integer executionRate;
+
+    private LocalDateTime feedbackAt;
+
+    /** 修改与反馈历史轨迹（追加保存，不覆盖） */
+    private java.util.List<Map<String, Object>> modifyHistory = new java.util.ArrayList<>();
 
     private LocalDateTime createdAt;
 
