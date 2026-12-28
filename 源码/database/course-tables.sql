@@ -1,0 +1,81 @@
+-- ============================================================
+-- 智途AI · 大数据存储课程设计 —— 课设专用表
+-- 在比赛版 schema.sql（12 张业务表）之后执行
+--
+-- 说明：
+--   1. learning_behavior_log 存放 OULAD 真实公开数据集的 studentVle 全量
+--      （10,655,280 行），由 scripts/import-oulad.py 导入；
+--   2. learning_behavior_log_opt 是列结构相同的对照表，主键用 TiDB 的
+--      AUTO_RANDOM 打散写入，用于「单调键写热点 vs AUTO_RANDOM 优化」对比；
+--      AUTO_RANDOM 是 TiDB 特性，MySQL 8 不支持，不要在 MySQL 上执行本表；
+--   3. 两个表都不建外键：OULAD 的 student_id / site_id 来自公开数据集，
+--      与本地 user / course 表没有对应关系，属于独立的行为日志数据域。
+-- ============================================================
+
+USE zhitu_ai;
+
+-- ============================================================
+-- 学习行为点击日志表（OULAD studentVle.csv 全量）
+-- ============================================================
+CREATE TABLE IF NOT EXISTS learning_behavior_log (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    code_module VARCHAR(16) NOT NULL COMMENT '课程模块编码，如 AAA / BBB',
+    code_presentation VARCHAR(16) NOT NULL COMMENT '开课期次，如 2013J / 2014B',
+    student_id BIGINT NOT NULL COMMENT 'OULAD id_student（真实匿名学生编号）',
+    site_id BIGINT NOT NULL COMMENT 'OULAD id_site（学习资源编号）',
+    event_date INT NOT NULL COMMENT '相对开课日的天数，可为负（开课前）',
+    sum_click INT NOT NULL DEFAULT 0 COMMENT '该生当天在该资源上的点击次数',
+    PRIMARY KEY (id),
+    KEY idx_student_date (student_id, event_date),
+    KEY idx_site (site_id),
+    KEY idx_module_presentation (code_module, code_presentation)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='OULAD 学习行为点击日志（真实公开数据集，1065 万行）';
+
+-- ============================================================
+-- 对照表：AUTO_RANDOM 主键打散（TiDB 专用）
+-- 与 learning_behavior_log 列结构完全一致，仅主键生成策略不同：
+--   * 主表：AUTO_INCREMENT，按写入顺序落在同一 Region → 单调键写热点
+--   * 本表：AUTO_RANDOM，主键随机打散到多个 Region → 消除写热点
+-- 两张表由 scripts/import-oulad.py --table 选择目标，导入相同的 OULAD 数据。
+-- ============================================================
+CREATE TABLE IF NOT EXISTS learning_behavior_log_opt (
+    id BIGINT NOT NULL AUTO_RANDOM COMMENT 'TiDB AUTO_RANDOM 主键，随机分片',
+    code_module VARCHAR(16) NOT NULL COMMENT '课程模块编码',
+    code_presentation VARCHAR(16) NOT NULL COMMENT '开课期次',
+    student_id BIGINT NOT NULL COMMENT 'OULAD id_student',
+    site_id BIGINT NOT NULL COMMENT 'OULAD id_site',
+    event_date INT NOT NULL COMMENT '相对开课日天数',
+    sum_click INT NOT NULL DEFAULT 0 COMMENT '当天点击次数',
+    PRIMARY KEY (id),
+    KEY idx_student_date (student_id, event_date),
+    KEY idx_site (site_id),
+    KEY idx_module_presentation (code_module, code_presentation)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='OULAD 日志对照表：AUTO_RANDOM 主键（TiDB 专用）';
+
+-- ============================================================
+-- 大学生学习行为事件表（课设「学习行为数据模块」）
+-- 由 scripts/gen-bigdata.py --events N 生成，字段与课设要求一致：
+--   event_id（单调递增主键）/ user_id / course_id / event_type /
+--   event_time / duration / device_type / extra_data(JSON)
+-- 三类倾斜：
+--   * 热点 Key：30% 事件落在 5 个热点用户，40% 事件落在 5 门热门课程
+--   * 单调键  ：event_id 与 event_time 按写入顺序持续递增
+--   * 大 Value：由 MongoDB 集合 learning_event_context 的 rawPayload 承担
+-- 说明：user_id / course_id 是逻辑外键（关联 user.id / course.id），
+--       为方便百万级批量造数没有建物理外键约束。
+-- ============================================================
+CREATE TABLE IF NOT EXISTS learning_behavior_event (
+    event_id BIGINT NOT NULL AUTO_INCREMENT COMMENT '事件编号（单调递增，写入热点）',
+    user_id BIGINT NOT NULL COMMENT '用户编号（逻辑关联 user.id）',
+    course_id BIGINT DEFAULT NULL COMMENT '课程编号（逻辑关联 course.id；竞赛浏览等可为空）',
+    event_type VARCHAR(32) NOT NULL COMMENT '行为类型：VIEW_COURSE/COURSE_STUDY/CHECK_IN/QUIZ_SUBMIT/FAVORITE/PLAN_COMPLETE/COMPETITION_VIEW',
+    event_time DATETIME NOT NULL COMMENT '行为发生时间（单调递增）',
+    duration INT NOT NULL DEFAULT 0 COMMENT '学习时长（秒）',
+    device_type VARCHAR(16) DEFAULT NULL COMMENT '设备类型：PC/ANDROID/IOS/TABLET',
+    extra_data JSON DEFAULT NULL COMMENT '扩展数据（章节、资源类型、完成进度、测验分数等）',
+    PRIMARY KEY (event_id),
+    KEY idx_event_user_time (user_id, event_time),
+    KEY idx_event_course_time (course_id, event_time),
+    KEY idx_event_type_time (event_type, event_time),
+    KEY idx_event_time (event_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='大学生学习行为事件表（百万级，含热点Key/单调键倾斜）';

@@ -1,0 +1,204 @@
+# ============================================================
+# 智途AI · 大数据存储课程设计 —— 3 副本 TiDB 集群 + MongoDB（单机多实例版）
+#
+# 拓扑（一台 8GB+ 内存的 Ubuntu 虚拟机即可；也可按需拆到 3 台虚拟机）：
+#   pd1 / pd2 / pd3        3 个 PD（Raft 选举 leader）
+#   tikv1 / tikv2 / tikv3  3 个 TiKV（Region 3 副本，kill leader 可观察 Raft 重新选举）
+#   tidb                   1 个 TiDB SQL 层，对外 4000
+#   mongo                  MongoDB 6.0，对外 27017
+#   db-init                一次性初始化容器：执行 database/ 下 6 个 SQL
+#
+# 用法（在虚拟机里，本文件需与 database/ 同级）：
+#   docker compose -f docker-compose-cluster.yml up -d
+#   docker compose -f docker-compose-cluster.yml ps
+#   docker logs -f zhitu-db-init
+#
+# 内存参考：pd×3 ≈ 0.6GB，tikv×3 ≈ 4GB，tidb ≈ 1GB，mongo ≈ 0.5GB，
+#           合计约 6~7GB；建议虚拟机给 8GB 内存、4 核、100GB 磁盘。
+#
+# 说明：
+#   * 三副本意味着数据会存 3 份（TiKV 默认 max-replicas=3），磁盘请留够。
+#   * 本编排也是 scripts/fault-drill.sh 的默认操作对象（容器名见下）。
+#   * 若拆到 3 台虚拟机：把 tikv1/tikv2/tikv3 与 pd1/pd2/pd3 分到三台机，
+#     把 advertise 地址里的容器名换成各自 IP 即可（详见 docs/课设部署与实验手册.md）。
+# ============================================================
+
+name: zhitu-cluster
+
+x-pd-common: &pd-common
+  image: pingcap/pd:v7.5.1
+  restart: unless-stopped
+
+x-tikv-common: &tikv-common
+  image: ${TIKV_IMAGE:-pingcap/tikv:v7.5.0}
+  restart: unless-stopped
+  depends_on:
+    - pd1
+    - pd2
+    - pd3
+
+services:
+  # ---------------- PD × 3 ----------------
+  pd1:
+    <<: *pd-common
+    container_name: zhitu-pd1
+    command:
+      - --name=pd1
+      - --data-dir=/data
+      - --client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://pd1:2379
+      - --peer-urls=http://0.0.0.0:2380
+      - --advertise-peer-urls=http://pd1:2380
+      - --initial-cluster=pd1=http://pd1:2380,pd2=http://pd2:2380,pd3=http://pd3:2380
+    ports:
+      - "${PD_EXPOSE_PORT:-2379}:2379"
+    volumes:
+      - pd1-data:/data
+
+  pd2:
+    <<: *pd-common
+    container_name: zhitu-pd2
+    command:
+      - --name=pd2
+      - --data-dir=/data
+      - --client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://pd2:2379
+      - --peer-urls=http://0.0.0.0:2380
+      - --advertise-peer-urls=http://pd2:2380
+      - --initial-cluster=pd1=http://pd1:2380,pd2=http://pd2:2380,pd3=http://pd3:2380
+    volumes:
+      - pd2-data:/data
+
+  pd3:
+    <<: *pd-common
+    container_name: zhitu-pd3
+    command:
+      - --name=pd3
+      - --data-dir=/data
+      - --client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://pd3:2379
+      - --peer-urls=http://0.0.0.0:2380
+      - --advertise-peer-urls=http://pd3:2380
+      - --initial-cluster=pd1=http://pd1:2380,pd2=http://pd2:2380,pd3=http://pd3:2380
+    volumes:
+      - pd3-data:/data
+
+  # ---------------- TiKV × 3 ----------------
+  tikv1:
+    <<: *tikv-common
+    container_name: zhitu-tikv1
+    command:
+      - --addr=0.0.0.0:20160
+      - --advertise-addr=tikv1:20160
+      - --data-dir=/data
+      - --pd=pd1:2379,pd2:2379,pd3:2379
+      - --config=/etc/tikv/tikv.toml
+    volumes:
+      - tikv1-data:/data
+      - ./tikv.toml:/etc/tikv/tikv.toml:ro
+
+  tikv2:
+    <<: *tikv-common
+    container_name: zhitu-tikv2
+    command:
+      - --addr=0.0.0.0:20160
+      - --advertise-addr=tikv2:20160
+      - --data-dir=/data
+      - --pd=pd1:2379,pd2:2379,pd3:2379
+      - --config=/etc/tikv/tikv.toml
+    volumes:
+      - tikv2-data:/data
+      - ./tikv.toml:/etc/tikv/tikv.toml:ro
+
+  tikv3:
+    <<: *tikv-common
+    container_name: zhitu-tikv3
+    command:
+      - --addr=0.0.0.0:20160
+      - --advertise-addr=tikv3:20160
+      - --data-dir=/data
+      - --pd=pd1:2379,pd2:2379,pd3:2379
+      - --config=/etc/tikv/tikv.toml
+    volumes:
+      - tikv3-data:/data
+      - ./tikv.toml:/etc/tikv/tikv.toml:ro
+
+  # ---------------- TiDB SQL 层 ----------------
+  tidb:
+    image: pingcap/tidb:v7.5.1
+    container_name: zhitu-tidb
+    restart: unless-stopped
+    command:
+      - --store=tikv
+      - --path=pd1:2379,pd2:2379,pd3:2379
+      - --host=0.0.0.0
+      - --advertise-address=tidb
+      - -P=4000
+    depends_on:
+      - tikv1
+      - tikv2
+      - tikv3
+    ports:
+      - "${DB_EXPOSE_PORT:-4000}:4000"
+
+  # ---------------- MongoDB ----------------
+  mongo:
+    image: ${MONGO_IMAGE:-mongo:8.0}
+    container_name: zhitu-mongo
+    restart: unless-stopped
+    command: ["--wiredTigerCacheSizeGB", "1"]
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "${MONGO_EXPOSE_PORT:-27017}:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  # ---------------- 关系库初始化（一次性） ----------------
+  db-init:
+    image: mysql:8.0
+    container_name: zhitu-db-init
+    restart: "no"
+    depends_on:
+      - tidb
+    volumes:
+      - ./database:/database:ro
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -e
+        echo "等待 TiDB 就绪（3 副本首次启动需要选举，通常 30~90 秒）..."
+        ready=0
+        for i in $$(seq 1 150); do
+          if mysql -h tidb -P 4000 -uroot -e "SELECT 1" >/dev/null 2>&1; then
+            ready=1
+            echo "TiDB 已就绪"
+            break
+          fi
+          sleep 2
+        done
+        if [ "$$ready" != "1" ]; then
+          echo "TiDB 未在 300 秒内就绪，放弃初始化；请查看 docker logs zhitu-tidb"
+          exit 1
+        fi
+        if mysql -h tidb -P 4000 -uroot -e "SELECT 1 FROM zhitu_ai.user LIMIT 1" >/dev/null 2>&1; then
+          echo "关系库已初始化；补建课设专用表（幂等）"
+          mysql -h tidb -P 4000 -uroot --default-character-set=utf8mb4 < /database/course-tables.sql
+          echo "课设表已就绪"
+          exit 0
+        fi
+        for f in schema.sql majors.sql data.sql competition-seed.sql bilibili-seed.sql course-tables.sql; do
+          echo "==> 执行 $$f"
+          mysql -h tidb -P 4000 -uroot --default-character-set=utf8mb4 < /database/$$f
+        done
+        echo "关系库初始化完成"
+
+volumes:
+  pd1-data:
+  pd2-data:
+  pd3-data:
+  tikv1-data:
+  tikv2-data:
+  tikv3-data:
+  mongo-data:

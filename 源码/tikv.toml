@@ -1,0 +1,10 @@
+# TiKV 内存与写入缓冲配置（单机多实例课设环境，避免 3 实例缓存占满物理内存）
+[storage.block-cache]
+capacity = "512MB"
+
+[rocksdb.defaultcf]
+write-buffer-size = "64MB"
+max-write-buffer-number = 4
+
+[raftdb.defaultcf]
+write-buffer-size = "32MB"

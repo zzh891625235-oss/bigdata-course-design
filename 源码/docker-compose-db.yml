@@ -1,0 +1,123 @@
+# ============================================================
+# 智途AI —— 仅数据库编排（TiDB + MongoDB，供虚拟机 / 独立数据库机器使用）
+#
+# 适用场景：
+#   TiDB 与 MongoDB 跑在一台 Ubuntu 虚拟机（已装 Docker），
+#   后端与前端跑在 Windows 本机，本机通过虚拟机 IP 连接这两个库。
+#
+# 用法（在虚拟机里执行，本文件需与 database/ 目录同级）：
+#   1) 首次启动：  docker compose -f docker-compose-db.yml up -d
+#   2) 查看状态：  docker compose -f docker-compose-db.yml ps
+#   3) 看初始化日志： docker logs -f zhitu-db-init
+#   4) 停止：      docker compose -f docker-compose-db.yml down
+#      （数据保留在命名卷里；加 -v 才会连数据一起删）
+#
+# 说明：
+#   * 包含 pd + tikv + tidb（最小集群，数据落 tikv 持久卷，重启不丢）
+#     + mongo（MongoDB 6.0）+ db-init（一次性初始化容器）。
+#   * 端口对外暴露：4000（TiDB）、27017（MongoDB），
+#     可用环境变量 DB_EXPOSE_PORT / MONGO_EXPOSE_PORT 覆盖。
+#   * db-init 首次启动会执行 database/ 下五个幂等脚本；
+#     库里已有数据（user 表存在）则自动跳过，重复 up 不会重复导入。
+#   * 顶层 name 固定为 zhitu-db，避免与其他 compose 项目的网络/卷重名。
+# ============================================================
+
+name: zhitu-db
+
+services:
+  pd:
+    image: pingcap/pd:v7.5.1
+    container_name: zhitu-pd
+    restart: unless-stopped
+    command:
+      - --name=pd
+      - --data-dir=/data
+      - --client-urls=http://0.0.0.0:2379
+      - --peer-urls=http://0.0.0.0:2380
+      - --advertise-client-urls=http://pd:2379
+      - --advertise-peer-urls=http://pd:2380
+    volumes:
+      - pd-data:/data
+
+  tikv:
+    image: pingcap/tikv:v7.5.1
+    container_name: zhitu-tikv
+    restart: unless-stopped
+    command:
+      - --addr=0.0.0.0:20160
+      - --advertise-addr=tikv:20160
+      - --data-dir=/data
+      - --pd=pd:2379
+    depends_on:
+      - pd
+    volumes:
+      - tikv-data:/data
+
+  tidb:
+    image: pingcap/tidb:v7.5.1
+    container_name: zhitu-tidb
+    restart: unless-stopped
+    command:
+      - --store=tikv
+      - --path=pd:2379
+      - --host=0.0.0.0
+      - --advertise-address=tidb
+      - --port=4000
+    depends_on:
+      - tikv
+    ports:
+      - "${DB_EXPOSE_PORT:-4000}:4000"
+
+  mongo:
+    image: mongo:6.0
+    container_name: zhitu-mongo
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "${MONGO_EXPOSE_PORT:-27017}:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  # 关系库初始化：等 TiDB 就绪后执行五个 SQL；库里已有数据则跳过
+  db-init:
+    image: mysql:8.0
+    container_name: zhitu-db-init
+    restart: "no"
+    depends_on:
+      - tidb
+    volumes:
+      - ./database:/database:ro
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -e
+        echo "等待 TiDB 就绪..."
+        ready=0
+        for i in $$(seq 1 90); do
+          if mysql -h tidb -P 4000 -uroot -e "SELECT 1" >/dev/null 2>&1; then
+            ready=1
+            echo "TiDB 已就绪"
+            break
+          fi
+          sleep 2
+        done
+        if [ "$$ready" != "1" ]; then
+          echo "TiDB 未在 180 秒内就绪，放弃初始化；请查看 docker logs zhitu-tidb"
+          exit 1
+        fi
+        if mysql -h tidb -P 4000 -uroot -e "SELECT 1 FROM zhitu_ai.user LIMIT 1" >/dev/null 2>&1; then
+          echo "关系库已初始化（zhitu_ai.user 已存在），跳过导入"
+          exit 0
+        fi
+        for f in schema.sql majors.sql data.sql competition-seed.sql bilibili-seed.sql; do
+          echo "==> 执行 $$f"
+          mysql -h tidb -P 4000 -uroot --default-character-set=utf8mb4 < /database/$$f
+        done
+        echo "关系库初始化完成"
+
+volumes:
+  pd-data:
+  tikv-data:
+  mongo-data:
