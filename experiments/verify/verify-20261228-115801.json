@@ -1,0 +1,327 @@
+{
+  "generatedAt": "2026-12-28 11:58:01",
+  "tidb": {
+    "tables": {
+      "bilibili_resource": {
+        "rows": 262,
+        "data_bytes": 139538,
+        "index_bytes": 10781
+      },
+      "competition": {
+        "rows": 101,
+        "data_bytes": 37491,
+        "index_bytes": 4092
+      },
+      "course": {
+        "rows": 3941,
+        "data_bytes": 574519,
+        "index_bytes": 137244
+      },
+      "growth_record": {
+        "rows": 1000000,
+        "data_bytes": 304831272,
+        "index_bytes": 17798960
+      },
+      "knowledge_point": {
+        "rows": 6,
+        "data_bytes": 633,
+        "index_bytes": 48
+      },
+      "learning_behavior_event": {
+        "rows": 1000000,
+        "data_bytes": 137220570,
+        "index_bytes": 60312450
+      },
+      "learning_behavior_log": {
+        "rows": 10655280,
+        "data_bytes": 545007150,
+        "index_bytes": 370604862
+      },
+      "learning_behavior_log_opt": {
+        "rows": 1000000,
+        "data_bytes": 56400000,
+        "index_bytes": 38352000
+      },
+      "learning_record": {
+        "rows": 6,
+        "data_bytes": 404,
+        "index_bytes": 192
+      },
+      "major": {
+        "rows": 175,
+        "data_bytes": 9532,
+        "index_bytes": 3932
+      },
+      "notification": {
+        "rows": 1000000,
+        "data_bytes": 155718349,
+        "index_bytes": 16000000
+      },
+      "student_profile": {
+        "rows": 100001,
+        "data_bytes": 7876298,
+        "index_bytes": 1600016
+      },
+      "study_plan": {
+        "rows": 2000000,
+        "data_bytes": 215471587,
+        "index_bytes": 32000000
+      },
+      "user": {
+        "rows": 100002,
+        "data_bytes": 11800234,
+        "index_bytes": 1200024
+      },
+      "user_settings": {
+        "rows": 0,
+        "data_bytes": 0,
+        "index_bytes": 0
+      }
+    },
+    "exact_counts": {
+      "bilibili_resource": 262,
+      "competition": 101,
+      "course": 3941,
+      "growth_record": 1000000,
+      "knowledge_point": 6,
+      "learning_behavior_event": 1000000,
+      "learning_behavior_log": 10655280,
+      "learning_behavior_log_opt": 1000000,
+      "major": 175,
+      "notification": 1000000,
+      "student_profile": 100001,
+      "study_plan": 2000000,
+      "user": 100002
+    },
+    "total_data_bytes": 1435087577,
+    "total_index_bytes": 538024601,
+    "is_tidb": null,
+    "version": "8.0.11-TiDB-v7.5.1"
+  },
+  "mongo": {
+    "chat_message": {
+      "count": 1000000,
+      "size_bytes": 1585556176,
+      "storage_bytes": 293515264,
+      "index_bytes": 13414400,
+      "avg_obj_bytes": 1585.0,
+      "indexes": 1,
+      "avg_bson_bytes": 1585.6,
+      "max_bson_bytes": 79788,
+      "big_docs_gt_50k": 5032
+    },
+    "learning_event_context": {
+      "count": 100000,
+      "size_bytes": 99039822,
+      "storage_bytes": 16384000,
+      "index_bytes": 1142784,
+      "avg_obj_bytes": 990.0,
+      "indexes": 1,
+      "avg_bson_bytes": 990.4,
+      "max_bson_bytes": 110356,
+      "big_docs_gt_50k": 470
+    }
+  },
+  "skew": {
+    "event": {
+      "rows": 1000000,
+      "distinct_users": 99295,
+      "distinct_courses": 3941,
+      "top5_user_rows": 300101,
+      "top5_user_share": 30.01,
+      "top_users": [
+        [
+          3,
+          60194
+        ],
+        [
+          4,
+          60122
+        ],
+        [
+          7,
+          60040
+        ],
+        [
+          6,
+          60003
+        ],
+        [
+          5,
+          59742
+        ],
+        [
+          470,
+          462
+        ],
+        [
+          21,
+          459
+        ],
+        [
+          39,
+          456
+        ],
+        [
+          445,
+          452
+        ],
+        [
+          368,
+          451
+        ]
+      ],
+      "top5_course_rows": 372220,
+      "top5_course_share": 37.22,
+      "top_courses": [
+        [
+          3,
+          74851
+        ],
+        [
+          5,
+          74667
+        ],
+        [
+          4,
+          74529
+        ],
+        [
+          1,
+          74271
+        ],
+        [
+          2,
+          73902
+        ],
+        [
+          8,
+          2066
+        ],
+        [
+          13,
+          2049
+        ],
+        [
+          396,
+          2040
+        ],
+        [
+          46,
+          2040
+        ],
+        [
+          16,
+          2032
+        ]
+      ],
+      "event_types": [
+        {
+          "type": "COURSE_STUDY",
+          "rows": 319555,
+          "share": 31.96
+        },
+        {
+          "type": "VIEW_COURSE",
+          "rows": 239573,
+          "share": 23.96
+        },
+        {
+          "type": "CHECK_IN",
+          "rows": 120165,
+          "share": 12.02
+        },
+        {
+          "type": "QUIZ_SUBMIT",
+          "rows": 100385,
+          "share": 10.04
+        },
+        {
+          "type": "PLAN_COMPLETE",
+          "rows": 90116,
+          "share": 9.01
+        },
+        {
+          "type": "COMPETITION_VIEW",
+          "rows": 70472,
+          "share": 7.05
+        },
+        {
+          "type": "FAVORITE",
+          "rows": 59734,
+          "share": 5.97
+        }
+      ],
+      "event_time_min": "2025-01-01 08:00:00",
+      "event_time_max": "2026-10-13 07:59:03",
+      "event_id_min": 1,
+      "event_id_max": 1000000,
+      "event_id_monotonic": true
+    },
+    "oulad": {
+      "rows": 10655280,
+      "distinct_sites": 6268,
+      "distinct_students": 26074,
+      "top10_site_rows": 1279493,
+      "top10_site_share": 12.01,
+      "top_sites": [
+        [
+          882537,
+          157590
+        ],
+        [
+          716238,
+          156399
+        ],
+        [
+          716216,
+          139057
+        ],
+        [
+          882545,
+          132508
+        ],
+        [
+          909013,
+          126527
+        ],
+        [
+          526721,
+          122408
+        ],
+        [
+          673519,
+          120291
+        ],
+        [
+          526738,
+          116407
+        ],
+        [
+          813701,
+          104490
+        ],
+        [
+          673537,
+          103816
+        ]
+      ],
+      "total_clicks": 39605099,
+      "max_click": 6977
+    },
+    "growth_big_value": {
+      "rows": 1000000,
+      "big_rows": 1271,
+      "big_share": 0.13,
+      "max_chars": 6185,
+      "avg_chars": 80.1
+    }
+  },
+  "verdict": {
+    "business_rows_tidb": 16855283,
+    "business_docs_mongo": 1100000,
+    "business_total": 17955283,
+    "threshold": 1000000,
+    "pass_1m": true
+  }
+}
