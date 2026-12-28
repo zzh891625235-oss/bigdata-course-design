@@ -1,0 +1,162 @@
+{
+  "tidbSummary": {
+    "totalDataMB": 1368.61,
+    "totalIndexMB": 513.1
+  },
+  "tidbTables": [
+    {
+      "name": "learning_behavior_log",
+      "rows": 10900143,
+      "dataMB": 519.76,
+      "indexMB": 353.44,
+      "totalMB": 873.2
+    },
+    {
+      "name": "growth_record",
+      "rows": 1000000,
+      "dataMB": 290.71,
+      "indexMB": 16.97,
+      "totalMB": 307.68
+    },
+    {
+      "name": "study_plan",
+      "rows": 2000000,
+      "dataMB": 205.49,
+      "indexMB": 30.52,
+      "totalMB": 236.01
+    },
+    {
+      "name": "notification",
+      "rows": 1000000,
+      "dataMB": 148.5,
+      "indexMB": 15.26,
+      "totalMB": 163.76
+    },
+    {
+      "name": "learning_behavior_event",
+      "rows": 1000000,
+      "dataMB": 130.86,
+      "indexMB": 57.52,
+      "totalMB": 188.38
+    },
+    {
+      "name": "learning_behavior_log_opt",
+      "rows": 1128000,
+      "dataMB": 53.79,
+      "indexMB": 36.58,
+      "totalMB": 90.36
+    },
+    {
+      "name": "user",
+      "rows": 100002,
+      "dataMB": 11.25,
+      "indexMB": 1.14,
+      "totalMB": 12.4
+    },
+    {
+      "name": "student_profile",
+      "rows": 100001,
+      "dataMB": 7.51,
+      "indexMB": 1.53,
+      "totalMB": 9.04
+    },
+    {
+      "name": "course",
+      "rows": 3941,
+      "dataMB": 0.55,
+      "indexMB": 0.13,
+      "totalMB": 0.68
+    },
+    {
+      "name": "bilibili_resource",
+      "rows": 262,
+      "dataMB": 0.13,
+      "indexMB": 0.01,
+      "totalMB": 0.14
+    },
+    {
+      "name": "competition",
+      "rows": 101,
+      "dataMB": 0.04,
+      "indexMB": 0.0,
+      "totalMB": 0.04
+    },
+    {
+      "name": "major",
+      "rows": 175,
+      "dataMB": 0.01,
+      "indexMB": 0.0,
+      "totalMB": 0.01
+    },
+    {
+      "name": "knowledge_point",
+      "rows": 6,
+      "dataMB": 0.0,
+      "indexMB": 0.0,
+      "totalMB": 0.0
+    },
+    {
+      "name": "learning_record",
+      "rows": 6,
+      "dataMB": 0.0,
+      "indexMB": 0.0,
+      "totalMB": 0.0
+    },
+    {
+      "name": "user_settings",
+      "rows": 0,
+      "dataMB": 0.0,
+      "indexMB": 0.0,
+      "totalMB": 0.0
+    },
+    {
+      "name": "bench_write_opt",
+      "rows": 0,
+      "dataMB": 0.0,
+      "indexMB": 0.0,
+      "totalMB": 0.0
+    },
+    {
+      "name": "bench_write_test",
+      "rows": 0,
+      "dataMB": 0.0,
+      "indexMB": 0.0,
+      "totalMB": 0.0
+    }
+  ],
+  "mongoCollections": [
+    {
+      "collection": "chat_message",
+      "count": 1000000,
+      "sizeMB": 1512.1,
+      "storageMB": 280.0,
+      "avgObjKB": 1.55,
+      "compressionRatioPct": 81.48
+    },
+    {
+      "collection": "learning_event_context",
+      "count": 100000,
+      "sizeMB": 94.45,
+      "storageMB": 15.8,
+      "avgObjKB": 0.97,
+      "compressionRatioPct": 83.27
+    },
+    {
+      "collection": "ai_plan",
+      "count": 9,
+      "sizeMB": 0.03,
+      "storageMB": 0.04,
+      "avgObjKB": 2.88,
+      "compressionRatioPct": -54.34
+    },
+    {
+      "collection": "resume",
+      "count": 2,
+      "sizeMB": 0.01,
+      "storageMB": 0.02,
+      "avgObjKB": 3.62,
+      "compressionRatioPct": -231.57
+    }
+  ],
+  "note": "TiDB information_schema 统计为单副本逻辑数据/索引大小（集群默认 3 副本）；MongoDB storageMB 为 WiredTiger 压缩后磁盘占用。"
+}

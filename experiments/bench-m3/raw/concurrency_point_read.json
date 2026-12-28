@@ -1,0 +1,70 @@
+{
+  "suite": "CONCURRENCY_SUITE",
+  "workload": "POINT_READ",
+  "items": [
+    {
+      "type": "POINT_READ",
+      "label": "单查询主键点读 · 并发 10",
+      "stats": {
+        "concurrency": 10,
+        "elapsedSec": 4.0,
+        "totalOps": 21888,
+        "failCount": 0,
+        "successRatePct": 100.0,
+        "throughput": "OPS_PER_SEC",
+        "qps": 5470.5,
+        "avgMs": 1.83,
+        "p50Ms": 1.28,
+        "p90Ms": 3.24,
+        "p95Ms": 3.33,
+        "p99Ms": 3.5,
+        "maxMs": 10.08
+      },
+      "note": "持续压测窗口 4 秒",
+      "timestamp": "2026-12-28 13:28:52"
+    },
+    {
+      "type": "POINT_READ",
+      "label": "单查询主键点读 · 并发 50",
+      "stats": {
+        "concurrency": 50,
+        "elapsedSec": 4.0,
+        "totalOps": 54720,
+        "failCount": 0,
+        "successRatePct": 100.0,
+        "throughput": "OPS_PER_SEC",
+        "qps": 13664.33,
+        "avgMs": 3.65,
+        "p50Ms": 1.39,
+        "p90Ms": 9.53,
+        "p95Ms": 15.39,
+        "p99Ms": 28.71,
+        "maxMs": 92.79
+      },
+      "note": "持续压测窗口 4 秒",
+      "timestamp": "2026-12-28 13:28:56"
+    },
+    {
+      "type": "POINT_READ",
+      "label": "单查询主键点读 · 并发 100",
+      "stats": {
+        "concurrency": 100,
+        "elapsedSec": 4.01,
+        "totalOps": 54903,
+        "failCount": 0,
+        "successRatePct": 100.0,
+        "throughput": "OPS_PER_SEC",
+        "qps": 13694.13,
+        "avgMs": 7.29,
+        "p50Ms": 1.27,
+        "p90Ms": 2.5,
+        "p95Ms": 25.25,
+        "p99Ms": 166.73,
+        "maxMs": 958.73
+      },
+      "note": "持续压测窗口 4 秒",
+      "timestamp": "2026-12-28 13:29:00"
+    }
+  ],
+  "totalCostMs": 12054
+}

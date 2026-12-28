@@ -1,0 +1,22 @@
+{
+  "type": "BATCH_WRITE",
+  "label": "bench_write_test 批量写入（batch=500）",
+  "stats": {
+    "concurrency": 10,
+    "elapsedSec": 0.81,
+    "totalOps": 60000,
+    "failCount": 0,
+    "successRatePct": 100.0,
+    "throughput": "ROWS_PER_SEC",
+    "qps": 74230.58,
+    "avgMs": 65.05,
+    "p50Ms": 58.7,
+    "p90Ms": 73.02,
+    "p95Ms": 83.52,
+    "p99Ms": 276.84,
+    "maxMs": 279.82
+  },
+  "note": "目标行数 60000，实际成功写入约 60000 行",
+  "timestamp": "2026-12-28 13:28:37",
+  "caseLabel": "自增并发10"
+}

@@ -1,0 +1,43 @@
+{
+  "type": "MONGO_BIGDOC",
+  "label": "MongoDB 大文档读写（约 60 KB/篇）",
+  "docSizeKb": 60,
+  "writeStats": {
+    "concurrency": 20,
+    "elapsedSec": 0.8,
+    "totalOps": 200,
+    "failCount": 0,
+    "successRatePct": 100.0,
+    "throughput": "DOCS_PER_SEC",
+    "qps": 250.85,
+    "avgMs": 63.74,
+    "p50Ms": 18.6,
+    "p90Ms": 246.29,
+    "p95Ms": 349.14,
+    "p99Ms": 645.58,
+    "maxMs": 689.82
+  },
+  "readStats": {
+    "concurrency": 20,
+    "elapsedSec": 0.46,
+    "totalOps": 400,
+    "failCount": 0,
+    "successRatePct": 100.0,
+    "throughput": "DOCS_PER_SEC",
+    "qps": 868.31,
+    "avgMs": 22.74,
+    "p50Ms": 21.84,
+    "p90Ms": 26.6,
+    "p95Ms": 30.66,
+    "p99Ms": 33.61,
+    "maxMs": 34.87
+  },
+  "spaceAfterWrite": {
+    "logicalMB": 16.86,
+    "storageMB": 3.99,
+    "compressionRatioPct": 76.3,
+    "docsInBenchCollection": 200
+  },
+  "timestamp": "2026-12-28 13:29:30",
+  "cleanedUp": true
+}

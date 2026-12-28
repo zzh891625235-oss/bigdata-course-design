@@ -20,6 +20,7 @@
           <router-link to="/home/growth" class="nav-item" active-class="active">成长档案</router-link>
           <router-link to="/home/resume" class="nav-item" active-class="active">AI简历</router-link>
           <router-link to="/home/behavior" class="nav-item" active-class="active">行为分析</router-link>
+          <router-link to="/home/storage-bench" class="nav-item" active-class="active">存储测试</router-link>
         </nav>
 
         <div class="header-right">

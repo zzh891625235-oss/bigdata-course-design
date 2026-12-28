@@ -79,3 +79,31 @@ CREATE TABLE IF NOT EXISTS learning_behavior_event (
     KEY idx_event_type_time (event_type, event_time),
     KEY idx_event_time (event_time)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='大学生学习行为事件表（百万级，含热点Key/单调键倾斜）';
+
+-- ============================================================
+-- M3 存储性能测试专用写入压测表（隔离表，不污染上述业务表行数）
+-- bench_write_test：普通自增主键；bench_write_opt：AUTO_RANDOM(5) 对照
+-- ============================================================
+CREATE TABLE IF NOT EXISTS bench_write_test (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    course_id BIGINT DEFAULT NULL,
+    event_type VARCHAR(32) NOT NULL DEFAULT 'BENCH_WRITE',
+    duration INT NOT NULL DEFAULT 0,
+    payload VARCHAR(128) DEFAULT NULL,
+    created_at DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    KEY idx_bwt_user (user_id, duration)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='存储性能测试专用写入表（自增主键，可清空重测）';
+
+CREATE TABLE IF NOT EXISTS bench_write_opt (
+    id BIGINT NOT NULL AUTO_RANDOM(5),
+    user_id BIGINT NOT NULL,
+    course_id BIGINT DEFAULT NULL,
+    event_type VARCHAR(32) NOT NULL DEFAULT 'BENCH_WRITE',
+    duration INT NOT NULL DEFAULT 0,
+    payload VARCHAR(128) DEFAULT NULL,
+    created_at DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    KEY idx_bwo_user (user_id, duration)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='存储性能测试写入对照表（AUTO_RANDOM(5)）';

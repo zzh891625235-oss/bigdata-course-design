@@ -1,0 +1,70 @@
+{
+  "suite": "CONCURRENCY_SUITE",
+  "workload": "HOT_READ",
+  "items": [
+    {
+      "type": "HOT_READ",
+      "label": "热点读（80%热点课程） · 并发 10",
+      "stats": {
+        "concurrency": 10,
+        "elapsedSec": 4.0,
+        "totalOps": 13699,
+        "failCount": 0,
+        "successRatePct": 100.0,
+        "throughput": "OPS_PER_SEC",
+        "qps": 3421.36,
+        "avgMs": 2.92,
+        "p50Ms": 2.79,
+        "p90Ms": 3.87,
+        "p95Ms": 4.44,
+        "p99Ms": 5.14,
+        "maxMs": 8.15
+      },
+      "note": "持续压测窗口 4 秒",
+      "timestamp": "2026-12-28 13:29:04"
+    },
+    {
+      "type": "HOT_READ",
+      "label": "热点读（80%热点课程） · 并发 50",
+      "stats": {
+        "concurrency": 50,
+        "elapsedSec": 4.01,
+        "totalOps": 19455,
+        "failCount": 0,
+        "successRatePct": 100.0,
+        "throughput": "OPS_PER_SEC",
+        "qps": 4850.33,
+        "avgMs": 10.29,
+        "p50Ms": 4.23,
+        "p90Ms": 6.25,
+        "p95Ms": 34.12,
+        "p99Ms": 175.59,
+        "maxMs": 597.24
+      },
+      "note": "持续压测窗口 4 秒",
+      "timestamp": "2026-12-28 13:29:08"
+    },
+    {
+      "type": "HOT_READ",
+      "label": "热点读（80%热点课程） · 并发 100",
+      "stats": {
+        "concurrency": 100,
+        "elapsedSec": 4.03,
+        "totalOps": 17050,
+        "failCount": 0,
+        "successRatePct": 100.0,
+        "throughput": "OPS_PER_SEC",
+        "qps": 4232.01,
+        "avgMs": 23.54,
+        "p50Ms": 4.68,
+        "p90Ms": 9.31,
+        "p95Ms": 100.71,
+        "p99Ms": 506.35,
+        "maxMs": 3115.12
+      },
+      "note": "持续压测窗口 4 秒",
+      "timestamp": "2026-12-28 13:29:12"
+    }
+  ],
+  "totalCostMs": 12063
+}

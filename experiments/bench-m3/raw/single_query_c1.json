@@ -1,0 +1,21 @@
+{
+  "type": "POINT_READ",
+  "label": "单查询主键点读 · 并发 1",
+  "stats": {
+    "concurrency": 1,
+    "elapsedSec": 4.0,
+    "totalOps": 5994,
+    "failCount": 0,
+    "successRatePct": 100.0,
+    "throughput": "OPS_PER_SEC",
+    "qps": 1498.14,
+    "avgMs": 0.67,
+    "p50Ms": 0.65,
+    "p90Ms": 0.75,
+    "p95Ms": 0.8,
+    "p99Ms": 0.97,
+    "maxMs": 3.06
+  },
+  "note": "持续压测窗口 4 秒",
+  "timestamp": "2026-12-28 13:28:44"
+}

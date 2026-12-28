@@ -1,0 +1,90 @@
+{
+  "suite": "HOTSPOT_SUITE",
+  "items": [
+    {
+      "type": "POINT_READ",
+      "label": "单查询主键点读 · 并发 20",
+      "stats": {
+        "concurrency": 20,
+        "elapsedSec": 4.0,
+        "totalOps": 39082,
+        "failCount": 0,
+        "successRatePct": 100.0,
+        "throughput": "OPS_PER_SEC",
+        "qps": 9760.4,
+        "avgMs": 2.05,
+        "p50Ms": 1.71,
+        "p90Ms": 3.24,
+        "p95Ms": 3.58,
+        "p99Ms": 4.6,
+        "maxMs": 10.05
+      },
+      "note": "持续压测窗口 4 秒",
+      "timestamp": "2026-12-28 13:29:16"
+    },
+    {
+      "type": "HOT_READ",
+      "label": "热点读（80%热点课程） · 并发 20",
+      "stats": {
+        "concurrency": 20,
+        "elapsedSec": 4.0,
+        "totalOps": 13688,
+        "failCount": 0,
+        "successRatePct": 100.0,
+        "throughput": "OPS_PER_SEC",
+        "qps": 3419.55,
+        "avgMs": 5.85,
+        "p50Ms": 5.65,
+        "p90Ms": 8.25,
+        "p95Ms": 9.04,
+        "p99Ms": 11.39,
+        "maxMs": 19.84
+      },
+      "note": "持续压测窗口 4 秒",
+      "timestamp": "2026-12-28 13:29:20"
+    },
+    {
+      "type": "POINT_WRITE",
+      "label": "均匀写（分散用户） · 并发 20",
+      "stats": {
+        "concurrency": 20,
+        "elapsedSec": 4.01,
+        "totalOps": 15240,
+        "failCount": 0,
+        "successRatePct": 100.0,
+        "throughput": "OPS_PER_SEC",
+        "qps": 3805.13,
+        "avgMs": 5.25,
+        "p50Ms": 5.05,
+        "p90Ms": 7.16,
+        "p95Ms": 7.97,
+        "p99Ms": 10.0,
+        "maxMs": 14.59
+      },
+      "note": "持续压测窗口 4 秒",
+      "timestamp": "2026-12-28 13:29:24"
+    },
+    {
+      "type": "HOTSPOT_WRITE",
+      "label": "热点写（80%同一用户） · 并发 20",
+      "stats": {
+        "concurrency": 20,
+        "elapsedSec": 4.0,
+        "totalOps": 14775,
+        "failCount": 0,
+        "successRatePct": 100.0,
+        "throughput": "OPS_PER_SEC",
+        "qps": 3689.86,
+        "avgMs": 5.42,
+        "p50Ms": 5.24,
+        "p90Ms": 7.45,
+        "p95Ms": 8.22,
+        "p99Ms": 10.17,
+        "maxMs": 14.04
+      },
+      "note": "持续压测窗口 4 秒",
+      "timestamp": "2026-12-28 13:29:29"
+    }
+  ],
+  "totalCostMs": 16442
+}

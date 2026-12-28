@@ -342,22 +342,29 @@ public class ResumeServiceImpl implements ResumeService {
         // 主修课程：直接取该方向当前年级的课程，让简历与专业对得上
         resume.put("courses", directionCourses(dir, gradeIndex(p.getGrade())));
 
-        // 项目：优先用成长记录里的真实项目；没有就给一个与本专业相关的占位项
+        // 项目/竞赛/证书：提炼精华最多各取 8 条，长描述截断 120 字，避免百万级合成记录下简历膨胀至数 MB
         List<String> projects = new ArrayList<>();
         for (GrowthRecord g : gr) {
-            if ("PROJECT".equals(g.getRecordType())) projects.add(g.getTitle() + " - " + g.getDescription());
+            if (projects.size() >= 8) break;
+            if ("PROJECT".equals(g.getRecordType())) {
+                String desc = g.getDescription() == null ? "" : g.getDescription();
+                if (desc.length() > 120) desc = desc.substring(0, 120) + "...";
+                projects.add(g.getTitle() + " - " + desc);
+            }
         }
         if (projects.isEmpty()) projects.add("专业课程综合实践项目（" + dir.label() + "方向）");
         resume.put("projects", projects);
 
         List<String> competitions = new ArrayList<>();
         for (GrowthRecord g : gr) {
+            if (competitions.size() >= 8) break;
             if ("COMPETITION".equals(g.getRecordType())) competitions.add(g.getTitle());
         }
         resume.put("competitions", competitions);
 
         List<String> certs = new ArrayList<>();
         for (GrowthRecord g : gr) {
+            if (certs.size() >= 8) break;
             if ("CERTIFICATE".equals(g.getRecordType())) certs.add(g.getTitle());
         }
         resume.put("certificates", certs);
