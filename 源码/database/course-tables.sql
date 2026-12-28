@@ -107,3 +107,22 @@ CREATE TABLE IF NOT EXISTS bench_write_opt (
     PRIMARY KEY (id),
     KEY idx_bwo_user (user_id, duration)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='存储性能测试写入对照表（AUTO_RANDOM(5)）';
+
+-- 存储压测历史持久化记录（功能二：测试参数/起止时间/指标结果/原始日志落库，支持重启后查询与导出）
+CREATE TABLE IF NOT EXISTS storage_bench_record (
+    id BIGINT NOT NULL AUTO_RANDOM(5),
+    bench_type VARCHAR(32) NOT NULL COMMENT '测试类型：BATCH_WRITE/POINT_READ/INDEX_READ/RANGE_READ/MONGO_COND_READ/MONGO_BIGDOC 等',
+    label VARCHAR(255) DEFAULT NULL COMMENT '测试项描述',
+    params_json TEXT COMMENT '测试参数 JSON（并发、行数、时长、文档大小等）',
+    start_time VARCHAR(32) NOT NULL COMMENT '开始时间 yyyy-MM-dd HH:mm:ss.SSS',
+    end_time VARCHAR(32) NOT NULL COMMENT '结束时间',
+    qps DOUBLE DEFAULT 0,
+    p50_ms DOUBLE DEFAULT 0,
+    p95_ms DOUBLE DEFAULT 0,
+    p99_ms DOUBLE DEFAULT 0,
+    error_rate_pct DOUBLE DEFAULT 0,
+    result_json LONGTEXT COMMENT '完整测试结果 JSON',
+    raw_log MEDIUMTEXT COMMENT '压测过程实时采样原始日志',
+    PRIMARY KEY (id),
+    KEY idx_bbr_end_time (end_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='存储压测历史持久化记录';

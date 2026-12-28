@@ -76,6 +76,17 @@ public class StorageBenchController {
         return Result.success(benchService.getHistory());
     }
 
+    @GetMapping("/history/{id}")
+    public Result<Map<String, Object>> historyDetail(@PathVariable long id) {
+        return Result.success(benchService.getHistoryDetail(id));
+    }
+
+    @GetMapping("/history/export")
+    public org.springframework.http.ResponseEntity<byte[]> exportHistory(@RequestParam(defaultValue = "csv") String format) {
+        if ("json".equalsIgnoreCase(format)) return benchService.exportHistoryJson();
+        return benchService.exportHistoryCsv();
+    }
+
     @PostMapping("/cleanup")
     public Result<Map<String, Object>> cleanup() {
         return Result.success(benchService.cleanup());

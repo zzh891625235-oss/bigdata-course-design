@@ -1,14 +1,23 @@
 package com.zhitu.service;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.IndexOptions;
 import com.mongodb.client.model.Projections;
 import org.bson.Document;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.LongAdder;
 
@@ -25,7 +34,10 @@ public class StorageBenchService {
     private final JdbcTemplate jdbcTemplate;
     private final MongoTemplate mongoTemplate;
     private final Deque<Map<String, Object>> history = new ConcurrentLinkedDeque<>();
+    private final ObjectMapper objectMapper = new ObjectMapper();
     private volatile boolean tablesReady = false;
+    private volatile boolean mongoIndexReady = false;
+    private volatile long[] mongoSampleUserIds = new long[0];
 
     /** 用于拼接近似真实文本压缩率的中文词语池 */
     private static final String[] WORDS = {
@@ -51,7 +63,35 @@ public class StorageBenchService {
             "event_type VARCHAR(32) NOT NULL DEFAULT 'BENCH_WRITE', duration INT NOT NULL DEFAULT 0, " +
             "payload VARCHAR(128) DEFAULT NULL, created_at DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3), " +
             "PRIMARY KEY (id), KEY idx_bwo_user (user_id, duration)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        jdbcTemplate.execute("CREATE TABLE IF NOT EXISTS storage_bench_record (" +
+            "id BIGINT NOT NULL AUTO_RANDOM(5), bench_type VARCHAR(32) NOT NULL, label VARCHAR(255) DEFAULT NULL, " +
+            "params_json TEXT, start_time VARCHAR(32) NOT NULL, end_time VARCHAR(32) NOT NULL, " +
+            "qps DOUBLE DEFAULT 0, p50_ms DOUBLE DEFAULT 0, p95_ms DOUBLE DEFAULT 0, p99_ms DOUBLE DEFAULT 0, " +
+            "error_rate_pct DOUBLE DEFAULT 0, result_json LONGTEXT, raw_log MEDIUMTEXT, " +
+            "PRIMARY KEY (id), KEY idx_bbr_end_time (end_time)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='存储压测历史持久化记录'");
         tablesReady = true;
+        ensureMongoBenchIndex();
+    }
+
+    /** 为 MongoDB 条件查询负载建立 {userId:1, eventType:1} 复合索引（幂等，10 万上下文文档走索引而非全表扫描） */
+    private void ensureMongoBenchIndex() {
+        if (mongoIndexReady) return;
+        try {
+            mongoTemplate.getCollection("learning_event_context").createIndex(
+                new Document("userId", 1).append("eventType", 1),
+                new IndexOptions().name("idx_ctx_user_type"));
+            Set<Long> ids = new LinkedHashSet<>();
+            for (Document d : mongoTemplate.getCollection("learning_event_context")
+                    .find().projection(new Document("userId", 1).append("_id", 0)).limit(20000)) {
+                Object uid = d.get("userId");
+                if (uid instanceof Number) ids.add(((Number) uid).longValue());
+            }
+            long[] arr = new long[ids.size()];
+            int i = 0;
+            for (Long v : ids) arr[i++] = v;
+            if (arr.length > 0) mongoSampleUserIds = arr;
+        } catch (Exception ignored) {}
+        mongoIndexReady = true;
     }
 
     // ==================== 1. 批量写入测试 ====================
@@ -66,10 +106,32 @@ public class StorageBenchService {
         final AtomicInteger nextBatch = new AtomicInteger(0);
         final LongAdder successBatches = new LongAdder();
         final LongAdder failBatches = new LongAdder();
+        final String startTime = nowMs();
+        final List<String> rawLogs = Collections.synchronizedList(new ArrayList<>());
+        rawLogs.add("[" + startTime + "] START batch-write table=" + table + " targetRows=" + rows
+            + " concurrency=" + conc + " batchSize=" + batchSize);
+        final AtomicBoolean running = new AtomicBoolean(true);
+        final long startNano = System.nanoTime();
+
+        Thread sampler = new Thread(() -> {
+            long lastDone = 0;
+            while (running.get()) {
+                try { Thread.sleep(400); } catch (InterruptedException ie) { break; }
+                long done = (long) successBatches.sum() * batchSize;
+                if (done <= 0 || done >= rows) continue;
+                double sec = (System.nanoTime() - startNano) / 1_000_000_000.0;
+                rawLogs.add("[" + nowMs() + "] progress elapsed=" + round2(sec) + "s rowsDone=" + done
+                    + " deltaRowsPerSec=" + (long) ((done - lastDone) / 0.4));
+                lastDone = done;
+                if (rawLogs.size() > 120) break;
+            }
+        }, "bench-log-sampler");
+        sampler.setDaemon(true);
 
         ExecutorService pool = Executors.newFixedThreadPool(conc);
         List<Future<List<Double>>> futures = new ArrayList<>();
         long t0 = System.nanoTime();
+        sampler.start();
 
         for (int i = 0; i < conc; i++) {
             futures.add(pool.submit(() -> {
@@ -92,13 +154,28 @@ public class StorageBenchService {
         }
         List<Double> allLat = collectFutures(futures);
         pool.shutdown();
+        running.set(false);
         double elapsedSec = (System.nanoTime() - t0) / 1_000_000_000.0;
         int okBatches = successBatches.intValue();
+        String endTime = nowMs();
 
-        Map<String, Object> stats = buildStats(allLat, okBatches * batchSize, failBatches.intValue(), elapsedSec, conc, "ROWS_PER_SEC");
+        Map<String, Object> stats = buildStats(allLat, okBatches * batchSize, failBatches.longValue(), elapsedSec, conc, "ROWS_PER_SEC");
         Map<String, Object> res = wrapResult("BATCH_WRITE", table + " 批量写入（batch=" + batchSize + "）", stats,
             "目标行数 " + rows + "，实际成功写入约 " + stats.get("totalOps") + " 行");
-        addHistory(res);
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("tableType", tableType);
+        params.put("table", table);
+        params.put("targetRows", rows);
+        params.put("concurrency", conc);
+        params.put("batchSize", batchSize);
+        res.put("params", params);
+        res.put("startTime", startTime);
+        res.put("endTime", endTime);
+        rawLogs.add("[" + endTime + "] END elapsed=" + stats.get("elapsedSec") + "s qps=" + stats.get("qps")
+            + " successRows=" + stats.get("successCount") + " failBatches=" + stats.get("failCount")
+            + " p95BatchMs=" + stats.get("p95Ms"));
+        res.put("rawLog", joinLogs(rawLogs));
+        persistRecord(res, params, startTime, endTime, String.valueOf(res.get("rawLog")));
         return res;
     }
 
@@ -138,8 +215,20 @@ public class StorageBenchService {
         final boolean isWrite = wl.contains("WRITE");
         final String table = wl.contains("OPT") ? "bench_write_opt" : "bench_write_test";
         if (isWrite && cleanBeforeWrite) {
-            // 仅在明确请求时清表；默认由调用方决定
             cleanWriteTable(table);
+        }
+
+        // 预生成 600 个时间范围窗口（每次 2 小时），避免压测热路径反复解析日期字符串
+        final java.sql.Timestamp[] rangeStart = new java.sql.Timestamp[600];
+        final java.sql.Timestamp[] rangeEnd = new java.sql.Timestamp[600];
+        if ("RANGE_READ".equals(wl)) {
+            java.util.Calendar cal = java.util.Calendar.getInstance();
+            cal.set(2025, java.util.Calendar.JANUARY, 1, 0, 0, 0);
+            long base = cal.getTimeInMillis();
+            for (int i = 0; i < 600; i++) {
+                rangeStart[i] = new java.sql.Timestamp(base + i * 86400_000L);
+                rangeEnd[i] = new java.sql.Timestamp(base + i * 86400_000L + 2 * 3600_000L);
+            }
         }
 
         ExecutorService pool = Executors.newFixedThreadPool(conc);
@@ -148,6 +237,9 @@ public class StorageBenchService {
         List<Future<List<Double>>> futures = new ArrayList<>();
         final LongAdder okCount = new LongAdder();
         final LongAdder failCount = new LongAdder();
+        final String startTime = nowMs();
+        final List<String> rawLogs = Collections.synchronizedList(new ArrayList<>());
+        rawLogs.add("[" + startTime + "] START workload=" + wl + " concurrency=" + conc + " durationSec=" + dur);
 
         for (int i = 0; i < conc; i++) {
             futures.add(pool.submit(() -> {
@@ -160,6 +252,29 @@ public class StorageBenchService {
                     long bt = System.nanoTime();
                     try {
                         switch (wl) {
+                            case "INDEX_READ": {
+                                // 普通二级索引查询：走 idx_event_user_time(user_id, event_time)
+                                long uid = 1 + rng.nextInt(100000);
+                                jdbcTemplate.queryForList("SELECT event_id, course_id, duration FROM learning_behavior_event WHERE user_id = ? LIMIT 20", uid);
+                                break;
+                            }
+                            case "RANGE_READ": {
+                                // 索引范围查询：走 idx_event_time(event_time)
+                                int ri = rng.nextInt(rangeStart.length);
+                                jdbcTemplate.queryForList("SELECT event_id, user_id, event_time FROM learning_behavior_event WHERE event_time >= ? AND event_time < ? LIMIT 100",
+                                    rangeStart[ri], rangeEnd[ri]);
+                                break;
+                            }
+                            case "MONGO_COND_READ": {
+                                // MongoDB 条件查询：走 learning_event_context 的 {userId, eventType} 复合索引前缀，排除大字段 rawPayload
+                                long[] uids = mongoSampleUserIds;
+                                long muid = uids.length > 0 ? uids[rng.nextInt(uids.length)] : (1 + rng.nextInt(100000));
+                                mongoTemplate.getCollection("learning_event_context")
+                                    .find(new Document("userId", muid))
+                                    .projection(new Document("eventId", 1).append("eventType", 1).append("sessionId", 1).append("durationSec", 1))
+                                    .limit(20).into(new ArrayList<>());
+                                break;
+                            }
                             case "HOT_READ": {
                                 if (rng.nextInt(100) < 80) {
                                     jdbcTemplate.queryForList("SELECT event_id, duration FROM learning_behavior_event WHERE course_id = 3 ORDER BY event_time DESC LIMIT 20");
@@ -200,24 +315,59 @@ public class StorageBenchService {
         try { ready.await(5, TimeUnit.SECONDS); } catch (InterruptedException ignored) {}
         long t0 = System.nanoTime();
         startGate.countDown();
+        final long startNano = t0;
+        final AtomicBoolean running = new AtomicBoolean(true);
+        Thread sampler = new Thread(() -> {
+            long lastOps = 0;
+            while (running.get()) {
+                try { Thread.sleep(400); } catch (InterruptedException ie) { break; }
+                long ops = okCount.sum();
+                double sec = (System.nanoTime() - startNano) / 1_000_000_000.0;
+                if (sec >= 0.5) {
+                    rawLogs.add("[" + nowMs() + "] sample t=" + round2(sec) + "s ops=" + ops
+                        + " fail=" + failCount.sum() + " windowQps=" + (long) ((ops - lastOps) / 0.4));
+                    lastOps = ops;
+                    if (rawLogs.size() > 120) break;
+                }
+            }
+        }, "bench-read-sampler");
+        sampler.setDaemon(true);
+        sampler.start();
+
         List<Double> allLat = collectFutures(futures);
         pool.shutdown();
+        running.set(false);
         double elapsedSec = (System.nanoTime() - t0) / 1_000_000_000.0;
+        String endTime = nowMs();
 
         Map<String, Object> stats = buildStats(allLat, okCount.intValue(), failCount.intValue(), elapsedSec, conc, "OPS_PER_SEC");
         String label = workloadLabel(wl) + " · 并发 " + conc;
         Map<String, Object> res = wrapResult(wl, label, stats, "持续压测窗口 " + dur + " 秒");
-        addHistory(res);
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("workload", wl);
+        params.put("concurrency", conc);
+        params.put("durationSec", dur);
+        res.put("params", params);
+        res.put("startTime", startTime);
+        res.put("endTime", endTime);
+        rawLogs.add("[" + endTime + "] END elapsed=" + stats.get("elapsedSec") + "s totalRequests=" + stats.get("totalRequests")
+            + " ok=" + stats.get("successCount") + " fail=" + stats.get("failCount") + " qps=" + stats.get("qps")
+            + " p50=" + stats.get("p50Ms") + "ms p95=" + stats.get("p95Ms") + "ms p99=" + stats.get("p99Ms") + "ms errorRate=" + stats.get("errorRatePct") + "%");
+        res.put("rawLog", joinLogs(rawLogs));
+        persistRecord(res, params, startTime, endTime, String.valueOf(res.get("rawLog")));
         return res;
     }
 
     private String workloadLabel(String wl) {
         switch (wl) {
+            case "INDEX_READ": return "普通索引查询（idx_event_user_time）";
+            case "RANGE_READ": return "时间范围查询（idx_event_time）";
+            case "MONGO_COND_READ": return "MongoDB 条件查询（userId+eventType）";
             case "HOT_READ": return "热点读（80%热点课程）";
             case "POINT_WRITE": return "均匀写（分散用户）";
             case "HOTSPOT_WRITE": return "热点写（80%同一用户）";
             case "POINT_READ":
-            default: return "单查询主键点读";
+            default: return "单查询主键点读（event_id）";
         }
     }
 
@@ -264,7 +414,9 @@ public class StorageBenchService {
     // ==================== 5. MongoDB 大文档读写测试 ====================
 
     public Map<String, Object> mongoBigDoc(int docSizeKb, int writeDocs, int readOps, int concurrency) {
-        int kb = clamp(docSizeKb, 20, 256);
+        ensureTables();
+        final String startTime = nowMs();
+        int kb = clamp(docSizeKb, 10, 500);
         int wn = clamp(writeDocs, 50, 2000);
         int rn = clamp(readOps, 50, 5000);
         int conc = clamp(concurrency, 1, 50);
@@ -379,11 +531,31 @@ public class StorageBenchService {
         if (spaceError != null) space.put("spaceError", spaceError);
         out.put("spaceAfterWrite", space);
         out.put("timestamp", nowStr());
-        addHistory(out);
 
         // 默认自动清理本轮压测大文档，避免反复测试撑大磁盘
         col.deleteMany(new Document("benchBatch", batchTag));
         out.put("cleanedUp", true);
+
+        String endTime = nowMs();
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("docSizeKb", kb);
+        params.put("writeDocs", wn);
+        params.put("readOps", rn);
+        params.put("concurrency", conc);
+        out.put("params", params);
+        out.put("startTime", startTime);
+        out.put("endTime", endTime);
+        String rawLog = String.join("\n", Arrays.asList(
+            "[" + startTime + "] START mongo-bigdoc sizeKb=" + kb + " writeDocs=" + wn + " readOps=" + rn + " concurrency=" + conc,
+            "[" + nowMs() + "] WRITE DONE docs=" + wStats.get("totalOps") + " fail=" + wStats.get("failCount")
+                + " qps=" + wStats.get("qps") + " p50=" + wStats.get("p50Ms") + "ms p95=" + wStats.get("p95Ms") + "ms p99=" + wStats.get("p99Ms") + "ms",
+            "[" + nowMs() + "] READ DONE ops=" + rStats.get("totalOps") + " fail=" + rStats.get("failCount")
+                + " qps=" + rStats.get("qps") + " p50=" + rStats.get("p50Ms") + "ms p95=" + rStats.get("p95Ms") + "ms p99=" + rStats.get("p99Ms") + "ms",
+            "[" + endTime + "] SPACE logicalMB=" + space.get("logicalMB") + " storageMB=" + space.get("storageMB")
+                + " compressionRatioPct=" + space.get("compressionRatioPct") + "% cleaned=" + out.get("cleanedUp")
+        ));
+        out.put("rawLog", rawLog);
+        persistRecord(out, params, startTime, endTime, rawLog);
         return out;
     }
 
@@ -431,7 +603,12 @@ public class StorageBenchService {
         out.put("tidbTables", tidbTables);
 
         List<Map<String, Object>> mongoCols = new ArrayList<>();
-        for (String name : Arrays.asList("chat_message", "learning_event_context", "ai_plan", "resume", "bench_doc_test")) {
+        Set<String> colNames = new LinkedHashSet<>();
+        for (String n : mongoTemplate.getDb().listCollectionNames()) colNames.add(n);
+        int colGuard = 0;
+        for (String name : colNames) {
+            if (++colGuard > 40) break;
+            if (name.startsWith("system.")) continue;
             try {
                 Document st = mongoTemplate.getDb().runCommand(new Document("collStats", name));
                 if (st.getInteger("count", 0) == 0) continue;
@@ -469,26 +646,188 @@ public class StorageBenchService {
         try { jdbcTemplate.execute("TRUNCATE TABLE " + table); } catch (Exception ignored) {}
     }
 
-    public List<Map<String, Object>> getHistory() {
-        return new ArrayList<>(history);
+    private void persistRecord(Map<String, Object> res, Map<String, Object> params,
+                               String startTime, String endTime, String rawLog) {
+        addHistoryMemory(res);
+        try {
+            Map<String, Object> st = (Map<String, Object>) res.get("stats");
+            if (st == null) {
+                Map<String, Object> ws = (Map<String, Object>) res.get("writeStats");
+                st = ws != null ? ws : new LinkedHashMap<>();
+            }
+            double qps = numVal(st.get("qps"));
+            double p50 = numVal(st.get("p50Ms"));
+            double p95 = numVal(st.get("p95Ms"));
+            double p99 = numVal(st.get("p99Ms"));
+            double err = numVal(st.get("errorRatePct"));
+            String type = String.valueOf(res.getOrDefault("type", "BENCH"));
+            String label = String.valueOf(res.getOrDefault("label", type));
+            String resJson = objectMapper.writeValueAsString(resWithoutRawLog(res));
+            jdbcTemplate.update("INSERT INTO storage_bench_record " +
+                "(bench_type, label, params_json, start_time, end_time, qps, p50_ms, p95_ms, p99_ms, error_rate_pct, result_json, raw_log) " +
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                type, label, objectMapper.writeValueAsString(params), startTime, endTime,
+                qps, p50, p95, p99, err, resJson, rawLog);
+        } catch (Exception e) {
+            // 历史入库失败不影响压测主结果返回
+        }
     }
 
-    private void addHistory(Map<String, Object> item) {
+    private Map<String, Object> resWithoutRawLog(Map<String, Object> res) {
+        Map<String, Object> copy = new LinkedHashMap<>(res);
+        copy.remove("rawLog");
+        return copy;
+    }
+
+    public List<Map<String, Object>> getHistory() {
+        ensureTables();
+        try {
+            List<Map<String, Object>> rows = jdbcTemplate.queryForList(
+                "SELECT id, bench_type, label, params_json, start_time, end_time, result_json FROM storage_bench_record " +
+                "ORDER BY end_time DESC, id DESC LIMIT 100");
+            List<Map<String, Object>> out = new ArrayList<>();
+            for (Map<String, Object> r : rows) {
+                Map<String, Object> m = new LinkedHashMap<>();
+                try {
+                    String rj = (String) r.get("result_json");
+                    Map<String, Object> parsed = objectMapper.readValue(rj, new TypeReference<Map<String, Object>>() {});
+                    m.putAll(parsed);
+                } catch (Exception ex) {
+                    m.put("type", r.get("bench_type"));
+                    m.put("label", r.get("label"));
+                }
+                m.put("recordId", ((Number) r.get("id")).longValue());
+                m.put("type", r.get("bench_type"));
+                m.put("label", r.get("label"));
+                m.put("startTime", r.get("start_time"));
+                m.put("endTime", r.get("end_time"));
+                m.put("timestamp", r.get("end_time"));
+                m.put("paramsJson", r.get("params_json"));
+                out.add(m);
+            }
+            return out;
+        } catch (Exception e) {
+            return new ArrayList<>(history);
+        }
+    }
+
+    public Map<String, Object> getHistoryDetail(long recordId) {
+        ensureTables();
+        List<Map<String, Object>> rows = jdbcTemplate.queryForList(
+            "SELECT id, bench_type, label, params_json, start_time, end_time, result_json, raw_log " +
+            "FROM storage_bench_record WHERE id = ?", recordId);
+        if (rows.isEmpty()) throw new IllegalArgumentException("压测历史记录不存在：id=" + recordId);
+        Map<String, Object> r = rows.get(0);
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("recordId", ((Number) r.get("id")).longValue());
+        out.put("type", r.get("bench_type"));
+        out.put("label", r.get("label"));
+        out.put("paramsJson", r.get("params_json"));
+        out.put("startTime", r.get("start_time"));
+        out.put("endTime", r.get("end_time"));
+        out.put("rawLog", r.get("raw_log"));
+        try {
+            out.put("result", objectMapper.readValue((String) r.get("result_json"), new TypeReference<Map<String, Object>>() {}));
+        } catch (Exception e) {
+            out.put("result", r.get("result_json"));
+        }
+        return out;
+    }
+
+    public ResponseEntity<byte[]> exportHistoryCsv() {
+        List<Map<String, Object>> list = getHistory();
+        StringBuilder sb = new StringBuilder("﻿");
+        sb.append("记录ID,结束时间,测试类型,测试项,并发,请求总数,成功请求数,失败请求数,QPS或吞吐,平均延迟ms,P50ms,P95ms,P99ms,错误率%\n");
+        for (Map<String, Object> m : list) {
+            Map<String, Object> s = extractMainStats(m);
+            sb.append(m.get("recordId") == null ? "" : m.get("recordId")).append(",")
+              .append(csvEsc(String.valueOf(m.get("endTime")))).append(",")
+              .append(csvEsc(String.valueOf(m.get("type")))).append(",")
+              .append(csvEsc(String.valueOf(m.get("label")))).append(",")
+              .append(s.get("concurrency") == null ? "" : s.get("concurrency")).append(",")
+              .append(s.get("totalRequests") == null ? (s.get("totalOps") == null ? "" : s.get("totalOps")) : s.get("totalRequests")).append(",")
+              .append(s.get("totalOps") == null ? "" : s.get("totalOps")).append(",")
+              .append(s.get("failCount") == null ? "" : s.get("failCount")).append(",")
+              .append(s.get("qps") == null ? "" : s.get("qps")).append(",")
+              .append(s.get("avgMs") == null ? "" : s.get("avgMs")).append(",")
+              .append(s.get("p50Ms") == null ? "" : s.get("p50Ms")).append(",")
+              .append(s.get("p95Ms") == null ? "" : s.get("p95Ms")).append(",")
+              .append(s.get("p99Ms") == null ? "" : s.get("p99Ms")).append(",")
+              .append(s.get("errorRatePct") == null ? "" : s.get("errorRatePct")).append("\n");
+        }
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(new MediaType("text", "csv", StandardCharsets.UTF_8));
+        headers.setContentDispositionFormData("attachment", "storage-bench-history.csv");
+        return new ResponseEntity<>(sb.toString().getBytes(StandardCharsets.UTF_8), headers, org.springframework.http.HttpStatus.OK);
+    }
+
+    public ResponseEntity<byte[]> exportHistoryJson() {
+        List<Map<String, Object>> list = getHistory();
+        for (Map<String, Object> m : list) {
+            // 导出 JSON 时附带完整原始日志
+            Object rid = m.get("recordId");
+            if (rid instanceof Number) {
+                try {
+                    Map<String, Object> detail = getHistoryDetail(((Number) rid).longValue());
+                    m.put("rawLog", detail.get("rawLog"));
+                } catch (Exception ignored) {}
+            }
+        }
+        try {
+            byte[] bytes = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsBytes(list);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.setContentDispositionFormData("attachment", "storage-bench-history.json");
+            return new ResponseEntity<>(bytes, headers, org.springframework.http.HttpStatus.OK);
+        } catch (Exception e) {
+            throw new IllegalStateException("导出 JSON 失败：" + e.getMessage());
+        }
+    }
+
+    private Map<String, Object> extractMainStats(Map<String, Object> m) {
+        Object s = m.get("stats");
+        if (s instanceof Map) return (Map<String, Object>) s;
+        Object ws = m.get("writeStats");
+        if (ws instanceof Map) return (Map<String, Object>) ws;
+        return m;
+    }
+
+    private String csvEsc(String v) {
+        if (v == null || "null".equals(v)) return "";
+        return "\"" + v.replace("\"", "\"\"") + "\"";
+    }
+
+    private double numVal(Object o) {
+        return o instanceof Number ? ((Number) o).doubleValue() : 0.0;
+    }
+
+    private String joinLogs(List<String> logs) {
+        StringBuilder sb = new StringBuilder();
+        synchronized (logs) {
+            for (String s : logs) sb.append(s).append('\n');
+        }
+        return sb.toString();
+    }
+
+    private void addHistoryMemory(Map<String, Object> item) {
         history.addFirst(item);
         while (history.size() > 50) history.removeLast();
     }
 
     // ==================== 统计工具 ====================
 
-    private Map<String, Object> buildStats(List<Double> latMs, long totalOps, long failCount,
-                                           double elapsedSec, int concurrency, String throughputUnit) {
+    Map<String, Object> buildStats(List<Double> latMs, long totalOps, long failCount,
+                                   double elapsedSec, int concurrency, String throughputUnit) {
         Collections.sort(latMs);
         int n = latMs.size();
         Map<String, Object> s = new LinkedHashMap<>();
         s.put("concurrency", concurrency);
         s.put("elapsedSec", round2(elapsedSec));
+        s.put("totalRequests", totalOps + failCount);
         s.put("totalOps", totalOps);
+        s.put("successCount", totalOps);
         s.put("failCount", failCount);
+        s.put("errorRatePct", totalOps + failCount > 0 ? round2(failCount * 100.0 / (totalOps + failCount)) : 0.0);
         s.put("successRatePct", totalOps + failCount > 0 ? round2(totalOps * 100.0 / (totalOps + failCount)) : 100.0);
         s.put("throughput", throughputUnit);
         s.put("qps", elapsedSec > 0 ? round2(totalOps / elapsedSec) : 0.0);
@@ -532,5 +871,9 @@ public class StorageBenchService {
     private static double round2(double v) { return Math.round(v * 100.0) / 100.0; }
     private static String nowStr() {
         return new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date());
+    }
+
+    private static String nowMs() {
+        return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS").format(new Date());
     }
 }
