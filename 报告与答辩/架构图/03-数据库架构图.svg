@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <rect width="1600" height="1000" fill="#07110d"/>
+  <text x="800" y="70" text-anchor="middle" font-size="42" font-weight="700" fill="#eefbf4">数据库架构与运行环境</text>
+  <text x="800" y="116" text-anchor="middle" font-size="22" fill="#54f5a4">VMware Ubuntu · Docker · 11 个容器</text>
+
+  <rect x="50" y="155" width="1500" height="750" rx="24" fill="#0d1f17" stroke="#385c49" stroke-width="2"/>
+  <text x="85" y="202" font-size="21" font-weight="700" fill="#c1d5ca">Ubuntu VM</text>
+  <text x="1515" y="202" text-anchor="end" font-size="20" fill="#c1d5ca">192.168.71.129</text>
+
+  <rect x="85" y="235" width="875" height="610" rx="22" fill="#10251c" stroke="#64c7ff" stroke-width="3"/>
+  <text x="125" y="290" font-size="32" font-weight="700" fill="#64c7ff">TiDB 分布式集群</text>
+  <text x="920" y="289" text-anchor="end" font-size="21" fill="#eefbf4">7 容器 · 结构化数据</text>
+
+  <rect x="285" y="330" width="475" height="88" rx="16" fill="#07110d" stroke="#64c7ff" stroke-width="2"/>
+  <text x="522" y="369" text-anchor="middle" font-size="26" font-weight="700" fill="#eefbf4">TiDB SQL ×1</text>
+  <text x="522" y="400" text-anchor="middle" font-size="19" fill="#64c7ff">SQL 入口 :4000</text>
+
+  <path d="M522 418 V456 M267 456 H777 M267 456 V496 M777 456 V496" fill="none" stroke="#64c7ff" stroke-width="3"/>
+  <polygon points="267,496 259,481 275,481" fill="#64c7ff"/>
+  <polygon points="777,496 769,481 785,481" fill="#64c7ff"/>
+
+  <rect x="125" y="496" width="285" height="210" rx="18" fill="#0b1a14" stroke="#c5a3ff" stroke-width="2"/>
+  <text x="267" y="552" text-anchor="middle" font-size="29" font-weight="700" fill="#c5a3ff">PD ×3</text>
+  <text x="267" y="606" text-anchor="middle" font-size="21" fill="#eefbf4">TSO</text>
+  <text x="267" y="650" text-anchor="middle" font-size="21" fill="#eefbf4">路由 · 调度</text>
+
+  <rect x="445" y="496" width="475" height="265" rx="18" fill="#0b1a14" stroke="#64c7ff" stroke-width="2"/>
+  <text x="682" y="548" text-anchor="middle" font-size="29" font-weight="700" fill="#64c7ff">TiKV ×3</text>
+  <rect x="475" y="580" width="120" height="60" rx="12" fill="#12291e" stroke="#64c7ff"/>
+  <rect x="622" y="580" width="120" height="60" rx="12" fill="#12291e" stroke="#64c7ff"/>
+  <rect x="769" y="580" width="120" height="60" rx="12" fill="#12291e" stroke="#64c7ff"/>
+  <text x="535" y="619" text-anchor="middle" font-size="20" fill="#eefbf4">TiKV 1</text>
+  <text x="682" y="619" text-anchor="middle" font-size="20" fill="#eefbf4">TiKV 2</text>
+  <text x="829" y="619" text-anchor="middle" font-size="20" fill="#eefbf4">TiKV 3</text>
+  <text x="682" y="693" text-anchor="middle" font-size="23" fill="#54f5a4">Region · Raft 三副本</text>
+  <text x="682" y="732" text-anchor="middle" font-size="19" fill="#c1d5ca">多数派写入</text>
+
+  <text x="267" y="805" text-anchor="middle" font-size="18" fill="#c1d5ca">:2379</text>
+
+  <rect x="995" y="235" width="520" height="390" rx="22" fill="#10251c" stroke="#54f5a4" stroke-width="3"/>
+  <text x="1035" y="290" font-size="30" font-weight="700" fill="#54f5a4">MongoDB 副本集</text>
+  <text x="1475" y="289" text-anchor="end" font-size="20" fill="#eefbf4">3 容器</text>
+  <text x="1255" y="335" text-anchor="middle" font-size="20" fill="#c1d5ca">rs0 · 文档与快照</text>
+
+  <rect x="1040" y="375" width="130" height="72" rx="14" fill="#07110d" stroke="#54f5a4"/>
+  <rect x="1190" y="375" width="130" height="72" rx="14" fill="#07110d" stroke="#54f5a4"/>
+  <rect x="1340" y="375" width="130" height="72" rx="14" fill="#07110d" stroke="#54f5a4"/>
+  <text x="1105" y="407" text-anchor="middle" font-size="18" fill="#eefbf4">Mongo 1</text>
+  <text x="1255" y="407" text-anchor="middle" font-size="18" fill="#eefbf4">Mongo 2</text>
+  <text x="1405" y="407" text-anchor="middle" font-size="18" fill="#eefbf4">Mongo 3</text>
+  <text x="1105" y="433" text-anchor="middle" font-size="16" fill="#c1d5ca">:27017</text>
+  <text x="1255" y="433" text-anchor="middle" font-size="16" fill="#c1d5ca">:27018</text>
+  <text x="1405" y="433" text-anchor="middle" font-size="16" fill="#c1d5ca">:27019</text>
+
+  <text x="1255" y="510" text-anchor="middle" font-size="24" font-weight="700" fill="#eefbf4">1 Primary + 2 Secondary</text>
+  <text x="1255" y="560" text-anchor="middle" font-size="21" fill="#54f5a4">majority 写入 · 自动选举</text>
+
+  <rect x="995" y="660" width="520" height="185" rx="22" fill="#10251c" stroke="#ffca75" stroke-width="3"/>
+  <text x="1035" y="713" font-size="30" font-weight="700" fill="#ffca75">Redis 7</text>
+  <text x="1475" y="712" text-anchor="end" font-size="20" fill="#eefbf4">单节点 · :6379</text>
+  <text x="1255" y="770" text-anchor="middle" font-size="24" fill="#eefbf4">缓存 · TTL · 排行榜</text>
+  <text x="1255" y="813" text-anchor="middle" font-size="19" fill="#c1d5ca">失效回源主存储</text>
+
+  <rect x="50" y="930" width="1500" height="1" fill="#385c49"/>
+  <text x="800" y="970" text-anchor="middle" font-size="20" fill="#ffca75">同一虚拟机 · 容器级故障容错</text>
+</svg>
