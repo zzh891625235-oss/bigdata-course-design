@@ -23,7 +23,9 @@ param(
     [string]$DbPassword = '',
     [string]$MongoUri = 'mongodb://192.168.71.129:27017,192.168.71.129:27018,192.168.71.129:27019/zhitu_ai?replicaSet=rs0&w=majority',
     [string]$PdUrl = 'http://192.168.71.129:2379',
-    [string]$VmSshTarget = 'zzh@192.168.71.129'
+    [string]$VmSshTarget = 'zzh@192.168.71.129',
+    [string]$RedisHost = '192.168.71.129',
+    [int]$RedisPort = 6379
 )
 
 $ErrorActionPreference = 'Stop'
@@ -68,7 +70,7 @@ if (-not (Test-Path $backendDir) -or -not (Test-Path $frontendDir)) {
 
 # ---------- 2. 组装命令 ----------
 $backendCommand = "`$env:DB_HOST='$DbHost'; `$env:DB_PORT='$DbPort'; `$env:DB_PASSWORD='$DbPassword'; `$env:MONGO_URI='$MongoUri'; " +
-                  "`$env:PD_URL='$PdUrl'; `$env:VM_SSH_TARGET='$VmSshTarget'; " +
+                  "`$env:PD_URL='$PdUrl'; `$env:VM_SSH_TARGET='$VmSshTarget'; `$env:REDIS_HOST='$RedisHost'; `$env:REDIS_PORT='$RedisPort'; " +
                   "cd '$backendDir'; mvn spring-boot:run"
 
 $frontendCommand = "cd '$frontendDir'; " +

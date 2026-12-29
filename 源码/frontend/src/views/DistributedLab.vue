@@ -9,6 +9,7 @@
       <div class="hero-actions">
         <el-tag :type="tidb.clusterStatus === 'HEALTHY' ? 'success' : 'danger'" effect="dark">TiDB/TiKV/PD：{{ tidb.clusterStatus || '...' }}</el-tag>
         <el-tag :type="mongo.rsStatus === 'HEALTHY' ? 'success' : 'warning'" effect="dark">Mongo {{ mongo.rsName || '' }}：{{ mongo.rsStatus || '...' }}</el-tag>
+        <el-tag :type="redis.available ? 'success' : 'danger'" effect="dark">Redis：{{ redis.available ? (redis.status + ' · 单节点') : (redis.status || '...') }}</el-tag>
         <el-switch v-model="autoRefresh" active-text="自动刷新" size="small" />
         <el-button size="small" round :loading="loadingOverview" @click="loadOverview(true)">立即刷新</el-button>
       </div>
@@ -33,7 +34,38 @@
           <div class="kpi"><span>Raft 副本因子</span><b>{{ tidb.maxReplicas ?? 3 }} 副本</b><small>多数派 = 2 · 最多容忍坏 1 节点</small></div>
           <div class="kpi"><span>Region 总数</span><b>{{ tidb.raftSummary?.totalRegions ?? '-' }}</b><small>Leader 合计 {{ totalLeadersSum }} 个</small></div>
           <div class="kpi"><span>Mongo 副本集</span><b>{{ mongo.rsName || '-' }} · {{ mongo.rsStatus }}</b><small>Primary {{ mongo.primaryCount }} / Secondary {{ mongo.secondaryCount }}</small></div>
+          <div class="kpi"><span>Redis 内存缓存</span><b>{{ redis.available ? 'CONNECTED' : (redis.status || '-') }}</b><small>单节点 · 版本 {{ redis.redisVersion || '-' }} · 内存 {{ redis.usedMemoryHuman || '-' }} · 命中率 {{ redis.cacheStats?.hitRatePct ?? 0 }}%</small></div>
         </div>
+
+        <!-- Redis 运行信息（第三数据库：内存缓存，单节点无高可用如实标注） -->
+        <el-card shadow="never" class="mb14">
+          <template #header>
+            <div class="ch-row">
+              <b>Redis 连接状态与运行信息（真实 INFO / PING，非核心数据唯一存储）</b>
+              <div>
+                <el-tag size="small" :type="redis.available ? 'success' : 'danger'">{{ redis.status || '...' }}</el-tag>
+                <el-tag size="small" type="warning" class="ml6">拓扑：{{ redis.topology || 'SINGLE_NODE' }} · 高可用：{{ redis.highAvailability ? '是' : '否（如实标注）' }}</el-tag>
+                <el-button size="small" text type="primary" @click="$router.push('/home/cache-center')">进入缓存中心 →</el-button>
+              </div>
+            </div>
+          </template>
+          <div v-if="redis.available" class="ct-grid">
+            <div class="inst-chip">版本 {{ redis.redisVersion }}</div>
+            <div class="inst-chip">模式 {{ redis.redisMode }}</div>
+            <div class="inst-chip">端口 {{ redis.tcpPort || '-' }}</div>
+            <div class="inst-chip">内存 {{ redis.usedMemoryHuman }} / 上限 {{ redis.maxMemoryHuman || '-' }}</div>
+            <div class="inst-chip">淘汰策略 {{ redis.maxMemoryPolicy || '-' }}</div>
+            <div class="inst-chip">连接客户端 {{ redis.connectedClients ?? '-' }}</div>
+            <div class="inst-chip">累计命令 {{ redis.totalCommandsProcessed ?? '-' }}</div>
+            <div class="inst-chip">即时 OPS {{ redis.instantaneousOpsPerSec ?? '-' }}</div>
+            <div class="inst-chip">缓存命中 {{ redis.cacheStats?.hits ?? 0 }} / 未命中 {{ redis.cacheStats?.misses ?? 0 }}</div>
+            <div class="inst-chip">命中率 {{ redis.cacheStats?.hitRatePct ?? 0 }}%</div>
+            <div class="inst-chip">AOF {{ redis.aofEnabled === '1' ? '已开启' : (redis.aofEnabled === '0' ? '未开启' : '-') }}</div>
+            <div class="inst-chip">最近 RDB {{ redis.rdbLastStatus || '-' }}</div>
+          </div>
+          <div v-else class="kv-strip">{{ redis.error || 'Redis 连接失败，业务自动降级为直接查询 TiDB/MongoDB' }}</div>
+          <p class="ha-line">{{ redis.haNote || 'Redis 为单节点内存缓存，不具备副本/哨兵高可用；所有缓存 key 均有 TTL，可随时从 TiDB/MongoDB 重建。' }}</p>
+        </el-card>
 
         <!-- TiKV 节点与 Leader 图 -->
         <div class="grid-2 mb14">
@@ -145,7 +177,8 @@
       <!-- ================= 2. 分布式协议故障演练 ================= -->
       <el-tab-pane label="TiKV / Mongo 故障演练" name="drill">
         <el-alert type="info" :closable="false" class="mb14" show-icon
-          title="安全约束：3 副本集群只允许同时故障 1 个节点；演练前自动核验副本数、心跳新鲜度与剩余多数派；容器名严格白名单；全程全局互斥锁；停止动作放在 finally 中自动兜底恢复。" />
+          title="安全约束：仅管理员可执行；3 副本集群只允许同时故障 1 个节点；演练前自动核验副本数、心跳新鲜度与剩余多数派；容器名严格白名单；全程全局互斥锁；停止动作放在 finally 中自动兜底恢复。" />
+        <el-alert v-if="!isAdmin" type="warning" :closable="false" class="mb14" title="当前账号可查看真实监控和历史记录，故障演练仅管理员可执行。" />
 
         <div class="grid-2">
           <!-- TiKV Raft 实验 -->
@@ -161,7 +194,7 @@
             <div class="form-line">
               <el-checkbox v-model="tikvForm.confirm">我已确认当前 3 副本全部在线，允许模拟该节点宕机并自动恢复</el-checkbox>
             </div>
-            <el-button type="danger" :loading="runningType === 'TIKV'" :disabled="drillBusy || !tikvForm.confirm" @click="startTikvDrill">
+            <el-button type="danger" :loading="runningType === 'TIKV'" :disabled="!isAdmin || drillBusy || !tikvForm.confirm" @click="startTikvDrill">
               {{ runningType === 'TIKV' ? '演练执行中（自动恢复，请勿重复点击）...' : '执行 TiKV Raft 受控故障演练' }}
             </el-button>
 
@@ -218,7 +251,7 @@
             <div class="form-line">
               <el-checkbox v-model="mongoForm.confirm">我已确认当前 1P+2S 全健康，允许 docker kill 当前 Primary 并观察自动选举</el-checkbox>
             </div>
-            <el-button type="danger" :loading="runningType === 'MONGO'" :disabled="drillBusy || !mongoForm.confirm" @click="startMongoDrill">
+            <el-button type="danger" :loading="runningType === 'MONGO'" :disabled="!isAdmin || drillBusy || !mongoForm.confirm" @click="startMongoDrill">
               {{ runningType === 'MONGO' ? '副本集选举实验执行中...' : '执行 MongoDB Primary 选举实验' }}
             </el-button>
 
@@ -294,7 +327,7 @@
             </div>
             <div class="form-line"><span class="fl-label">故障持续</span><el-slider v-model="aiForm.durationSeconds" :min="8" :max="25" show-input input-size="small" /></div>
             <div class="form-line"><el-checkbox v-model="aiForm.confirm">确认执行内置 OpenAI 兼容端点故障注入（不影响外部服务，实验结束自动关闭端点）</el-checkbox></div>
-            <el-button type="danger" :loading="runningType === 'AI'" :disabled="drillBusy || !aiForm.confirm" @click="startAiDrill">
+            <el-button type="danger" :loading="runningType === 'AI'" :disabled="!isAdmin || drillBusy || !aiForm.confirm" @click="startAiDrill">
               {{ runningType === 'AI' ? 'AI 降级实验执行中...' : '执行 AI 降级与恢复实验' }}
             </el-button>
             <p class="sub-tip mt8">实验端点说明：后端在 127.0.0.1 随机端口启动真实 OpenAI 协议 HTTP 服务；正常阶段返回 [LAB-MOCK-AI] 标记的真实模型响应；故障阶段返回 503、睡眠触发客户端读超时或关闭监听端口触发连接拒绝；业务层 DeepSeekProvider 与规则规划器同步接受验证。</p>
@@ -439,6 +472,7 @@ import {
 echarts.use([BarChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer])
 
 const activeTab = ref('monitor')
+const isAdmin = computed(() => localStorage.getItem('role') === 'ADMIN')
 const loadingOverview = ref(false)
 const overview = ref(null)
 const autoRefresh = ref(true)
@@ -478,6 +512,7 @@ let progressTimer = null
 
 const tidb = computed(() => overview.value?.tidb || {})
 const mongo = computed(() => overview.value?.mongo || {})
+const redis = computed(() => overview.value?.redis || {})
 const principles = computed(() => overview.value?.protocolPrinciples || {})
 const totalLeadersSum = computed(() => (tidb.value.stores || []).reduce((s, x) => s + (x.leaderCount || 0), 0))
 const tikvOptions = computed(() => (tidb.value.stores || []).map(s => ({
@@ -810,6 +845,8 @@ onBeforeUnmount(() => {
 .mini-k b { font-size: 18px; color: var(--text-strong); }
 .red { color: #f56c6c !important; } .orange { color: #e6a23c !important; } .blue { color: #409eff !important; } .green { color: #2ecc71 !important; }
 .rule-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--text-strong); line-height: 1.9; }
+.ha-line { font-size: 12px; color: var(--text-sub-c); margin: 8px 0 0; line-height: 1.6; }
+.ml6 { margin-left: 6px; }
 
 .dl-page :deep(.el-tabs__item) { color: var(--text-sub-c); }
 .dl-page :deep(.el-tabs__item.is-active) { color: var(--el-color-primary); }

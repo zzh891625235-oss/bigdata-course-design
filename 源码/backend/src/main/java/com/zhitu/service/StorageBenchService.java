@@ -7,6 +7,8 @@ import com.mongodb.client.model.IndexOptions;
 import com.mongodb.client.model.Projections;
 import org.bson.Document;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.redis.core.RedisCallback;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -34,6 +36,10 @@ public class StorageBenchService {
     private final JdbcTemplate jdbcTemplate;
     private final MongoTemplate mongoTemplate;
     private final Deque<Map<String, Object>> history = new ConcurrentLinkedDeque<>();
+
+    /** 可选注入 Redis（单测直接 new StorageBenchService(null, null) 时为 null，Redis 测试方法给出明确报错而非 NPE） */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private RedisCacheService redisCache;
     private final ObjectMapper objectMapper = new ObjectMapper();
     private volatile boolean tablesReady = false;
     private volatile boolean mongoIndexReady = false;
@@ -566,7 +572,7 @@ public class StorageBenchService {
         while (approxBytes < targetBytes) {
             String w = WORDS[r.nextInt(WORDS.length)];
             sb.append(w).append(' ');
-            approxBytes += w.getBytes().length + 1;
+            approxBytes += w.getBytes(StandardCharsets.UTF_8).length + 1;
         }
         return sb.toString();
     }
@@ -626,7 +632,21 @@ public class StorageBenchService {
         }
         out.put("mongoCollections", mongoCols);
 
-        out.put("note", "TiDB information_schema 统计为单副本逻辑数据/索引大小（集群默认 3 副本）；MongoDB storageMB 为 WiredTiger 压缩后磁盘占用。");
+        // Redis 内存占用与 key 空间（第三数据库：内存缓存）
+        try {
+            if (redisCache != null && redisCache.ping()) {
+                StringRedisTemplate t = redisCache.redis();
+                Properties info = t.execute((RedisCallback<Properties>) conn -> conn.serverCommands().info());
+                Map<String, Object> r = new LinkedHashMap<>();
+                r.put("usedMemoryHuman", info == null ? null : info.getProperty("used_memory_human"));
+                r.put("maxMemoryHuman", info == null ? null : info.getProperty("maxmemory_human"));
+                r.put("maxMemoryPolicy", info == null ? null : info.getProperty("maxmemory_policy"));
+                r.put("redisVersion", info == null ? null : info.getProperty("redis_version"));
+                r.put("topology", "SINGLE_NODE");
+                out.put("redis", r);
+            }
+        } catch (Exception ignored) {}
+        out.put("note", "TiDB information_schema 统计为单副本逻辑数据/索引大小（集群默认 3 副本）；MongoDB storageMB 为 WiredTiger 压缩后磁盘占用；Redis 为单节点内存缓存（used_memory / maxmemory）。");
         return out;
     }
 
@@ -637,17 +657,279 @@ public class StorageBenchService {
         cleanWriteTable("bench_write_test");
         cleanWriteTable("bench_write_opt");
         mongoTemplate.getCollection("bench_doc_test").deleteMany(new Document());
+        long redisDeleted = 0;
+        if (redisCache != null && redisCache.ping()) {
+            try {
+                StringRedisTemplate t = redisCache.redis();
+                if (t != null) {
+                    redisDeleted = redisCache.deleteKeysByPattern(REDIS_BENCH_PREFIX + "*");
+                }
+            } catch (Exception ignored) {}
+        }
         Map<String, Object> m = new LinkedHashMap<>();
-        m.put("message", "专用压测表 bench_write_test / bench_write_opt 与集合 bench_doc_test 已清空（业务表未做任何改动）");
+        m.put("redisKeysDeleted", redisDeleted);
+        m.put("message", "专用压测表 bench_write_test / bench_write_opt、集合 bench_doc_test 与 Redis 测试 prefix(zhitu:bench:redis:*) 已清空（业务表与业务缓存未做任何改动）");
         return m;
+    }
+
+    // ==================== 7. Redis 性能测试（功能二：三数据库压测扩展） ====================
+
+    private static final String REDIS_BENCH_PREFIX = "zhitu:bench:redis:";
+
+    private void requireRedis() {
+        if (redisCache == null || !redisCache.ping()) {
+            throw new IllegalStateException("Redis 不可用：请检查 VM 上 zhitu-redis 容器与 REDIS_HOST/REDIS_PORT 配置");
+        }
+    }
+
+    /**
+     * Redis 综合性能测试：批量写入（Pipeline / 并发 SET）、单条查询（GET）、并发查询、并发写入、大 Value 读写、热点计数。
+     *
+     * @param mode         BATCH_WRITE / POINT_READ / CONCURRENT_READ / CONCURRENT_WRITE / LARGE_VALUE
+     * @param concurrency  1~100
+     * @param totalOps     操作数（批量写/写入轮次），1~200000
+     * @param durationSec  时长型负载窗口（秒）
+     * @param valueSizeKb  大 Value 字节大小（1~500 KB）
+     */
+    public Map<String, Object> redisBench(String mode, int concurrency, int totalOps, int durationSec, int valueSizeKb) {
+        ensureTables();
+        requireRedis();
+        final String m = mode == null ? "BATCH_WRITE" : mode.toUpperCase(Locale.ROOT);
+        final StringRedisTemplate redis = redisCache.redis();
+        final String startTime = nowMs();
+        final List<String> rawLogs = Collections.synchronizedList(new ArrayList<>());
+        int conc = clamp(concurrency, 1, 100);
+        int ops = clamp(totalOps, 1, 200000);
+        int dur = clamp(durationSec, 1, 15);
+        int kb = clamp(valueSizeKb, 1, 500);
+        String runTag = UUID.randomUUID().toString();
+
+        if ("BATCH_WRITE".equals(m) || "CONCURRENT_WRITE".equals(m)) {
+            final int target = ops;
+            final int pipeSize = "BATCH_WRITE".equals(m) ? 500 : 1;
+            final AtomicInteger next = new AtomicInteger(0);
+            ExecutorService pool = Executors.newFixedThreadPool(conc);
+            CountDownLatch ready = new CountDownLatch(conc), start = new CountDownLatch(1);
+            List<Future<List<Double>>> futures = new ArrayList<>();
+            LongAdder ok = new LongAdder(), fail = new LongAdder();
+            String payload = "{\"bench\":true,\"eventType\":\"BENCH_WRITE\",\"duration\":120}";
+            long t0 = System.nanoTime();
+            for (int i = 0; i < conc; i++) {
+                futures.add(pool.submit(() -> {
+                    List<Double> lat = new ArrayList<>();
+                    ready.countDown();
+                    try { start.await(5, TimeUnit.SECONDS); } catch (InterruptedException ie) { Thread.currentThread().interrupt(); }
+                    if (pipeSize > 1) {
+                        while (true) {
+                            int batchStart = next.getAndAdd(pipeSize);
+                            if (batchStart >= target) break;
+                            int end = Math.min(batchStart + pipeSize, target);
+                            long bt = System.nanoTime();
+                            try {
+                                redis.executePipelined((RedisCallback<Object>) conn -> {
+                                    for (int k = batchStart; k < end; k++) {
+                                        byte[] key = (REDIS_BENCH_PREFIX + runTag + ":w:" + k).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                                        byte[] val = payload.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                                        conn.stringCommands().setEx(key, 300, val);
+                                    }
+                                    return null;
+                                });
+                                ok.add(end - batchStart);
+                                lat.add((System.nanoTime() - bt) / 1_000_000.0);
+                            } catch (Exception e) { fail.add(end - batchStart); }
+                        }
+                    } else {
+                        while (true) {
+                            int idx = next.getAndIncrement();
+                            if (idx >= target) break;
+                            long bt = System.nanoTime();
+                            try {
+                                redis.opsForValue().set(REDIS_BENCH_PREFIX + runTag + ":w:" + idx, payload, 300, TimeUnit.SECONDS);
+                                ok.increment();
+                                lat.add((System.nanoTime() - bt) / 1_000_000.0);
+                            } catch (Exception e) { fail.increment(); }
+                        }
+                    }
+                    return lat;
+                }));
+            }
+            try { ready.await(5, TimeUnit.SECONDS); } catch (InterruptedException ignored) {}
+            start.countDown();
+            List<Double> allLat = collectFutures(futures);
+            pool.shutdown();
+            double sec = (System.nanoTime() - t0) / 1_000_000_000.0;
+            Map<String, Object> stats = buildStats(allLat, ok.sum(), fail.sum(), sec, conc,
+                    "BATCH_WRITE".equals(m) ? "KEYS_PER_SEC" : "OPS_PER_SEC");
+            if (pipeSize > 1) {
+                stats.put("latencyUnit", "ms/batch");
+                stats.put("amortizedMsPerKey", ok.sum()==0 ? null : allLat.stream().mapToDouble(Double::doubleValue).sum()/ok.sum());
+            }
+            String endTime = nowMs();
+            String note = "BATCH_WRITE".equals(m)
+                    ? "Pipeline 每批 " + pipeSize + " 个 SET EX 300 命令打包一次往返；P50/P95/P99 为整批延迟，吞吐为成功 key 数 / 总耗时"
+                    : "并发单条 SET key value EX 300（测试 key 前缀 " + REDIS_BENCH_PREFIX + "）";
+            Map<String, Object> res = wrapResult(m, "Redis " + ("BATCH_WRITE".equals(m) ? "Pipeline 批量写" : "并发单条写")
+                    + " · 并发 " + conc + " · 目标 " + target + " key", stats, note);
+            res.put("dataStructure", "String");
+            Map<String, Object> params = new LinkedHashMap<>();
+            params.put("engine", "REDIS"); params.put("mode", m); params.put("concurrency", conc);
+            params.put("totalOps", target); params.put("pipeSize", pipeSize); params.put("valueBytes", payload.length());
+            res.put("params", params); res.put("startTime", startTime); res.put("endTime", endTime);
+            rawLogs.add("[" + startTime + "] START redis-bench mode=" + m + " conc=" + conc + " targetOps=" + target);
+            rawLogs.add("[" + endTime + "] END elapsed=" + stats.get("elapsedSec") + "s ok=" + ok.sum() + " fail=" + fail.sum()
+                    + " qps=" + stats.get("qps") + " p95=" + stats.get("p95Ms") + "ms p99=" + stats.get("p99Ms") + "ms");
+            res.put("rawLog", joinLogs(rawLogs));
+            persistRecord(res, params, startTime, endTime, String.valueOf(res.get("rawLog")));
+            return res;
+        }
+
+        if ("POINT_READ".equals(m) || "CONCURRENT_READ".equals(m)) {
+            int seed = Math.min(ops, 10000);
+            String cachedValue = "{\"bench\":true,\"mode\":\"READ_SEED\",\"payload\":\"redis-7\"}";
+            for (int i = 0; i < seed; i++) {
+                redis.opsForValue().set(REDIS_BENCH_PREFIX + runTag + ":r:" + i, cachedValue, 300, TimeUnit.SECONDS);
+            }
+            final int readWindowMode = "POINT_READ".equals(m) ? 1 : 0;
+            final int concEff = "POINT_READ".equals(m) ? clamp(concurrency, 1, 10) : conc;
+            final int targetSeed = seed;
+            final AtomicInteger remainingReads = new AtomicInteger(ops);
+            ExecutorService pool = Executors.newFixedThreadPool(concEff);
+            CountDownLatch ready = new CountDownLatch(concEff), start = new CountDownLatch(1);
+            List<Future<List<Double>>> futures = new ArrayList<>();
+            LongAdder ok = new LongAdder(), fail = new LongAdder();
+            long t0 = System.nanoTime();
+            for (int i = 0; i < concEff; i++) {
+                futures.add(pool.submit(() -> {
+                    List<Double> lat = new ArrayList<>();
+                    Random rng = ThreadLocalRandom.current();
+                    ready.countDown();
+                    try { start.await(5, TimeUnit.SECONDS); } catch (InterruptedException ie) { Thread.currentThread().interrupt(); }
+                    long stopAt = System.currentTimeMillis() + dur * 1000L;
+                    int seq = 0;
+                    while (readWindowMode == 1 ? remainingReads.getAndDecrement() > 0 : System.currentTimeMillis() < stopAt) {
+                        int idx = rng.nextInt(targetSeed);
+                        long bt = System.nanoTime();
+                        try {
+                            String v = redis.opsForValue().get(REDIS_BENCH_PREFIX + runTag + ":r:" + idx);
+                            if (v != null) ok.increment(); else fail.increment();
+                            lat.add((System.nanoTime() - bt) / 1_000_000.0);
+                        } catch (Exception e) { fail.increment(); }
+                        seq++;
+                    }
+                    return lat;
+                }));
+            }
+            try { ready.await(5, TimeUnit.SECONDS); } catch (InterruptedException ignored) {}
+            start.countDown();
+            List<Double> allLat = collectFutures(futures);
+            pool.shutdown();
+            double sec = (System.nanoTime() - t0) / 1_000_000_000.0;
+            Map<String, Object> stats = buildStats(allLat, ok.sum(), fail.sum(), sec, concEff, "OPS_PER_SEC");
+            String endTime = nowMs();
+            Map<String, Object> res = wrapResult(m, "Redis " + ("POINT_READ".equals(m) ? "单条 GET 查询" : "并发 GET 查询")
+                    + " · 并发 " + concEff, stats, "数据来自 " + seed + " 个真实写入的缓存 key");
+            res.put("dataStructure", "String");
+            Map<String, Object> params = new LinkedHashMap<>();
+            params.put("engine", "REDIS"); params.put("mode", m); params.put("concurrency", concEff);
+            params.put("seedKeys", seed); if (readWindowMode == 1) params.put("totalOps", ops); params.put("durationSec", dur);
+            res.put("params", params); res.put("startTime", startTime); res.put("endTime", endTime);
+            rawLogs.add("[" + startTime + "] START redis-read mode=" + m + " conc=" + concEff + " seedKeys=" + seed);
+            rawLogs.add("[" + endTime + "] END ok=" + ok.sum() + " fail=" + fail.sum() + " qps=" + stats.get("qps")
+                    + " p50=" + stats.get("p50Ms") + "ms p95=" + stats.get("p95Ms") + "ms");
+            res.put("rawLog", joinLogs(rawLogs));
+            persistRecord(res, params, startTime, endTime, String.valueOf(res.get("rawLog")));
+            return res;
+        }
+
+        if ("LARGE_VALUE".equals(m)) {
+            if (ops > 2000 || (long) ops * kb > 32768) throw new IllegalArgumentException("大值测试上限 2000 次、单轮 32 MiB，请降低次数");
+            int writeOps = ops;
+            int readOps = writeOps * 2;
+            char[] bytes = new char[kb * 1024];
+            Arrays.fill(bytes, 'v');
+            String value = new String(bytes);
+            ExecutorService pool = Executors.newFixedThreadPool(conc);
+            CountDownLatch ready = new CountDownLatch(conc), start = new CountDownLatch(1);
+            List<Future<List<Double>>> wF = new ArrayList<>();
+            final AtomicInteger wSeq = new AtomicInteger(0);
+            LongAdder wOk = new LongAdder(), wFail = new LongAdder();
+            long tw0 = System.nanoTime();
+            for (int i = 0; i < conc; i++) {
+                wF.add(pool.submit(() -> {
+                    List<Double> lat = new ArrayList<>();
+                    ready.countDown();
+                    try { start.await(5, TimeUnit.SECONDS); } catch (InterruptedException ie) { Thread.currentThread().interrupt(); }
+                    while (true) {
+                        int idx = wSeq.getAndIncrement();
+                        if (idx >= writeOps) break;
+                        long bt = System.nanoTime();
+                        try {
+                            redis.opsForValue().set(REDIS_BENCH_PREFIX + runTag + ":big:" + idx, value, 300, TimeUnit.SECONDS);
+                            wOk.increment();
+                            lat.add((System.nanoTime() - bt) / 1_000_000.0);
+                        } catch (Exception e) { wFail.increment(); }
+                    }
+                    return lat;
+                }));
+            }
+            try { ready.await(5, TimeUnit.SECONDS); } catch (InterruptedException ignored) {}
+            start.countDown();
+            List<Double> wLat = collectFutures(wF);
+            double wSec = (System.nanoTime() - tw0) / 1_000_000_000.0;
+
+            List<Future<List<Double>>> rF = new ArrayList<>();
+            final AtomicInteger rSeq = new AtomicInteger(0);
+            LongAdder rOk = new LongAdder(), rFail = new LongAdder();
+            long tr0 = System.nanoTime();
+            for (int i = 0; i < conc; i++) {
+                rF.add(pool.submit(() -> {
+                    List<Double> lat = new ArrayList<>();
+                    while (true) {
+                        int idx = rSeq.getAndIncrement();
+                        if (idx >= readOps) break;
+                        long bt = System.nanoTime();
+                        try {
+                            String v = redis.opsForValue().get(REDIS_BENCH_PREFIX + runTag + ":big:" + (idx % writeOps));
+                            if (v != null) rOk.increment(); else rFail.increment();
+                            lat.add((System.nanoTime() - bt) / 1_000_000.0);
+                        } catch (Exception e) { rFail.increment(); }
+                    }
+                    return lat;
+                }));
+            }
+            List<Double> rLat = collectFutures(rF);
+            pool.shutdown();
+            double rSec = (System.nanoTime() - tr0) / 1_000_000_000.0;
+
+            Map<String, Object> ws = buildStats(wLat, wOk.sum(), wFail.sum(), wSec, conc, "OPS_PER_SEC");
+            Map<String, Object> rs = buildStats(rLat, rOk.sum(), rFail.sum(), rSec, conc, "OPS_PER_SEC");
+            String endTime = nowMs();
+            Map<String, Object> res = wrapResult("REDIS_LARGE_VALUE", "Redis 大 Value 读写 · " + kb + "KB · 写入 " + writeOps + " 次",
+                    ws, "对比 MongoDB 10KB~500KB 大文档读写测试；Redis 大 Value 限制为内存中整值读写");
+            res.put("writeStats", ws); res.put("readStats", rs);
+            res.put("valueSizeKb", kb); res.put("valueBytes", value.getBytes(StandardCharsets.UTF_8).length);
+            res.put("dataStructure", "String（大 Value）");
+            Map<String, Object> params = new LinkedHashMap<>();
+            params.put("engine", "REDIS"); params.put("mode", m); params.put("docSizeKb", kb);
+            params.put("writeOps", writeOps); params.put("readOps", readOps); params.put("concurrency", conc);
+            res.put("params", params); res.put("startTime", startTime); res.put("endTime", endTime);
+            rawLogs.add("[" + startTime + "] START redis-bigvalue sizeKb=" + kb + " writeOps=" + writeOps + " concurrency=" + conc);
+            rawLogs.add("[" + endTime + "] END writeQps=" + ws.get("qps") + " readQps=" + rs.get("qps")
+                    + " writeP99=" + ws.get("p99Ms") + "ms readP99=" + rs.get("p99Ms") + "ms");
+            res.put("rawLog", joinLogs(rawLogs));
+            persistRecord(res, params, startTime, endTime, String.valueOf(res.get("rawLog")));
+            return res;
+        }
+
+        throw new IllegalArgumentException("不支持的 Redis 测试模式：" + mode + "（可选 BATCH_WRITE / POINT_READ / CONCURRENT_READ / CONCURRENT_WRITE / LARGE_VALUE）");
     }
 
     private void cleanWriteTable(String table) {
         try { jdbcTemplate.execute("TRUNCATE TABLE " + table); } catch (Exception ignored) {}
     }
 
-    private void persistRecord(Map<String, Object> res, Map<String, Object> params,
-                               String startTime, String endTime, String rawLog) {
+    void persistRecord(Map<String, Object> res, Map<String, Object> params,
+                       String startTime, String endTime, String rawLog) {
         addHistoryMemory(res);
         try {
             Map<String, Object> st = (Map<String, Object>) res.get("stats");
@@ -669,7 +951,7 @@ public class StorageBenchService {
                 type, label, objectMapper.writeValueAsString(params), startTime, endTime,
                 qps, p50, p95, p99, err, resJson, rawLog);
         } catch (Exception e) {
-            // 历史入库失败不影响压测主结果返回
+            throw new IllegalStateException("压测完成但历史写入失败，请检查 TiDB", e);
         }
     }
 
@@ -696,7 +978,7 @@ public class StorageBenchService {
                     m.put("type", r.get("bench_type"));
                     m.put("label", r.get("label"));
                 }
-                m.put("recordId", ((Number) r.get("id")).longValue());
+                m.put("recordId", String.valueOf(r.get("id")));
                 m.put("type", r.get("bench_type"));
                 m.put("label", r.get("label"));
                 m.put("startTime", r.get("start_time"));
@@ -719,7 +1001,7 @@ public class StorageBenchService {
         if (rows.isEmpty()) throw new IllegalArgumentException("压测历史记录不存在：id=" + recordId);
         Map<String, Object> r = rows.get(0);
         Map<String, Object> out = new LinkedHashMap<>();
-        out.put("recordId", ((Number) r.get("id")).longValue());
+        out.put("recordId", String.valueOf(r.get("id")));
         out.put("type", r.get("bench_type"));
         out.put("label", r.get("label"));
         out.put("paramsJson", r.get("params_json"));
@@ -766,9 +1048,9 @@ public class StorageBenchService {
         for (Map<String, Object> m : list) {
             // 导出 JSON 时附带完整原始日志
             Object rid = m.get("recordId");
-            if (rid instanceof Number) {
+            if (rid != null) {
                 try {
-                    Map<String, Object> detail = getHistoryDetail(((Number) rid).longValue());
+                    Map<String, Object> detail = getHistoryDetail(Long.parseLong(rid.toString()));
                     m.put("rawLog", detail.get("rawLog"));
                 } catch (Exception ignored) {}
             }

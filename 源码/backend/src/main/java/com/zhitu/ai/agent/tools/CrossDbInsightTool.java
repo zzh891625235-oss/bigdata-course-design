@@ -61,21 +61,21 @@ public class CrossDbInsightTool extends JsonTool {
         tidb.put("database", "TiDB (zhitu_ai)");
         tidb.put("tables", Arrays.asList("learning_behavior_event", "study_plan", "growth_record"));
         try {
-            String windowSql = "(SELECT DATE_SUB(MAX(event_time), INTERVAL " + days + " DAY) FROM learning_behavior_event WHERE user_id=" + safeId(userId) + ")";
+            String windowSql = com.zhitu.service.StudyTime.recent(days);
             Map<String, Object> rawEv = jdbcTemplate.queryForMap(
                     "SELECT COUNT(*) AS totalEvents, COALESCE(SUM(duration),0) AS totalDurationSec, " +
                     "COUNT(DISTINCT DATE(event_time)) AS activeDays, MIN(event_time) AS windowStart, MAX(event_time) AS windowEnd " +
-                    "FROM learning_behavior_event WHERE user_id=? AND event_time >= " + windowSql, userId);
+                    "FROM learning_behavior_event" + windowSql, userId, userId);
             Map<String, Object> ev = new LinkedHashMap<>();
             ev.put("totalEvents", rawEv.get("totalEvents"));
-            ev.put("totalDurationSec", rawEv.get("totalDurationSec"));
+            ev.put("rawDurationSec",rawEv.get("totalDurationSec"));
+            ev.put("totalDurationSec",jdbcTemplate.queryForObject(com.zhitu.service.StudyTime.total(windowSql),Long.class,userId,userId));
             ev.put("activeDays", rawEv.get("activeDays"));
             ev.put("windowStart", rawEv.get("windowStart") == null ? null : String.valueOf(rawEv.get("windowStart")));
             ev.put("windowEnd", rawEv.get("windowEnd") == null ? null : String.valueOf(rawEv.get("windowEnd")));
             tidb.put("behaviorWindow", ev);
             List<Map<String, Object>> typeRows = jdbcTemplate.queryForList(
-                    "SELECT event_type AS eventType, COUNT(*) AS cnt FROM learning_behavior_event WHERE user_id=? " +
-                    "AND event_time >= " + windowSql + " GROUP BY event_type ORDER BY cnt DESC LIMIT 7", userId);
+                    "SELECT event_type AS eventType, COUNT(*) AS cnt FROM learning_behavior_event" + windowSql + " GROUP BY event_type ORDER BY cnt DESC LIMIT 7", userId,userId);
             tidb.put("behaviorByType", typeRows);
             Map<String, Object> plan = jdbcTemplate.queryForMap(
                     "SELECT COUNT(*) AS planTotal, COALESCE(SUM(is_completed),0) AS planCompleted FROM study_plan WHERE user_id=?", userId);

@@ -27,6 +27,19 @@ spring:
       uri: ${MONGO_URI:mongodb://127.0.0.1:27017/zhitu_ai}
       # 文档上的 @Indexed / @CompoundIndex 在启动时自动建好，省掉手工建索引
       auto-index-creation: true
+  redis:
+    host: ${REDIS_HOST:192.168.71.129}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    database: ${REDIS_DATABASE:0}
+    timeout: 3000ms
+    connect-timeout: 2000ms
+    lettuce:
+      pool:
+        enabled: false
+        max-active: 16
+        max-idle: 8
+        min-idle: 1
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: Asia/Shanghai

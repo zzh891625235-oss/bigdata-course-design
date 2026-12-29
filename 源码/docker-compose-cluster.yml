@@ -38,6 +38,31 @@ x-tikv-common: &tikv-common
     - pd3
 
 services:
+  # 独立的单节点缓存；只在需要时启用，避免和已有手动部署容器冲突。
+  redis:
+    profiles: ["cache"]
+    image: redis:7-alpine
+    container_name: zhitu-redis
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    ports:
+      - "${REDIS_BIND_IP:-127.0.0.1}:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    command:
+      - sh
+      - -ec
+      - |
+        if [ -z "$$REDIS_PASSWORD" ]; then echo 'Set REDIS_PASSWORD first'; exit 1; fi
+        exec redis-server --requirepass "$$REDIS_PASSWORD" --appendonly yes --appendfsync everysec --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD-SHELL", 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 15s
+      timeout: 3s
+      retries: 3
   # ---------------- PD × 3 ----------------
   pd1:
     <<: *pd-common
@@ -220,6 +245,7 @@ services:
         echo "关系库初始化完成"
 
 volumes:
+  redis-data:
   pd1-data:
   pd2-data:
   pd3-data:

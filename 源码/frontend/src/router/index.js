@@ -21,6 +21,7 @@ const routes = [
       { path: 'behavior', name: 'BehaviorAnalytics', component: () => import('../views/BehaviorAnalytics.vue'), meta: { title: '学习行为分析' } },
       { path: 'oulad-analytics', name: 'OuladAnalytics', component: () => import('../views/OuladAnalytics.vue'), meta: { title: 'OULAD数据分析' } },
       { path: 'storage-bench', name: 'StorageBench', component: () => import('../views/StorageBench.vue'), meta: { title: '存储性能测试' } },
+      { path: 'cache-center', name: 'CacheCenter', component: () => import('../views/CacheCenter.vue'), meta: { title: '缓存中心' } },
       { path: 'distributed', name: 'DistributedLab', component: () => import('../views/DistributedLab.vue'), meta: { title: '分布式实验' } },
       { path: 'settings', name: 'Settings', component: () => import('../views/Settings.vue'), meta: { title: 'API设置' } },
       { path: 'admin', name: 'Admin', component: () => import('../views/Admin.vue'), meta: { title: '管理后台', requiresAdmin: true } },

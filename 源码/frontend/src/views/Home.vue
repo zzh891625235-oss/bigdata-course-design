@@ -49,10 +49,16 @@
           <el-tag size="small" :type="dbSummary?.mongo?.rsStatus === 'HEALTHY' ? 'success' : 'info'" effect="dark">
             Mongo {{ dbSummary?.mongo?.rsStatus || '加载中' }}
           </el-tag>
-          <el-button size="small" text type="primary" @click="$router.push('/home/distributed')">进入分布式监控 →</el-button>
+          <el-tag size="small" :type="dbSummary?.redis?.available ? 'success' : 'danger'" effect="dark">
+            Redis {{ dbSummary?.redis?.available ? '已连接(单节点)' : '不可用' }}
+          </el-tag>
+          <el-button size="small" text type="primary" @click="$router.push('/home/distributed')">分布式监控 →</el-button>
+          <el-button size="small" text type="primary" @click="$router.push('/home/cache-center')">缓存中心 →</el-button>
         </div>
       </div>
-      <div class="db-grid">
+      <div class="db-grid db-grid8">
+        <div class="db-item"><span>Redis 状态</span><b>{{ dbSummary?.redis?.available ? (dbSummary.redis.status || 'CONNECTED') : (dbSummary?.redis?.status || '-') }}</b><small>单节点无高可用 · 版本 {{ dbSummary?.redis?.redisVersion || '-' }}</small></div>
+        <div class="db-item"><span>Redis 缓存命中率</span><b>{{ dbSummary?.redis?.cacheStats?.hitRatePct ?? 0 }}%</b><small>命中 {{ dbSummary?.redis?.cacheStats?.hits ?? 0 }} / 未命中 {{ dbSummary?.redis?.cacheStats?.misses ?? 0 }}</small></div>
         <div class="db-item"><span>学习行为事件（TiDB）</span><b>{{ fmtDbNum(dbSummary?.metrics?.behaviorEvents) }}</b><small>结构化事件主表</small></div>
         <div class="db-item"><span>TiKV / PD 在线节点</span><b>{{ dbSummary?.tidb?.nodeCounts ? (dbSummary.tidb.nodeCounts.tikvUp + '/' + dbSummary.tidb.nodeCounts.tikv) : '-' }} · {{ dbSummary?.tidb?.nodeCounts ? (dbSummary.tidb.nodeCounts.pdHealthy + '/' + dbSummary.tidb.nodeCounts.pd) : '-' }}</b><small>Raft 副本因子 {{ dbSummary?.tidb?.maxReplicas || 3 }} · Region {{ dbSummary?.tidb?.regionCount ?? '-' }}</small></div>
         <div class="db-item"><span>Mongo 当前主节点</span><b class="mono">{{ shortPrimaryHost(dbSummary?.mongo?.primary) }}</b><small>{{ dbSummary?.mongo?.primaryCount ?? '-' }}P / {{ dbSummary?.mongo?.secondaryCount ?? '-' }}S · 端口 {{ shortPrimaryPort(dbSummary?.mongo?.primary) }}</small></div>
@@ -164,7 +170,8 @@ function renderRadar(){
 .db-title{font-size:15px;font-weight:600;color:var(--text-strong)}
 .db-sub{font-size:12px;font-weight:400;color:var(--text-sub-c);margin-left:10px}
 .db-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.db-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.db-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.db-grid8{grid-template-columns:repeat(5,1fr)}
 .db-item{background:var(--subtle-bg-c);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .db-item span{font-size:11.5px;color:var(--text-sub-c)}
 .db-item b{font-size:17px;color:var(--text-strong);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

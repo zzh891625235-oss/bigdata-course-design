@@ -8,6 +8,7 @@ export const runReadTestApi = (data) => request.post('/storage/bench/read-test',
 export const runConcurrencySuiteApi = (data) => request.post('/storage/bench/concurrency-suite', data, T)
 export const runHotspotSuiteApi = (data) => request.post('/storage/bench/hotspot-suite', data, T)
 export const runBigDocApi = (data) => request.post('/storage/bench/bigdoc', data, T)
+export const runRedisBenchApi = (data) => request.post('/storage/bench/redis', data, T)
 export const getBenchSpaceApi = () => request.get('/storage/bench/space', { timeout: 60000 })
 export const getBenchHistoryApi = () => request.get('/storage/bench/history', { timeout: 30000 })
 export const getBenchHistoryDetailApi = (id) => request.get(`/storage/bench/history/${id}`, { timeout: 30000 })

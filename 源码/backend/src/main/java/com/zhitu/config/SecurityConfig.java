@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zhitu.dto.Result;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -56,6 +57,8 @@ public class SecurityConfig {
                 .antMatchers("/api/courses/**").permitAll()
                 .antMatchers("/api/competitions/**").permitAll()
                 .antMatchers("/api/admin/**").hasRole("ADMIN")
+                .antMatchers(HttpMethod.POST, "/api/distributed/experiments/**", "/api/storage/bench/cleanup",
+                        "/api/cache/clear", "/api/cache/stats/reset").hasRole("ADMIN")
                 .anyRequest().authenticated()
             .and()
             .exceptionHandling()

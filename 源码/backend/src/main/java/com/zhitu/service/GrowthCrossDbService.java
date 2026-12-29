@@ -136,7 +136,7 @@ public class GrowthCrossDbService {
         String activityWindowEnd = "";
         try {
             Object maxT = jdbcTemplate.queryForObject(
-                "SELECT MAX(event_time) FROM learning_behavior_event WHERE user_id = ?", Object.class, userId);
+                "SELECT MAX(event_time) FROM learning_behavior_event WHERE user_id = ? AND event_time<=NOW()", Object.class, userId);
             if (maxT != null) {
                 java.sql.Timestamp anchor;
                 if (maxT instanceof java.sql.Timestamp) anchor = (java.sql.Timestamp) maxT;
@@ -147,9 +147,9 @@ public class GrowthCrossDbService {
                 activityWindowEnd = new SimpleDateFormat("yyyy-MM-dd").format(anchor);
                 Map<String, Object> ev = jdbcTemplate.queryForMap(
                     "SELECT COUNT(*) AS cnt, COALESCE(SUM(duration),0) AS sec, COUNT(DISTINCT DATE(event_time)) AS days " +
-                    "FROM learning_behavior_event WHERE user_id = ? AND event_time >= DATE_SUB(?, INTERVAL 29 DAY) AND event_time <= ?", userId, anchor, anchor);
+                    "FROM learning_behavior_event WHERE user_id = ? AND event_time >= DATE_SUB(DATE(?), INTERVAL 29 DAY) AND event_time <= ?", userId, anchor, anchor);
                 events30d = num(ev.get("cnt"));
-                studySec30d = num(ev.get("sec"));
+                studySec30d = num(jdbcTemplate.queryForObject(StudyTime.total(StudyTime.recent(30)),Long.class,userId,userId));
                 activeDays30d = num(ev.get("days"));
             }
         } catch (Exception ignored) {}
@@ -225,8 +225,8 @@ public class GrowthCrossDbService {
         List<Map<String, Object>> studyTrend = new ArrayList<>();
         try {
             List<Map<String, Object>> rawTrend = jdbcTemplate.queryForList(
-                "SELECT DATE_FORMAT(event_time, '%Y-%m') AS month, ROUND(SUM(duration)/3600.0, 1) AS hours " +
-                "FROM learning_behavior_event WHERE user_id = ? GROUP BY month ORDER BY month DESC LIMIT 6", userId);
+                "SELECT DATE_FORMAT(event_time, '%Y-%m') AS month, ROUND(SUM(seconds_used)/3600.0, 1) AS hours " +
+                "FROM (" + StudyTime.contributions(" WHERE user_id = ? AND event_time<=NOW()") + ") effective GROUP BY month ORDER BY month DESC LIMIT 6", userId);
             Collections.reverse(rawTrend);
             for (Map<String, Object> r : rawTrend) {
                 Map<String, Object> clean = new LinkedHashMap<>();

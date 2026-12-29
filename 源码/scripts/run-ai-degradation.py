@@ -98,12 +98,14 @@ def main():
     orig_cfg = None
     if orig_parts and len(orig_parts) >= 4:
         orig_cfg = {"api_key": orig_parts[1], "api_url": orig_parts[2], "model": orig_parts[3]}
+    if orig_line and orig_cfg is None:
+        raise RuntimeError("原 user_settings 解析失败，已中止实验，避免错误删除原配置")
     with open(os.path.join(raw_dir, "user_settings_backup.json"), "w", encoding="utf-8") as f:
         json.dump({"user_id": args.user_id, "original": orig_cfg, "raw": rows_raw}, f, ensure_ascii=False, indent=2)
-    print("[0] 原 user_settings 备份：", orig_cfg)
+    print("[0] 原 user_settings 已备份到本地忽略文件，存在原配置：", orig_cfg is not None)
 
     mock = MockProc(mock_script, args.mock_port)
-    result = {"userId": args.user_id, "phases": [], "originalUserSettings": orig_cfg}
+    result = {"userId": args.user_id, "phases": [], "hadOriginalUserSettings": orig_cfg is not None}
     mock_url = f"http://127.0.0.1:{args.mock_port}/v1"
 
     try:

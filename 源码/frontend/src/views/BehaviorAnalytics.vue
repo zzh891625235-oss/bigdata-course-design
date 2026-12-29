@@ -3,7 +3,7 @@
     <div class="ba-header">
       <div>
         <h1>百万级学习行为分析中心</h1>
-        <p class="sub">TiDB 聚合 learning_behavior_event（100 万条）结构化指标，MongoDB 按 eventId 回查 learning_event_context 复杂学习上下文</p>
+        <p class="sub">模拟事件与系统记录 · 有效时长仅合并同一学生同日课程学习及测验的重叠区间，跨午夜截断；不是实际出勤时长。公开数据见「数据分析」。</p>
       </div>
     </div>
 
@@ -43,6 +43,7 @@
             <el-option v-for="t in EVENT_TYPES" :key="t.value" :label="t.label" :value="t.value" />
           </el-select>
         </div>
+        <div class="fg-item"><span class="fg-label">课程编号</span><el-input-number v-model="filters.courseId" :min="1" :precision="0" size="small" placeholder="全部课程" :controls="false" /></div>
         <div class="fg-item fg-actions">
           <el-button type="primary" size="small" :loading="loading" @click="loadAll">查询统计</el-button>
           <el-button size="small" @click="resetFilters">重置筛选</el-button>
@@ -54,15 +55,15 @@
       <el-card shadow="never" class="kpi-card">
         <div class="kpi-label">学习行为事件总数</div>
         <div class="kpi-val">{{ fmtNum(summary.total_events) }}</div>
-        <div class="kpi-foot">TiDB COUNT(*) 实时聚合</div>
+        <div class="kpi-foot">TiDB 事件表 · 按筛选范围</div>
       </el-card>
       <el-card shadow="never" class="kpi-card">
-        <div class="kpi-label">累计学习时长</div>
-        <div class="kpi-val">{{ fmtHours(summary.total_duration_sec) }}<small class="unit">h</small></div>
-        <div class="kpi-foot">SUM(duration) 换算小时</div>
+        <div class="kpi-label">去重学习时长（估算）</div>
+        <div class="kpi-val">{{ fmtHours(summary.effective_duration_sec) }}<small class="unit">h</small></div>
+        <div class="kpi-foot">原始事件累计 {{ fmtHours(summary.total_duration_sec) }} h</div>
       </el-card>
       <el-card shadow="never" class="kpi-card">
-        <div class="kpi-label">平均单次学习时长</div>
+        <div class="kpi-label">平均单次事件时长</div>
         <div class="kpi-val">{{ summary.avg_duration_sec ?? 0 }}<small class="unit">s</small></div>
         <div class="kpi-foot">AVG(duration) 秒</div>
       </el-card>
@@ -72,24 +73,26 @@
         <div class="kpi-foot">峰值 {{ fmtNum(dauSummary.peakDau) }}（{{ dauSummary.peakDauDate || '-' }}）</div>
       </el-card>
       <el-card shadow="never" class="kpi-card">
-        <div class="kpi-label">学习计划完成占比</div>
-        <div class="kpi-val">{{ summary.planCompleteRate ?? 0 }}<small class="unit">%</small></div>
-        <div class="kpi-foot">PLAN_COMPLETE 事件占比</div>
+        <div class="kpi-label">任务完成率</div>
+        <div class="kpi-val">{{ summary.taskCompletionPct == null ? '—' : summary.taskCompletionPct + '%' }}</div>
+        <div class="kpi-foot">{{ summary.taskDone }} / {{ summary.taskTotal }} · 不按事件类型过滤</div>
       </el-card>
       <el-card shadow="never" class="kpi-card">
-        <div class="kpi-label">完成状态标记占比</div>
-        <div class="kpi-val">{{ summary.completedFlagRate ?? 0 }}<small class="unit">%</small></div>
-        <div class="kpi-foot">extra_data.completed JSON 解析</div>
+        <div class="kpi-label">计划完成事件占比</div>
+        <div class="kpi-val">{{ summary.planCompleteRate ?? 0 }}<small class="unit">%</small></div>
+        <div class="kpi-foot">完成事件数 / 筛选后事件总数</div>
       </el-card>
     </div>
 
     <div class="cost-bar" v-if="cost.totalBackendMs !== undefined">
-      <el-tag size="small" type="info">TiDB 汇总聚合 {{ cost.summaryQueryMs }} ms</el-tag>
+      <template v-if="!cacheInfo.hit"><el-tag size="small" type="info">TiDB 汇总聚合 {{ cost.summaryQueryMs }} ms</el-tag>
       <el-tag size="small" type="info">DAU 去重统计 {{ cost.dauQueryMs }} ms</el-tag>
       <el-tag size="small" type="info">行为分布 {{ cost.typeQueryMs }} ms</el-tag>
       <el-tag size="small" type="info">用户排行 {{ cost.rankQueryMs }} ms</el-tag>
-      <el-tag size="small" type="success">后端总耗时 {{ cost.totalBackendMs }} ms</el-tag>
-      <span class="cost-note">所有指标均来自 TiDB 百万行实时查询，无硬编码</span>
+      <el-tag size="small" type="success">统计生成 {{ cost.totalBackendMs }} ms</el-tag></template>
+      <el-tag v-if="cacheInfo.hit === true" size="small" type="success" effect="dark">Redis 缓存命中 · 查询 {{ cacheInfo.lookupMs ?? '-' }} ms（TTL 300s）</el-tag>
+      <el-tag v-else-if="cacheInfo.hit === false" size="small" type="warning">TiDB 回源 · {{ cacheInfo.written ? '已写入 Redis' : '未写入缓存' }}</el-tag>
+      <span class="cost-note">明细以有 Mongo 上下文的事件为准</span>
     </div>
 
     <div class="chart-grid" v-loading="loading">
@@ -229,6 +232,7 @@ const summary = ref({})
 const dauSummary = ref({})
 const hotspot = ref({})
 const cost = ref({})
+const cacheInfo = ref({ hit: null, lookupMs: null })
 const ctxData = ref(null)
 
 const trendRef = ref(null)
@@ -272,7 +276,7 @@ function currentUserId() {
 
 function currentParams() {
   return {
-    userId: currentUserId(),
+    userId: currentUserId(), courseId: filters.courseId || null,
     startDate: dateRange.value?.[0] || null,
     endDate: dateRange.value?.[1] || null,
     eventType: filters.eventType
@@ -291,6 +295,7 @@ function useHotUser() {
 function resetFilters() {
   filters.scopeMode = 'GLOBAL'
   filters.userId = ''
+  filters.courseId = undefined
   filters.eventType = 'ALL'
   dateRange.value = null
   ctxSkip = 0
@@ -312,6 +317,7 @@ async function loadAll() {
     dauSummary.value = d.dauSummary || {}
     hotspot.value = d.hotspot || {}
     cost.value = d.cost || {}
+    cacheInfo.value = { hit: d.cacheHit ?? null, written: d.cacheWritten, lookupMs: d.cacheLookupMs ?? null }
     await nextTick()
     renderCharts(d)
   } catch (e) {
@@ -326,7 +332,7 @@ async function loadContexts(advance = false) {
   ctxLoading.value = true
   try {
     if (advance) ctxSkip = (ctxSkip + 12) % 60000
-    const res = await getBehaviorContextsApi(12, currentUserId(), ctxSkip, filters.eventType)
+    const res = await getBehaviorContextsApi(12, currentUserId(), ctxSkip, filters.eventType, currentParams())
     ctxData.value = res.data
   } catch (e) {
     // 表格加载失败不弹阻断错误

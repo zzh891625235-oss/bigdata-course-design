@@ -73,7 +73,7 @@
           <div class="kpi6">
             <div class="kpi"><span>计划完成率</span><b>{{ cross.stats?.planCompletionRate }}%</b><small>{{ cross.stats?.planCompleted }}/{{ cross.stats?.planTotal }} 项</small></div>
             <div class="kpi"><span>近30天行为事件</span><b>{{ fmtNum(cross.stats?.events30d) }}</b><small>截至 {{ cross.stats?.activityWindowEnd || '-' }} · 活跃 {{ cross.stats?.activeDays30d }} 天</small></div>
-            <div class="kpi"><span>近30天学习时长</span><b>{{ cross.stats?.studyHours30d }}h</b><small>TiDB SUM(duration)</small></div>
+            <div class="kpi"><span>近30天学习时长</span><b>{{ cross.stats?.studyHours30d }}h</b><small>模拟学习、测验区间去重估算</small></div>
             <div class="kpi"><span>个人竞赛成果</span><b>{{ cross.stats?.competitionCount }}</b><small>本人录入 · 含批量流水 {{ fmtNum(cross.stats?.rawCompetitionCount) }}</small></div>
             <div class="kpi"><span>个人项目 / 证书</span><b>{{ cross.stats?.projectCount }} / {{ cross.stats?.certificateCount }}</b><small>仅计本人录入成果</small></div>
             <div class="kpi"><span>课程进度/完成</span><b>{{ cross.stats?.avgProgress }}%</b><small>{{ cross.stats?.completedCourses }} 项完成</small></div>
@@ -470,10 +470,10 @@ async function handleGenerate() {
 }
 async function handleCheckin() {
   if (!recordContent.value.trim()) { ElMessage.warning('请输入学习内容'); return }
+  if (recordCourseId.value == null) { ElMessage.warning('请选择打卡课程'); return }
   checkingIn.value = true
   try {
-    const payload = { content: recordContent.value, minutes: recordMinutes.value }
-    if (recordCourseId.value != null) payload.courseId = recordCourseId.value
+    const payload = { content: recordContent.value, minutes: recordMinutes.value, courseId: recordCourseId.value }
     const res = await recordStudyApi(payload)
     analysis.value = res.data; recordContent.value = ''; ElMessage.success('打卡成功')
   } catch (e) {} finally { checkingIn.value = false }

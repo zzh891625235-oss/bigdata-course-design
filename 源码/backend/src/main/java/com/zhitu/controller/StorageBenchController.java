@@ -66,6 +66,22 @@ public class StorageBenchController {
                 num(b.get("readOps"), 600), num(b.get("concurrency"), 20)));
     }
 
+    /** Redis 性能测试（功能二扩展：三数据库压测的一部分） */
+    @PostMapping("/redis")
+    public Result<Map<String, Object>> redisBench(@RequestBody(required = false) Map<String, Object> body) {
+        Map<String, Object> b = body == null ? java.util.Collections.emptyMap() : body;
+        try {
+            return Result.success(benchService.redisBench(
+                    str(b.get("mode"), "BATCH_WRITE"),
+                    num(b.get("concurrency"), 10),
+                    num(b.get("totalOps"), 5000),
+                    num(b.get("durationSec"), 3),
+                    num(b.get("valueSizeKb"), 10)));
+        } catch (IllegalStateException | IllegalArgumentException ex) {
+            return Result.error(400, ex.getMessage());
+        }
+    }
+
     @GetMapping("/space")
     public Result<Map<String, Object>> space() {
         return Result.success(benchService.spaceStats());

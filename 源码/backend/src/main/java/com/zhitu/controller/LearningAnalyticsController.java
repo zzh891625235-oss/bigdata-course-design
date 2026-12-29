@@ -24,15 +24,15 @@ public class LearningAnalyticsController {
     public Result<Map<String, Object>> overview(@RequestParam(required = false) Long userId,
                                                 @RequestParam(required = false) String startDate,
                                                 @RequestParam(required = false) String endDate,
-                                                @RequestParam(required = false) String eventType) {
-        return Result.success(service.overview(userId, startDate, endDate, eventType));
+                                                @RequestParam(required = false) String eventType, @RequestParam(required=false) Long courseId) {
+        return Result.success(service.overview(userId, startDate, endDate, eventType, courseId));
     }
 
     @GetMapping("/contexts")
     public Result<Map<String, Object>> contexts(@RequestParam(defaultValue = "12") int limit,
                                                 @RequestParam(required = false) Long userId,
                                                 @RequestParam(defaultValue = "0") int skip,
-                                                @RequestParam(required = false) String eventType) {
-        return Result.success(service.contexts(limit, userId, skip, eventType));
+                                                @RequestParam(required = false) String eventType, @RequestParam(required=false) Long courseId, @RequestParam(required=false) String startDate, @RequestParam(required=false) String endDate) {
+        return Result.success(service.contexts(limit, userId, skip, eventType, courseId, startDate, endDate));
     }
 }

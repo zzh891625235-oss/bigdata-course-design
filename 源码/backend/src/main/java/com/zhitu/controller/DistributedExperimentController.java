@@ -59,6 +59,11 @@ public class DistributedExperimentController {
         return Result.success(labService.buildTidbCluster());
     }
 
+    @GetMapping("/redis")
+    public Result<Map<String, Object>> redis() {
+        return Result.success(labService.redisStatusBrief());
+    }
+
     @GetMapping("/mongo-rs")
     public Result<Map<String, Object>> mongoRs() {
         return Result.success(labService.buildMongoRsStatus());
@@ -112,7 +117,7 @@ public class DistributedExperimentController {
         boolean confirm = Boolean.TRUE.equals(b.get("confirm"));
         try {
             return Result.success("TiKV Raft 故障演练执行完成", labService.runTikvRaftExperiment(container, stopSec, recSec, confirm, uid(auth)));
-        } catch (IllegalStateException e) {
+        } catch (IllegalStateException | IllegalArgumentException e) {
             return Result.error(409, e.getMessage());
         } catch (Exception e) {
             return Result.error(500, "TiKV 演练中断（已自动尝试恢复目标容器）：" + e.getMessage());
@@ -127,7 +132,7 @@ public class DistributedExperimentController {
         boolean confirm = Boolean.TRUE.equals(b.get("confirm"));
         try {
             return Result.success("MongoDB 副本集选举演练执行完成", labService.runMongoRsExperiment(obsSec, recSec, confirm, uid(auth)));
-        } catch (IllegalStateException e) {
+        } catch (IllegalStateException | IllegalArgumentException e) {
             return Result.error(409, e.getMessage());
         } catch (Exception e) {
             return Result.error(500, "MongoDB 演练中断（已自动尝试恢复目标容器）：" + e.getMessage());
@@ -142,7 +147,7 @@ public class DistributedExperimentController {
         boolean confirm = Boolean.TRUE.equals(b.get("confirm"));
         try {
             return Result.success("AI 服务降级实验执行完成", labService.runAiDegradationExperiment(mode, durSec, confirm, uid(auth)));
-        } catch (IllegalStateException e) {
+        } catch (IllegalStateException | IllegalArgumentException e) {
             return Result.error(409, e.getMessage());
         }
     }

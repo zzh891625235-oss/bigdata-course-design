@@ -179,3 +179,12 @@ CREATE TABLE IF NOT EXISTS ai_call_event (
     created_at DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3),
     KEY idx_ace_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='AI接口调用失败/超时/降级/恢复遥测记录';
+
+-- ============================================================
+-- 功能三：Redis 缓存优化扩展（缓存指标不落关系库，使用 Redis HASH zhitu:cache:metrics 与键空间前缀 zhitu:*）
+-- 说明：
+--   1) Redis 定位为内存缓存加速层，不作为核心业务原始数据的唯一存储；
+--   2) 所有缓存 key 均设置 TTL（行为概览 300s、热门课程 600s、学生画像 Hash 1800s、排行榜 ZSet 120s 等）；
+--   3) 数据更新时可调用 /api/cache/evict-behavior 或业务写入后主动失效，保证缓存与 TiDB/MongoDB 最终一致；
+--   4) 单节点 Redis 容器（zhitu-redis）默认 allkeys-lru + AOF everysec，未配置副本/哨兵，不具备高可用自动切换。
+-- ============================================================

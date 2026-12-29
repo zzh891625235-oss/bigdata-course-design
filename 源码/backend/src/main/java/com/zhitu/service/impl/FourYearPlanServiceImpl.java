@@ -18,6 +18,8 @@ import com.zhitu.mongo.ChatMessage;
 import com.zhitu.mongo.ChatMessageRepository;
 import com.zhitu.mongo.MongoMaps;
 import com.zhitu.service.FourYearPlanService;
+import com.zhitu.service.RedisCacheService;
+import com.zhitu.service.StudyTime;
 import org.bson.Document;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -237,8 +239,37 @@ public class FourYearPlanServiceImpl implements FourYearPlanService {
         return out;
     }
 
+    /** 可选注入 Redis 缓存：高频学习统计结果走缓存，减少百万级 learning_behavior_event 聚合重复压库 */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private RedisCacheService redisCache;
+
     @Override
     public Map<String, Object> getBehaviorInsight(Long userId) {
+        if (redisCache != null && userId != null && redisCache.redis() != null) {
+            String key = "zhitu:stats:behavior_insight:v2:" + userId;
+            try {
+                String cached = redisCache.getString(key);
+                if (cached != null) {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> parsed = new com.fasterxml.jackson.databind.ObjectMapper().readValue(cached, Map.class);
+                    parsed.put("cacheSource", "REDIS_CACHE");
+                    parsed.put("cacheHit", true); parsed.remove("dbQueryMs");
+                    return parsed;
+                }
+            } catch (Exception ignored) {}
+            long t0 = System.currentTimeMillis();
+            Map<String, Object> facts = collectBehaviorFacts(userId);
+            Map<String, Object> out = new LinkedHashMap<>();
+            out.put("facts", facts);
+            out.put("adjustment", computeDynamicAdjustment(facts));
+            out.put("cacheSource", "TIDB_DATABASE");
+            out.put("cacheHit", false);
+            out.put("dbQueryMs", System.currentTimeMillis() - t0);
+            try {
+                if(facts.containsKey("behavior30d") && facts.containsKey("studyPlan")) out.put("cacheWritten", redisCache.putStringQuiet(key, new com.fasterxml.jackson.databind.ObjectMapper().findAndRegisterModules().writeValueAsString(out), 180L));
+            } catch (Exception ignored) {}
+            return out;
+        }
         Map<String, Object> facts = collectBehaviorFacts(userId);
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("facts", facts);
@@ -355,8 +386,8 @@ public class FourYearPlanServiceImpl implements FourYearPlanService {
         try {
             Map<String, Object> sp = jdbcTemplate.queryForMap(
                 "SELECT COUNT(*) AS total_plans, COALESCE(SUM(is_completed),0) AS completed_plans, " +
-                "COALESCE(SUM(CASE WHEN plan_date >= DATE_SUB(CURDATE(), INTERVAL 7 DAY) THEN 1 ELSE 0 END),0) AS plans_7d, " +
-                "COALESCE(SUM(CASE WHEN plan_date >= DATE_SUB(CURDATE(), INTERVAL 7 DAY) AND is_completed = 1 THEN 1 ELSE 0 END),0) AS completed_7d " +
+                "COALESCE(SUM(CASE WHEN plan_date BETWEEN DATE_SUB(CURDATE(), INTERVAL 6 DAY) AND CURDATE() THEN 1 ELSE 0 END),0) AS plans_7d, " +
+                "COALESCE(SUM(CASE WHEN plan_date BETWEEN DATE_SUB(CURDATE(), INTERVAL 6 DAY) AND CURDATE() AND is_completed = 1 THEN 1 ELSE 0 END),0) AS completed_7d " +
                 "FROM study_plan WHERE user_id = ?", userId);
             facts.put("studyPlan", sp);
         } catch (Exception e) { facts.put("studyPlanError", e.getMessage()); }
@@ -365,7 +396,9 @@ public class FourYearPlanServiceImpl implements FourYearPlanService {
             Map<String, Object> ev = jdbcTemplate.queryForMap(
                 "SELECT COUNT(*) AS events_30d, COALESCE(SUM(duration),0) AS duration_sec_30d, " +
                 "COALESCE(SUM(CASE WHEN event_type='QUIZ_SUBMIT' THEN 1 ELSE 0 END),0) AS quiz_30d " +
-                "FROM learning_behavior_event WHERE user_id = ? AND event_time >= DATE_SUB(NOW(), INTERVAL 30 DAY)", userId);
+                "FROM learning_behavior_event"+StudyTime.recent(30),userId,userId);
+            ev.put("raw_duration_sec_30d",ev.get("duration_sec_30d"));
+            ev.put("duration_sec_30d",jdbcTemplate.queryForObject(StudyTime.total(StudyTime.recent(30)),Long.class,userId,userId));
             facts.put("behavior30d", ev);
         } catch (Exception e) { facts.put("behaviorError", e.getMessage()); }
 

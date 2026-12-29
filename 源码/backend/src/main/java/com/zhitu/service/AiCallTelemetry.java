@@ -76,6 +76,7 @@ public class AiCallTelemetry {
         attemptCount.incrementAndGet();
         String errMsg = error == null ? null : String.valueOf(error.getMessage());
         boolean timeoutHit = error != null && isTimeoutException(error);
+        if (timeoutHit) timeoutCount.incrementAndGet();
         if (!success) {
             failureCount.incrementAndGet();
             lastFailureTime = System.currentTimeMillis();

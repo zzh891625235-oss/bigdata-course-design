@@ -34,7 +34,7 @@
           <div class="fact-box">
             <span class="f-label">累计课程学习时长</span>
             <b>{{ fmtNum(insight.facts.learningRecord?.total_study_minutes) }} min</b>
-            <small>近30天行为事件 {{ fmtNum(insight.facts.behavior30d?.events_30d) }} 次</small>
+            <small>截至最新数据日的30天事件 {{ fmtNum(insight.facts.behavior30d?.events_30d) }} 次</small>
           </div>
           <div class="fact-box">
             <span class="f-label">薄弱课程（进度 &lt; 60%）</span>

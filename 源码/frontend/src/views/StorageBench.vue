@@ -8,7 +8,7 @@
       <div class="hero-actions">
         <el-button size="small" type="success" plain round :loading="loadingAny" @click="runFullDemo">一键依次跑核心套件</el-button>
         <el-button size="small" round @click="loadHistory">刷新记录</el-button>
-        <el-button size="small" type="warning" plain round @click="cleanBench">清空压测残留数据</el-button>
+        <el-button v-if="isAdmin" size="small" type="warning" plain round @click="cleanBench">清空压测残留数据</el-button>
       </div>
     </div>
 
@@ -185,6 +185,53 @@
       </el-card>
     </div>
 
+    <!-- 5.5 Redis 性能测试（功能二：三数据库压测扩展） -->
+    <el-card shadow="never" class="panel">
+      <template #header>
+        <div class="panel-head">
+          <b>⑤-B Redis 性能测试（String 批量写 / 单条读 / 并发读 / 并发写 / 大 Value；与 TiDB、MongoDB 同台对比）</b>
+          <div class="ctrl-inline">
+            <el-select v-model="rd.mode" size="small" style="width: 200px">
+              <el-option label="Pipeline 批量写 (BATCH_WRITE)" value="BATCH_WRITE" />
+              <el-option label="单条 GET 查询 (POINT_READ)" value="POINT_READ" />
+              <el-option label="并发 GET 查询 (CONCURRENT_READ)" value="CONCURRENT_READ" />
+              <el-option label="并发单条写 (CONCURRENT_WRITE)" value="CONCURRENT_WRITE" />
+              <el-option label="大 Value 读写 (LARGE_VALUE)" value="LARGE_VALUE" />
+            </el-select>
+            <span>并发</span>
+            <el-radio-group v-model="rd.concurrency" size="small">
+              <el-radio-button :label="10">10</el-radio-button>
+              <el-radio-button :label="50">50</el-radio-button>
+              <el-radio-button :label="100">100</el-radio-button>
+            </el-radio-group>
+            <span>操作数</span>
+            <el-input-number v-model="rd.totalOps" :min="rd.mode === 'LARGE_VALUE' ? 1 : 1000" :max="rd.mode === 'LARGE_VALUE' ? rdLargeMax : 200000" :step="rd.mode === 'LARGE_VALUE' ? 100 : 1000" size="small" />
+            <template v-if="rd.mode === 'LARGE_VALUE'">
+              <span>大小(KB)</span>
+              <el-input-number v-model="rd.valueSizeKb" :min="10" :max="500" :step="10" size="small" />
+            </template>
+            <el-button type="primary" size="small" :loading="rdLoading" @click="doRedisBench">执行 Redis 测试</el-button>
+          </div>
+        </div>
+      </template>
+      <div v-if="rdResult" class="bd-res">
+        <el-descriptions :column="4" border size="small">
+          <el-descriptions-item label="测试模式">{{ rdResult.type }}</el-descriptions-item>
+          <el-descriptions-item label="并发">{{ rdResult.stats?.concurrency }}</el-descriptions-item>
+          <el-descriptions-item label="QPS / 吞吐">{{ rdResult.stats?.qps }} {{ rdResult.stats?.throughput }}</el-descriptions-item>
+          <el-descriptions-item label="总耗时">{{ rdResult.stats?.elapsedSec }} s</el-descriptions-item>
+          <el-descriptions-item label="平均响应">{{ rdResult.stats?.avgMs }} ms</el-descriptions-item>
+          <el-descriptions-item label="P50 / P95 / P99">{{ rdResult.stats?.p50Ms }} / {{ rdResult.stats?.p95Ms }} / {{ rdResult.stats?.p99Ms }} ms</el-descriptions-item>
+          <el-descriptions-item label="成功 / 失败">{{ rdResult.stats?.successCount }} / {{ rdResult.stats?.failCount }}</el-descriptions-item>
+          <el-descriptions-item label="错误率">{{ rdResult.stats?.errorRatePct }}%</el-descriptions-item>
+          <el-descriptions-item v-if="rdResult.readStats" label="大 Value 读取 QPS">{{ rdResult.readStats?.qps }}（P99 {{ rdResult.readStats?.p99Ms }}ms）</el-descriptions-item>
+          <el-descriptions-item v-if="rdResult.writeStats" label="大 Value 写入 QPS">{{ rdResult.writeStats?.qps }}（P99 {{ rdResult.writeStats?.p99Ms }}ms）</el-descriptions-item>
+          <el-descriptions-item label="数据结构" :span="2">{{ rdResult.dataStructure }}</el-descriptions-item>
+        </el-descriptions>
+      </div>
+      <el-empty v-else description="选择 Redis 测试模式并执行——数据只写入专属前缀 zhitu:bench:redis:*（可一键清理，不触碰业务缓存）" :image-size="60" />
+    </el-card>
+
     <!-- 6. 空间统计 -->
     <el-card shadow="never" class="panel">
       <template #header>
@@ -284,7 +331,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted, nextTick, onBeforeUnmount } from 'vue'
+import { ref, reactive, computed, onMounted, nextTick, onBeforeUnmount, watch } from 'vue'
 import * as echarts from 'echarts/core'
 import { BarChart, LineChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components'
@@ -292,7 +339,7 @@ import { CanvasRenderer } from 'echarts/renderers'
 import { ElMessage } from 'element-plus'
 import {
   runBatchWriteApi, runReadTestApi, runConcurrencySuiteApi, runHotspotSuiteApi, runBigDocApi,
-  getBenchSpaceApi, getBenchHistoryApi, getBenchHistoryDetailApi, cleanupBenchApi, downloadBenchExport
+  runRedisBenchApi, getBenchSpaceApi, getBenchHistoryApi, getBenchHistoryDetailApi, cleanupBenchApi, downloadBenchExport
 } from '../api/storageBench'
 
 echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer])
@@ -302,11 +349,22 @@ const sq = reactive({ workload: 'POINT_READ', concurrency: 10, durationSec: 3 })
 const cs = reactive({ workload: 'POINT_READ', durationSec: 3 })
 const hsConc = ref(20)
 const bd = reactive({ docSizeKb: 120, writeDocs: 100, concurrency: 20 })
+const rd = reactive({ mode: 'BATCH_WRITE', concurrency: 50, totalOps: 50000, valueSizeKb: 50 })
+watch(() => rd.mode, mode => {
+  if (mode === 'LARGE_VALUE') rd.totalOps = Math.min(rd.totalOps, Math.max(1, Math.floor(32768 / rd.valueSizeKb)))
+})
+watch(() => rd.valueSizeKb, kb => {
+  if (rd.mode === 'LARGE_VALUE') rd.totalOps = Math.min(rd.totalOps, Math.max(1, Math.floor(32768 / kb)))
+})
 
-const bwLoading = ref(false), sqLoading = ref(false), csLoading = ref(false), hsLoading = ref(false), bdLoading = ref(false), spLoading = ref(false)
-const loadingAny = computed(() => bwLoading.value || sqLoading.value || csLoading.value || hsLoading.value || bdLoading.value)
+const bwLoading = ref(false), sqLoading = ref(false), csLoading = ref(false), hsLoading = ref(false), bdLoading = ref(false), spLoading = ref(false), rdLoading = ref(false)
+const loadingAny = computed(() => bwLoading.value || sqLoading.value || csLoading.value || hsLoading.value || bdLoading.value || rdLoading.value)
+const isAdmin = computed(() => localStorage.getItem('role') === 'ADMIN')
+const rdLargeMax = computed(() => Math.max(1, Math.min(2000, Math.floor(32768 / rd.valueSizeKb))))
+let coreSuiteRunning = false
+let coreSuiteFailed = false
 
-const lastBw = ref(null), lastSq = ref(null), bdResult = ref(null), space = ref(null)
+const lastBw = ref(null), lastSq = ref(null), bdResult = ref(null), space = ref(null), rdResult = ref(null)
 const suiteData = ref([]), hotData = ref([]), historyList = ref([])
 const detailVisible = ref(false), detail = ref(null)
 
@@ -382,7 +440,7 @@ async function doBatchWrite() {
     lastBw.value = r.data
     await loadHistory()
     ElMessage.success('批量写入完成：' + r.data.stats.qps + ' 行/秒（已保存至历史表）')
-  } catch (e) { ElMessage.error('批量写测试失败：' + (e?.message || '')) }
+  } catch (e) { if (coreSuiteRunning) coreSuiteFailed = true; ElMessage.error('批量写测试失败：' + (e?.message || '')) }
   finally { bwLoading.value = false }
 }
 
@@ -401,7 +459,7 @@ async function doSingleQuery() {
       series: [{ type: 'bar', itemStyle: { color: '#42A5F5' }, data: [s.p50Ms, s.p90Ms, s.p95Ms, s.p99Ms, s.maxMs] }]
     })
     ElMessage.success('单查询测试完成，原始日志已持久化')
-  } catch (e) { ElMessage.error('单查询测试失败：' + (e?.message || '')) }
+  } catch (e) { if (coreSuiteRunning) coreSuiteFailed = true; ElMessage.error('单查询测试失败：' + (e?.message || '')) }
   finally { sqLoading.value = false }
 }
 
@@ -413,7 +471,7 @@ async function doConcurrency() {
     await loadHistory()
     await nextTick()
     renderSuiteChart()
-  } catch (e) { ElMessage.error('并发梯度测试失败') }
+  } catch (e) { if (coreSuiteRunning) coreSuiteFailed = true; ElMessage.error('并发梯度测试失败') }
   finally { csLoading.value = false }
 }
 
@@ -434,7 +492,7 @@ async function doHotspot() {
         { name: 'P95(ms)', type: 'line', yAxisIndex: 1, itemStyle: { color: '#EF5350' }, data: hotData.value.map(x => x.p95Ms) }
       ]
     })
-  } catch (e) { ElMessage.error('热点对比失败') }
+  } catch (e) { if (coreSuiteRunning) coreSuiteFailed = true; ElMessage.error('热点对比失败') }
   finally { hsLoading.value = false }
 }
 
@@ -444,13 +502,24 @@ async function doBigDoc() {
     const r = await runBigDocApi(bd)
     bdResult.value = r.data
     await loadHistory()
-  } catch (e) { ElMessage.error('大文档测试失败') }
+  } catch (e) { if (coreSuiteRunning) coreSuiteFailed = true; ElMessage.error('大文档测试失败') }
   finally { bdLoading.value = false }
+}
+
+async function doRedisBench() {
+  rdLoading.value = true
+  try {
+    const r = await runRedisBenchApi({ ...rd })
+    rdResult.value = r.data
+    await loadHistory()
+    ElMessage.success('Redis 测试完成：' + (r.data?.stats?.qps ?? '-') + ' ' + (r.data?.stats?.throughput || 'ops/s') + '（已落库）')
+  } catch (e) { if (coreSuiteRunning) coreSuiteFailed = true; ElMessage.error('Redis 测试失败：' + (e?.response?.data?.message || e?.message || '')) }
+  finally { rdLoading.value = false }
 }
 
 async function loadSpace() {
   spLoading.value = true
-  try { space.value = (await getBenchSpaceApi()).data } catch (e) { ElMessage.error('空间统计失败') }
+  try { space.value = (await getBenchSpaceApi()).data } catch (e) { if (coreSuiteRunning) coreSuiteFailed = true; ElMessage.error('空间统计失败') }
   finally { spLoading.value = false }
 }
 
@@ -467,7 +536,7 @@ async function showDetail(id) {
   try {
     detail.value = (await getBenchHistoryDetailApi(id)).data
     detailVisible.value = true
-  } catch (e) { ElMessage.error('加载历史详情失败') }
+  } catch (e) { if (coreSuiteRunning) coreSuiteFailed = true; ElMessage.error('加载历史详情失败') }
 }
 
 function downloadRawLog() {
@@ -484,7 +553,7 @@ async function exportServer(format) {
   try {
     await downloadBenchExport(format)
     ElMessage.success('导出完成')
-  } catch (e) { ElMessage.error('导出失败') }
+  } catch (e) { if (coreSuiteRunning) coreSuiteFailed = true; ElMessage.error('导出失败') }
 }
 
 async function cleanBench() {
@@ -492,17 +561,25 @@ async function cleanBench() {
     const r = await cleanupBenchApi()
     ElMessage.success(r.data.message || '已清理压测专用数据')
     await loadSpace()
-  } catch (e) { ElMessage.error('清理失败') }
+  } catch (e) { if (coreSuiteRunning) coreSuiteFailed = true; ElMessage.error('清理失败') }
 }
 
 async function runFullDemo() {
-  await doBatchWrite()
-  await doSingleQuery()
-  await doConcurrency()
-  await doHotspot()
-  await doBigDoc()
-  await loadSpace()
-  ElMessage.success('核心压测套件已全部执行完毕')
+  coreSuiteRunning = true
+  coreSuiteFailed = false
+  try {
+    await doBatchWrite()
+    await doSingleQuery()
+    await doConcurrency()
+    await doHotspot()
+    await doBigDoc()
+    await doRedisBench()
+    await loadSpace()
+  } finally {
+    coreSuiteRunning = false
+  }
+  if (coreSuiteFailed) ElMessage.error('核心压测套件存在失败项，请根据各项错误提示检查后重试')
+  else ElMessage.success('核心压测套件（TiDB / MongoDB / Redis）已全部执行完毕')
 }
 
 function onResize() { Object.values(chartInst).forEach(c => c.resize()) }

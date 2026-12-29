@@ -8,6 +8,7 @@ import com.zhitu.ai.AIService;
 import com.zhitu.ai.MajorDirection;
 import com.zhitu.entity.*;
 import com.zhitu.mapper.*;
+import com.zhitu.service.RedisCacheService;
 import com.zhitu.service.StudyPlanService;
 import org.springframework.stereotype.Service;
 
@@ -22,16 +23,25 @@ public class StudyPlanServiceImpl implements StudyPlanService {
     private final StudentProfileMapper profileMapper;
     private final MajorMapper majorMapper;
     private final AIService aiService;
+    private final RedisCacheService cacheService;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
+    @org.springframework.beans.factory.annotation.Autowired
     public StudyPlanServiceImpl(StudyPlanMapper planMapper, LearningRecordMapper recordMapper,
                                  StudentProfileMapper profileMapper, MajorMapper majorMapper,
-                                 AIService aiService) {
+                                 AIService aiService, RedisCacheService cacheService) {
         this.planMapper = planMapper;
         this.recordMapper = recordMapper;
         this.profileMapper = profileMapper;
         this.majorMapper = majorMapper;
         this.aiService = aiService;
+        this.cacheService = cacheService;
+    }
+
+    public StudyPlanServiceImpl(StudyPlanMapper planMapper, LearningRecordMapper recordMapper,
+                                 StudentProfileMapper profileMapper, MajorMapper majorMapper,
+                                 AIService aiService) {
+        this(planMapper, recordMapper, profileMapper, majorMapper, aiService, null);
     }
 
     @Override
@@ -96,15 +106,25 @@ public class StudyPlanServiceImpl implements StudyPlanService {
 
     @Override
     public Map<String, Object> recordAndAnalyze(Long userId, String content, int minutes, int courseId) {
-        // 保存学习记录
-        LearningRecord record = new LearningRecord();
-        record.setUserId(userId);
-        record.setCourseId((long) courseId);
-        record.setStudyMinutes(minutes);
-        record.setNotes(content);
-        record.setStatus("IN_PROGRESS");
-        record.setProgress(minutes > 60 ? 50 : 25);
-        recordMapper.insert(record);
+        LearningRecord record = recordMapper.selectOne(new LambdaQueryWrapper<LearningRecord>()
+            .eq(LearningRecord::getUserId, userId)
+            .eq(LearningRecord::getCourseId, (long) courseId));
+        if (record == null) {
+            record = new LearningRecord();
+            record.setUserId(userId);
+            record.setCourseId((long) courseId);
+            record.setStudyMinutes(minutes);
+            record.setNotes(content);
+            record.setStatus("IN_PROGRESS");
+            record.setProgress(minutes > 60 ? 50 : 25);
+            recordMapper.insert(record);
+        } else {
+            record.setStudyMinutes((record.getStudyMinutes() == null ? 0 : record.getStudyMinutes()) + minutes);
+            if (!content.isEmpty()) record.setNotes(content);
+            record.setProgress(Math.min(100, (record.getProgress() == null ? 0 : record.getProgress()) + (minutes >= 60 ? 10 : 5)));
+            recordMapper.updateById(record);
+        }
+        if (cacheService != null) cacheService.changed(userId);
 
         // 获取最新记录统计
         List<LearningRecord> records = recordMapper.selectList(
@@ -230,6 +250,7 @@ public class StudyPlanServiceImpl implements StudyPlanService {
             sp.setIsCompleted(0);
             planMapper.insert(sp);
         }
+        if (cacheService != null) cacheService.changed(userId);
     }
 
     private List<Map<String, Object>> buildFallbackPlan(StudentProfile p, List<LearningRecord> records, int days, Long userId) {

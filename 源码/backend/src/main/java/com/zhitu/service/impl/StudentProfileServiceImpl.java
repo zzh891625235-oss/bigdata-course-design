@@ -18,6 +18,7 @@ import com.zhitu.mapper.StudentProfileMapper;
 import com.zhitu.mapper.StudyPlanMapper;
 import com.zhitu.mapper.UserMapper;
 import com.zhitu.mongo.AiPlanRepository;
+import com.zhitu.service.RedisCacheService;
 import com.zhitu.service.StudentProfileService;
 import org.springframework.stereotype.Service;
 
@@ -38,7 +39,27 @@ public class StudentProfileServiceImpl implements StudentProfileService {
     private final StudyPlanMapper studyPlanMapper;
     private final LearningRecordMapper learningRecordMapper;
     private final AIService aiService;
+    private final RedisCacheService cacheService;
     private final ObjectMapper objectMapper = new ObjectMapper();
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public StudentProfileServiceImpl(StudentProfileMapper profileMapper,
+                                      UserMapper userMapper,
+                                      MajorMapper majorMapper,
+                                      AiPlanRepository aiPlanRepository,
+                                      StudyPlanMapper studyPlanMapper,
+                                      LearningRecordMapper learningRecordMapper,
+                                      AIService aiService,
+                                      RedisCacheService cacheService) {
+        this.profileMapper = profileMapper;
+        this.userMapper = userMapper;
+        this.majorMapper = majorMapper;
+        this.aiPlanRepository = aiPlanRepository;
+        this.studyPlanMapper = studyPlanMapper;
+        this.learningRecordMapper = learningRecordMapper;
+        this.aiService = aiService;
+        this.cacheService = cacheService;
+    }
 
     public StudentProfileServiceImpl(StudentProfileMapper profileMapper,
                                       UserMapper userMapper,
@@ -47,13 +68,7 @@ public class StudentProfileServiceImpl implements StudentProfileService {
                                       StudyPlanMapper studyPlanMapper,
                                       LearningRecordMapper learningRecordMapper,
                                       AIService aiService) {
-        this.profileMapper = profileMapper;
-        this.userMapper = userMapper;
-        this.majorMapper = majorMapper;
-        this.aiPlanRepository = aiPlanRepository;
-        this.studyPlanMapper = studyPlanMapper;
-        this.learningRecordMapper = learningRecordMapper;
-        this.aiService = aiService;
+        this(profileMapper, userMapper, majorMapper, aiPlanRepository, studyPlanMapper, learningRecordMapper, aiService, null);
     }
 
     @Override
@@ -86,6 +101,7 @@ public class StudentProfileServiceImpl implements StudentProfileService {
             profile.setUserId(userId);
             profileMapper.insert(profile);
         }
+        if (cacheService != null) cacheService.changed(userId);
         return profile;
     }
 

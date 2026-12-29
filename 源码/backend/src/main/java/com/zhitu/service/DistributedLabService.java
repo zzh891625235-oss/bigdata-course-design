@@ -59,7 +59,7 @@ public class DistributedLabService {
     private static final Set<String> MONGO_CONTAINERS = new HashSet<>(Arrays.asList("zhitu-mongo", "zhitu-mongo2", "zhitu-mongo3"));
     private static final List<String> ALL_CLUSTER_CONTAINERS = Arrays.asList(
             "zhitu-tidb", "zhitu-tikv1", "zhitu-tikv2", "zhitu-tikv3", "zhitu-pd1", "zhitu-pd2", "zhitu-pd3",
-            "zhitu-mongo", "zhitu-mongo2", "zhitu-mongo3");
+            "zhitu-mongo", "zhitu-mongo2", "zhitu-mongo3", "zhitu-redis");
 
     private final JdbcTemplate jdbcTemplate;
     private final JdbcTemplate probeJdbc;
@@ -68,6 +68,10 @@ public class DistributedLabService {
     private final AiCallTelemetry aiCallTelemetry;
     private final MongoClient mongoClient;
     private final ObjectMapper objectMapper = new ObjectMapper();
+
+    /** 可选注入 Redis 缓存中心（单测直接 new DistributedLabService 时可为 null，自动降级） */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private RedisCacheCenterService redisCacheCenter;
 
     @Value("${pd.url:http://192.168.71.129:2379}")
     private String pdUrl;
@@ -285,6 +289,7 @@ public class DistributedLabService {
         out.put("collectedAt", nowStr());
         out.put("tidb", buildTidbCluster());
         out.put("mongo", buildMongoRsStatus());
+        out.put("redis", redisStatusBrief());
         out.put("containers", getContainerStates(false));
         Map<String, Object> drill = new LinkedHashMap<>();
         synchronized (liveEvents) {
@@ -354,11 +359,48 @@ public class DistributedLabService {
         metrics.put("mongoGrowthArchives", countCollMonitor("growth_archive"));
         metrics.put("mongoFaultLogs", countCollMonitor("fault_experiment_log"));
         out.put("metrics", metrics);
+        out.put("redis", redisStatusBrief());
         out.put("costMs", System.currentTimeMillis() - t0);
         summaryCache = out;
         summaryCacheTime = System.currentTimeMillis();
         return out;
     }
+
+    /** Redis 连接与运行信息（真实 INFO/PING 读取；单节点无高可用如实标注，失败时返回 status=UNREACHABLE 不抛异常） */
+    public Map<String, Object> redisStatusBrief() {
+        RedisCacheCenterService center = redisCacheCenter;
+        if (center == null) {
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("status", "UNKNOWN");
+            m.put("available", false);
+            return m;
+        }
+        try {
+            Map<String, Object> conn = center.connectionInfo();
+            Map<String, Object> stats = redisCacheCenterConnectionStats();
+            conn.put("cacheStats", stats);
+            return conn;
+        } catch (Exception e) {
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("status", "UNREACHABLE");
+            m.put("available", false);
+            m.put("error", e.getMessage());
+            return m;
+        }
+    }
+
+    private Map<String, Object> redisCacheCenterConnectionStats() {
+        Map<String, Object> m = new LinkedHashMap<>();
+        try {
+            // 通过 RedisCacheService Bean 读取命中统计与 Key 数量
+            Map<String, Object> stats = redisCacheServiceRef == null ? null : redisCacheServiceRef.stats();
+            if (stats != null) m.putAll(stats);
+        } catch (Exception ignored) {}
+        return m;
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private RedisCacheService redisCacheServiceRef;
 
     private long countCollMonitor(String name) {
         try {
@@ -371,6 +413,17 @@ public class DistributedLabService {
     private MongoClient monitorClientOrCreate() {
         monitorAdminDb();
         return monitorClient;
+    }
+
+    public Map<String, Object> redisCacheAndConnectionDetail() {
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("connection", redisStatusBrief());
+        try {
+            if (redisCacheCenter != null) {
+                out.put("keySpaceTotal", redisCacheCenter.keySpace().get("totalKeys"));
+            }
+        } catch (Exception ignored) {}
+        return out;
     }
 
     public Map<String, Object> drillProgress() {
@@ -390,8 +443,8 @@ public class DistributedLabService {
         Map<String, Object> result = new LinkedHashMap<>();
         try {
             StringBuilder sb = new StringBuilder();
-            for (String c : ALL_CLUSTER_CONTAINERS) sb.append(c).append(" ");
-            String out = runSsh("for c in " + sb + "; do printf \"$c=\"; docker inspect -f '{{.State.Running}}' \"$c\" 2>/dev/null || echo missing; done", 12);
+        for (String c : ALL_CLUSTER_CONTAINERS) sb.append(c).append(" ");
+        String out = runSsh("for c in " + sb + "; do printf \"$c=\"; docker inspect -f '{{.State.Running}}' \"$c\" 2>/dev/null || echo missing; done", 12);
             for (String line : out.split("\n")) {
                 String s = line.trim();
                 int eq = s.indexOf('=');
@@ -462,7 +515,7 @@ public class DistributedLabService {
             m.put("pdHealthyCount", healthyPd);
 
             Map<String, Object> cfg = httpGetMap(pdUrl + "/pd/api/v1/config", 4000);
-            int maxReplicas = 3;
+            int maxReplicas = 0;
             if (cfg.get("replication") instanceof Map) {
                 Object mr = ((Map<?, ?>) cfg.get("replication")).get("max-replicas");
                 if (mr instanceof Number) maxReplicas = ((Number) mr).intValue();
@@ -523,8 +576,8 @@ public class DistributedLabService {
             nc.put("pd", pdMembers.size());
             nc.put("pdHealthy", healthyPd);
             m.put("nodeCounts", nc);
-            m.put("clusterStatus", upStores == storeList.size() && healthyPd == pdMembers.size() && !pdMembers.isEmpty()
-                    ? "HEALTHY" : "DEGRADED");
+            m.put("clusterStatus", Boolean.TRUE.equals(m.get("tidbReachable")) && !storeList.isEmpty()
+                    && upStores == storeList.size() && healthyPd == pdMembers.size() && !pdMembers.isEmpty() ? "HEALTHY" : "DEGRADED");
         } catch (Exception e) {
             m.put("pdError", e.getMessage());
             m.put("clusterStatus", "UNREACHABLE");
@@ -780,7 +833,7 @@ public class DistributedLabService {
 
             // ---- 安全前置校验 ----
             List<Map<String, Object>> stores = (List<Map<String, Object>>) preCluster.get("stores");
-            int maxReplicas = preCluster.get("maxReplicas") instanceof Number ? ((Number) preCluster.get("maxReplicas")).intValue() : 3;
+            int maxReplicas = preCluster.get("maxReplicas") instanceof Number ? ((Number) preCluster.get("maxReplicas")).intValue() : 0;
             int pdHealthy = preCluster.get("pdHealthyCount") instanceof Number ? ((Number) preCluster.get("pdHealthyCount")).intValue() : 0;
             int pdQuorum = computeQuorum(((List<?>) preCluster.get("pdMembers")).size());
             if (stores.size() != 3) throw new IllegalStateException("当前 TiKV 节点数不是 3（实际 " + stores.size() + "），不满足预设 3 副本实验拓扑");
@@ -820,6 +873,10 @@ public class DistributedLabService {
 
             // ---- 故障前状态快照 ----
             List<Map<String, Object>> beforeRegions = fetchCompactRegions();
+            Set<Integer> projected = withoutStopped(upFresh, targetStoreId);
+            if (!upFresh.contains(targetStoreId) || beforeRegions.isEmpty() ||
+                    toInt(raftStatsOf(beforeRegions, beforeRegions, projected, targetStoreId).get("regionsBelowQuorum")) != 0)
+                throw new IllegalStateException("无法确认每个 Region 停机后仍有多数派，取消演练");
             beforeState.put("capturedAt", nowStr());
             beforeState.put("stores", stores);
             beforeState.put("pdLeader", preCluster.get("pdLeader"));
@@ -896,15 +953,21 @@ public class DistributedLabService {
                 long obsStart = System.currentTimeMillis();
                 int tick = 0;
                 Map<String, Object> minTargetLeaderRegionSnap = null;
+                if (!"false".equals(runningAfterStop)) throw new IllegalStateException("未确认目标已经停止");
+                int worstBelow = 0;
                 int minTargetLeaderCount = Integer.MAX_VALUE;
                 while (System.currentTimeMillis() - obsStart < stopSec * 1000L) {
                     tick++;
                     long tickTime = System.currentTimeMillis();
                     Map<String, Object> tickPd = new LinkedHashMap<>();
                     List<Map<String, Object>> curStores = fetchStoresOnly();
-                    Set<Integer> curUpFresh = upStoreIdsOf(curStores, true);
+                    Set<Integer> pdFresh = upStoreIdsOf(curStores, true);
+                    tickPd.put("pdReportedFresh", pdFresh.size());
+                    Set<Integer> curUpFresh = withoutStopped(pdFresh, targetStoreId);
                     List<Map<String, Object>> curRegions = fetchCompactRegions();
                     Map<String, Object> raftSnap = raftStatsOf(beforeRegions, curRegions, curUpFresh, targetStoreId);
+                    if (curRegions.isEmpty()) throw new IllegalStateException("Region 采样缺失");
+                    worstBelow = Math.max(worstBelow, toInt(raftSnap.get("regionsBelowQuorum")));
                     int tLc = raftSnap.get("targetLeaderCount") instanceof Number ? ((Number) raftSnap.get("targetLeaderCount")).intValue() : 0;
                     if (tLc < minTargetLeaderCount) {
                         minTargetLeaderCount = tLc;
@@ -922,7 +985,9 @@ public class DistributedLabService {
                 long faultEndMs = System.currentTimeMillis();
                 List<Map<String, Object>> duringRegions = fetchCompactRegions();
                 Map<String, Object> raftDuring = minTargetLeaderRegionSnap != null ? minTargetLeaderRegionSnap
-                        : raftStatsOf(beforeRegions, duringRegions, upStoreIdsOf(fetchStoresOnly(), true), targetStoreId);
+                        : raftStatsOf(beforeRegions, duringRegions, withoutStopped(upStoreIdsOf(fetchStoresOnly(), true), targetStoreId), targetStoreId);
+                raftDuring = new LinkedHashMap<>(raftDuring);
+                raftDuring.put("regionsBelowQuorum", worstBelow);
                 faultProcess.put("stopStartEpochMs", faultStartMs);
                 faultProcess.put("stopDurationSec", stopSec);
                 faultProcess.put("stopCommandOutput", stopOut);
@@ -1002,7 +1067,7 @@ public class DistributedLabService {
                 summaryMetrics.put("regionsBelowQuorum", raftDuring.get("regionsBelowQuorum"));
                 summaryMetrics.put("acknowledgedLost", missingKeys.size());
 
-                boolean expOk = bizBefore == bizAfter && missingKeys.isEmpty() && allStoresRecovered
+                boolean expOk = worstBelow == 0 && !timeline.isEmpty() && bizBefore >= 0 && bizBefore == bizAfter && missingKeys.isEmpty() && allStoresRecovered
                         && !ackSnapshot.isEmpty() && preSuccessRate >= 80.0 && afterSuccessRate >= 80.0;
                 return persistAndWrap("TIKV_RAFT", "TiKV Raft Leader 故障切换与恢复实验（" + targetContainer + "）",
                         expOk ? "SUCCESS" : "PARTIAL", startMs, System.currentTimeMillis(), targetContainer,
@@ -1297,7 +1362,7 @@ public class DistributedLabService {
                         : "旧主容器已启动，但副本集收敛仍需短暂时间，请刷新监控确认。");
 
                 boolean expOk = keysSnapshot.size() == foundAck && businessOk(chatBefore, chatAfter, planBefore, planAfter)
-                        && firstNewPrimaryMs > 0 && runningAfter;
+                        && firstNewPrimaryMs > 0 && runningAfter && converged && consistentNodes;
 
                 Map<String, Object> summaryMetrics = new LinkedHashMap<>();
                 summaryMetrics.put("probeBefore", pBefore);
@@ -1648,6 +1713,12 @@ public class DistributedLabService {
             }
         } catch (Exception ignored) {}
         return out;
+    }
+
+    static Set<Integer> withoutStopped(Set<Integer> pd, Integer stopped) {
+        Set<Integer> live = new HashSet<>(pd);
+        live.remove(stopped);
+        return live;
     }
 
     private Map<String, Object> raftStatsOf(List<Map<String, Object>> before, List<Map<String, Object>> current,

@@ -22,6 +22,7 @@
           <router-link to="/home/behavior" class="nav-item" active-class="active">行为分析</router-link>
           <router-link to="/home/oulad-analytics" class="nav-item" active-class="active">数据分析</router-link>
           <router-link to="/home/storage-bench" class="nav-item" active-class="active">存储测试</router-link>
+          <router-link to="/home/cache-center" class="nav-item" active-class="active">缓存中心</router-link>
           <router-link to="/home/distributed" class="nav-item" active-class="active">分布式实验</router-link>
         </nav>
 

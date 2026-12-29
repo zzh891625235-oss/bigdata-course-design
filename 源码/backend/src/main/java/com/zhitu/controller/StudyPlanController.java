@@ -38,9 +38,12 @@ public class StudyPlanController {
     public Result<Map<String, Object>> record(Authentication auth,
                                                @RequestBody Map<String, Object> body) {
         Long userId = (Long) auth.getPrincipal();
-        String content = body.get("content") == null ? "" : String.valueOf(body.get("content"));
+        String content = body.get("content") == null ? "" : String.valueOf(body.get("content")).trim();
         int minutes = toInt(body.get("minutes"), 30);
-        int courseId = toInt(body.get("courseId"), 1);
+        int courseId = toInt(body.get("courseId"), 0);
+        if (courseId <= 0) return Result.error(400, "请选择有效课程");
+        if (minutes < 1 || minutes > 1440) return Result.error(400, "学习时长须为 1~1440 分钟");
+        if (content.length() > 2000) return Result.error(400, "学习记录不能超过 2000 字");
         Map<String, Object> analysis = planService.recordAndAnalyze(userId, content, minutes, courseId);
         return Result.success("学习已记录，AI分析完成", analysis);
     }
