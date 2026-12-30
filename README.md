@@ -64,7 +64,7 @@
 ### 3.2 三类数据倾斜实测验证
 
 - **热点 Key**：`learning_behavior_event` 中 Top5 热点用户贡献 **30.01%** 事件、Top5 热门课程贡献 **37.22%** 事件；OULAD 真实数据 Top10 学习资源占总记录的 **12.01%**（共 6,268 个资源，呈自然长尾）。
-- **单调键**：`event_id` 为 1～1,000,000 显式连续递增，`event_time` 从 `2025-01-01` 起按时间顺序单调铺开至 `2026-10-13`。
+- **单调键**：`event_id` 为 1～1,000,000 显式连续递增，`event_time` 按生成时刻向前 650 天等距铺开；演示数据可执行 `源码/scripts/roll-event-window.py` 平移到当前日期，保持总条数与相对顺序不变。
 - **大 Value**：TiDB `growth_record.description` 存在约 9~21KB 的长文本记录；MongoDB 生成设计覆盖 60~180KB 文档，实测 `chat_message` 最大 BSON 约 79.8KB、`learning_event_context` 最大约 110.4KB，另有 5,032 / 470 个大于 50KB 的文档。
 - **写热点对照实验基础**：按 `id >> 58` 统计主键高位分片桶，普通自增表 `learning_behavior_log` 的 **100% 记录落在分片桶 0**；`AUTO_RANDOM(5)` 对照表覆盖 0～31 全部 32 个高位桶。该统计只说明主键高位分布变化，不单独证明物理 Region、Leader 或节点负载完全均匀。
 - **7 种事件类型**：`COURSE_STUDY` 31.96%、`VIEW_COURSE` 23.96%、`CHECK_IN` 12.02%、`QUIZ_SUBMIT` 10.04%、`PLAN_COMPLETE` 9.01%、`COMPETITION_VIEW` 7.05%、`FAVORITE` 5.97%。

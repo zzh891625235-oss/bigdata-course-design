@@ -109,6 +109,6 @@ Write-Host ''
 Write-Host '已启动。等待约 30 秒后访问：' -ForegroundColor Green
 Write-Host '  前端  http://localhost:3000'
 Write-Host '  后端  http://localhost:8080/api/health'
-Write-Host '  账号  13800000000 / 123456（学生）   13900000000 / 123456（管理员）'
+Write-Host '  账号  13700000001 / 123456（完整演示数据）   13900000000 / 123456（管理员）'
 Write-Host ''
 Write-Host '提示：没有配置 AI_API_KEY 时系统运行在离线模板模式，界面会明确标注。'

@@ -25,11 +25,11 @@ const router=useRouter(); const userStore=useUserStore(); const loading=ref(fals
 const form=reactive({phone:'',password:''}); const rules={phone:[{required:true,message:'请输入手机号',trigger:'blur'}],password:[{required:true,message:'请输入密码',trigger:'blur'}]}
 async function handleLogin(){const v=await formRef.value.validate().catch(()=>false);if(!v)return;loading.value=true;try{await userStore.login(form.phone,form.password);ElMessage.success('欢迎回来');router.push('/home')}catch(e){}finally{loading.value=false}}
 
-// 演示账号由 database/data.sql 创建，方便评审老师快速体验完整功能
+// 演示账号使用百万级行为数据对应的学生，方便评审老师快速体验完整功能
 async function handleDemoLogin(){
   demoLoading.value=true
   try{
-    await userStore.login('13800000000','123456')
+    await userStore.login('13700000001','123456')
     ElMessage.success('已进入演示账号')
     router.push('/home')
   }catch(e){

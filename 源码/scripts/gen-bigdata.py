@@ -125,8 +125,8 @@ EVENT_TYPE_WEIGHTS = [w for _, w in EVENT_TYPES]
 EVENT_TYPE_NAMES = [n for n, _ in EVENT_TYPES]
 DEVICE_TYPES = ["PC", "ANDROID", "IOS", "TABLET"]
 DEVICE_WEIGHTS = [0.50, 0.25, 0.18, 0.07]
-EVENT_START_TIME = datetime(2025, 1, 1, 8, 0, 0)
-EVENT_SPAN_DAYS = 650  # 事件时间从 2025-01-01 起单调铺开到约 650 天
+EVENT_SPAN_DAYS = 650
+EVENT_START_TIME = datetime.now().replace(microsecond=0) - timedelta(days=EVENT_SPAN_DAYS)
 ANSWER_TEMPLATES = [
     "结合你的档案与学习记录，建议先补齐《{c}》基础，再参加{cname}，按每周 {m} 小时的节奏推进。",
     "「{cname}」的报名窗口较短，建议本周内完成报名，并列一份 4 周备赛计划。",
@@ -398,7 +398,7 @@ def gen_behavior_events(conn, cur, n, user_ids, course_ids, batch, rng):
     * 显式写入 event_id = max(event_id)+1 起递增，MongoDB 上下文可按 eventId 精确关联；
     * 倾斜：30% 热点用户（前 5 个） / 20% 次热用户（第 6~505 个） / 50% 均匀；
              40% 热门课程（前 5 门） / 20% 次热课程（第 6~105 门） / 40% 均匀；
-    * 单调键：event_id 递增，event_time 按 step 均匀递增（从 2025-01-01 起铺开 650 天）。
+    * 单调键：event_id 递增，event_time 按 step 均匀递增，窗口结束于生成时刻并向前覆盖 650 天。
     """
     if n <= 0 or not user_ids:
         return 0, 0
