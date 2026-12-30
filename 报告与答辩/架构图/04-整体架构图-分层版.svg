@@ -1,164 +1,165 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1150" viewBox="0 0 1600 1150">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180">
   <title>智途 AI 大学生成长平台分层架构图</title>
   <style>
-    text{font-family:Microsoft YaHei,SimHei,sans-serif;fill:#111827}
-    .r{fill:#ffffff;stroke:#111827;stroke-width:1.6}
-    .g{fill:#f5f6f8;stroke:#e2e5ea;stroke-width:1.2}
-    .lbl{fill:#f1f3f5}
-    .t{font-size:20px;text-anchor:middle}
-    .tb{font-size:20px;font-weight:700;text-anchor:middle}
-    .s{font-size:13.5px;fill:#4b5563;text-anchor:middle}
-    .lt{font-size:25px;font-weight:700;text-anchor:middle}
-    .bt{font-size:16px;font-weight:700}
-    .mk{font-size:22px;font-weight:700}
+    text{font-family:Microsoft YaHei,PingFang SC,SimHei,sans-serif;fill:#1f2937}
+    .ttl{font-size:32px;font-weight:700;fill:#0f172a;text-anchor:middle}
+    .sub{font-size:15px;fill:#64748b;text-anchor:middle}
+    .lbl{fill:#eef1f5;stroke:#e2e7ee;stroke-width:1}
+    .lt{font-size:22px;font-weight:700;fill:#334155;text-anchor:middle}
+    .g{fill:#f7f9fc;stroke:#e5eaf1;stroke-width:1}
+    .c{fill:#ffffff;stroke:#d6dde7;stroke-width:1.2}
+    .t{font-size:17px;font-weight:700;text-anchor:middle;fill:#1f2937}
+    .s{font-size:12.5px;fill:#64748b;text-anchor:middle}
+    .bt{font-size:15px;font-weight:700;fill:#1e3a8a;text-anchor:middle}
+    .ld{font-size:14.5px;fill:#1f2937}
   </style>
-  <rect width="1600" height="1150" fill="#ffffff"/>
+  <rect width="1600" height="1180" fill="#ffffff"/>
 
-  <text x="800" y="46" text-anchor="middle" font-size="34" font-weight="700">智途 AI 大学生成长平台｜分层架构图</text>
-  <text x="800" y="78" text-anchor="middle" font-size="17" fill="#4b5563">Vue 3 + Spring Boot + TiDB + MongoDB rs0 + Redis｜访问、表现、处理、业务、数据与部署分层</text>
+  <text class="ttl" x="800" y="46">智途 AI 大学生成长平台分层架构图</text>
+  <text class="sub" x="800" y="78">Vue 3 · Spring Boot 2.7 · TiDB · MongoDB rs0 · Redis 7｜访问、表现、处理、业务、数据、部署与基础设施七层</text>
 
   <!-- 第一层：访问层 -->
-  <rect class="lbl" x="60" y="100" width="180" height="90" rx="6"/>
-  <text class="lt" x="150" y="154">访问层</text>
-  <rect class="r" x="290" y="113" width="540" height="62" rx="8"/>
-  <rect x="312" y="130" width="28" height="20" rx="2" fill="none" stroke="#111827" stroke-width="1.8"/>
-  <line x1="326" y1="150" x2="326" y2="157" stroke="#111827" stroke-width="1.8"/>
-  <line x1="317" y1="157" x2="335" y2="157" stroke="#111827" stroke-width="1.8"/>
-  <text x="360" y="153" font-size="22" font-weight="700">Web 浏览器（学生端）</text>
-  <rect class="r" x="870" y="113" width="540" height="62" rx="8"/>
-  <rect x="892" y="130" width="28" height="22" rx="2" fill="none" stroke="#111827" stroke-width="1.8"/>
-  <line x1="892" y1="137" x2="920" y2="137" stroke="#111827" stroke-width="1.4"/>
-  <text x="940" y="153" font-size="22" font-weight="700">Web 浏览器（教师 / 管理端）</text>
+  <rect class="lbl" x="56" y="104" width="178" height="92" rx="6"/>
+  <text class="lt" x="145" y="158">访问层</text>
+  <rect class="g" x="252" y="104" width="1292" height="92" rx="10"/>
+  <rect class="c" x="274" y="122" width="600" height="56" rx="6"/>
+  <rect x="298" y="139" width="28" height="19" rx="2" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <line x1="312" y1="158" x2="312" y2="164" stroke="#334155" stroke-width="1.6"/>
+  <line x1="303" y1="164" x2="321" y2="164" stroke="#334155" stroke-width="1.6"/>
+  <text class="t" x="348" y="156" text-anchor="start">Web 浏览器（学生端）</text>
+  <rect class="c" x="922" y="122" width="600" height="56" rx="6"/>
+  <rect x="946" y="139" width="28" height="19" rx="2" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <line x1="946" y1="145" x2="974" y2="145" stroke="#334155" stroke-width="1.6"/>
+  <line x1="960" y1="158" x2="960" y2="164" stroke="#334155" stroke-width="1.6"/>
+  <line x1="951" y1="164" x2="969" y2="164" stroke="#334155" stroke-width="1.6"/>
+  <text class="t" x="996" y="156" text-anchor="start">Web 浏览器（教师 / 管理端）</text>
 
   <!-- 第二层：表现层 -->
-  <rect class="lbl" x="60" y="200" width="180" height="168" rx="6"/>
-  <text class="lt" x="150" y="292">表现层</text>
-  <rect class="g" x="260" y="200" width="1280" height="168" rx="8"/>
-  <rect class="r" x="420" y="214" width="260" height="40" rx="7"/>
-  <text class="bt" x="550" y="241" text-anchor="middle">前端技术栈</text>
-  <line x1="550" y1="254" x2="550" y2="274" stroke="#111827" stroke-width="1.6"/>
-  <line x1="400" y1="274" x2="700" y2="274" stroke="#111827" stroke-width="1.6"/>
-  <line x1="400" y1="274" x2="400" y2="305" stroke="#111827" stroke-width="1.6"/>
-  <line x1="550" y1="274" x2="550" y2="305" stroke="#111827" stroke-width="1.6"/>
-  <line x1="700" y1="274" x2="700" y2="305" stroke="#111827" stroke-width="1.6"/>
-  <rect class="r" x="335" y="305" width="130" height="44" rx="7"/>
-  <text class="t" x="400" y="334">Vue 3</text>
-  <rect class="r" x="485" y="305" width="130" height="44" rx="7"/>
-  <text class="t" x="550" y="334">Vite</text>
-  <rect class="r" x="635" y="305" width="130" height="44" rx="7"/>
-  <text class="t" x="700" y="334">ES6 + JS</text>
-  <rect class="r" x="870" y="225" width="270" height="55" rx="7"/>
-  <text class="t" x="1005" y="259">Element Plus 组件</text>
-  <rect class="r" x="1160" y="225" width="320" height="55" rx="7"/>
-  <text class="t" x="1320" y="259">ECharts 数据可视化</text>
-  <rect class="r" x="870" y="295" width="270" height="55" rx="7"/>
-  <text class="t" x="1005" y="329">Axios + JWT 请求</text>
-  <rect class="r" x="1160" y="295" width="320" height="55" rx="7"/>
-  <text class="t" x="1320" y="329">Vue Router 路由</text>
+  <rect class="lbl" x="56" y="208" width="178" height="168" rx="6"/>
+  <text class="lt" x="145" y="300">表现层</text>
+  <rect class="g" x="252" y="208" width="1292" height="168" rx="10"/>
+  <text class="bt" x="532" y="240">前端技术栈</text>
+  <path d="M532 250 V266 M370 266 H694 M370 266 V292 M532 266 V292 M694 266 V292" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect class="c" x="295" y="292" width="150" height="50" rx="6"/>
+  <text class="t" x="370" y="323">Vue 3</text>
+  <rect class="c" x="457" y="292" width="150" height="50" rx="6"/>
+  <text class="t" x="532" y="323">Vite</text>
+  <rect class="c" x="619" y="292" width="150" height="50" rx="6"/>
+  <text class="t" x="694" y="323">ES6 + JS</text>
+  <rect class="c" x="800" y="242" width="350" height="54" rx="6"/>
+  <text class="t" x="975" y="275">Element Plus 组件</text>
+  <rect class="c" x="1172" y="242" width="350" height="54" rx="6"/>
+  <text class="t" x="1347" y="275">ECharts 数据可视化</text>
+  <rect class="c" x="800" y="308" width="350" height="54" rx="6"/>
+  <text class="t" x="975" y="341">Axios + JWT 请求</text>
+  <rect class="c" x="1172" y="308" width="350" height="54" rx="6"/>
+  <text class="t" x="1347" y="341">Vue Router 路由</text>
 
   <!-- 第三层：处理层 -->
-  <rect class="lbl" x="60" y="378" width="180" height="82" rx="6"/>
-  <text class="lt" x="150" y="427">处理层</text>
-  <rect class="r" x="270" y="394" width="400" height="50" rx="8"/>
-  <text class="t" x="470" y="427">Spring Boot 2.7（模块化单体）</text>
-  <rect class="r" x="690" y="394" width="400" height="50" rx="8"/>
-  <text class="t" x="890" y="427">Java 8 + Maven 构建</text>
-  <rect class="r" x="1110" y="394" width="400" height="50" rx="8"/>
-  <text class="t" x="1310" y="427">Spring Security + JWT</text>
+  <rect class="lbl" x="56" y="388" width="178" height="92" rx="6"/>
+  <text class="lt" x="145" y="442">处理层</text>
+  <rect class="g" x="252" y="388" width="1292" height="92" rx="10"/>
+  <rect class="c" x="274" y="406" width="396" height="56" rx="6"/>
+  <text class="t" x="472" y="440">Spring Boot 2.7（模块化单体）</text>
+  <rect class="c" x="700" y="406" width="396" height="56" rx="6"/>
+  <text class="t" x="898" y="440">Java 8 + Maven 构建</text>
+  <rect class="c" x="1126" y="406" width="396" height="56" rx="6"/>
+  <text class="t" x="1324" y="440">Spring Security + JWT</text>
 
-  <!-- 第四层：业务层 -->
-  <rect class="lbl" x="60" y="470" width="180" height="160" rx="6"/>
-  <text class="lt" x="150" y="560">业务功能层</text>
-  <rect class="r" x="270" y="486" width="300" height="52" rx="8"/>
-  <text class="t" x="420" y="519">学习行为分析</text>
-  <rect class="r" x="590" y="486" width="300" height="52" rx="8"/>
-  <text class="t" x="740" y="519">OULAD 学习分析</text>
-  <rect class="r" x="910" y="486" width="300" height="52" rx="8"/>
-  <text class="t" x="1060" y="519">成长档案</text>
-  <rect class="r" x="1230" y="486" width="300" height="52" rx="8"/>
-  <text class="t" x="1380" y="519">四年规划</text>
-  <rect class="r" x="270" y="558" width="300" height="52" rx="8"/>
-  <text class="t" x="420" y="591">AI 对话与工具调用</text>
-  <rect class="r" x="590" y="558" width="300" height="52" rx="8"/>
-  <text class="t" x="740" y="591">简历生成</text>
-  <rect class="r" x="910" y="558" width="300" height="52" rx="8"/>
-  <text class="t" x="1060" y="591">存储基准测试</text>
-  <rect class="r" x="1230" y="558" width="300" height="52" rx="8"/>
-  <text class="t" x="1380" y="591">分布式实验</text>
+  <!-- 第四层：业务功能层 -->
+  <rect class="lbl" x="56" y="492" width="178" height="168" rx="6"/>
+  <text class="lt" x="145" y="584">业务功能层</text>
+  <rect class="g" x="252" y="492" width="1292" height="168" rx="10"/>
+  <rect class="c" x="274" y="512" width="290" height="56" rx="6"/>
+  <text class="t" x="419" y="546">学习行为分析</text>
+  <rect class="c" x="593" y="512" width="290" height="56" rx="6"/>
+  <text class="t" x="738" y="546">OULAD 学习分析</text>
+  <rect class="c" x="912" y="512" width="290" height="56" rx="6"/>
+  <text class="t" x="1057" y="546">成长档案</text>
+  <rect class="c" x="1231" y="512" width="290" height="56" rx="6"/>
+  <text class="t" x="1376" y="546">四年规划</text>
+  <rect class="c" x="274" y="580" width="290" height="56" rx="6"/>
+  <text class="t" x="419" y="614">AI 对话与工具调用</text>
+  <rect class="c" x="593" y="580" width="290" height="56" rx="6"/>
+  <text class="t" x="738" y="614">简历生成</text>
+  <rect class="c" x="912" y="580" width="290" height="56" rx="6"/>
+  <text class="t" x="1057" y="614">存储基准测试</text>
+  <rect class="c" x="1231" y="580" width="290" height="56" rx="6"/>
+  <text class="t" x="1376" y="614">分布式实验</text>
 
   <!-- 第五层：数据层 -->
-  <rect class="lbl" x="60" y="640" width="180" height="170" rx="6"/>
-  <text class="lt" x="150" y="735">数据层</text>
-  <rect class="g" x="260" y="640" width="1280" height="170" rx="8"/>
+  <rect class="lbl" x="56" y="672" width="178" height="180" rx="6"/>
+  <text class="lt" x="145" y="770">数据层</text>
+  <rect class="g" x="252" y="672" width="1292" height="180" rx="10"/>
 
-  <rect class="r" x="285" y="660" width="230" height="132" rx="8"/>
-  <path d="M382 672 v24 a18 6 0 0 0 36 0 v-24" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
-  <ellipse cx="400" cy="672" rx="18" ry="6" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
-  <text class="tb" x="400" y="737" font-size="19">TiDB 分布式集群</text>
-  <text class="s" x="400" y="760">SQL 1 · PD 3 · TiKV 3</text>
+  <rect class="c" x="274" y="692" width="224" height="140" rx="6"/>
+  <path d="M354 710 v30 a32 6 0 0 0 64 0 v-30" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <ellipse cx="386" cy="710" rx="32" ry="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text class="t" x="386" y="786">TiDB 分布式集群</text>
+  <text class="s" x="386" y="808">SQL 1 · PD 3 · TiKV 3</text>
 
-  <rect class="r" x="530" y="660" width="230" height="132" rx="8"/>
-  <path d="M625 674 h13 l5 6 h14 v26 h-32 z" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
-  <line x1="632" y1="691" x2="650" y2="691" stroke="#111827" stroke-width="1.4"/>
-  <line x1="632" y1="698" x2="646" y2="698" stroke="#111827" stroke-width="1.4"/>
-  <text class="tb" x="645" y="737" font-size="19">MongoDB 副本集 rs0</text>
-  <text class="s" x="645" y="760">3 节点 · 自动选主</text>
+  <rect class="c" x="510" y="692" width="224" height="140" rx="6"/>
+  <path d="M590 710 v30 a32 6 0 0 0 64 0 v-30" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <ellipse cx="622" cy="710" rx="32" ry="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text class="t" x="622" y="786">MongoDB 副本集 rs0</text>
+  <text class="s" x="622" y="808">3 节点 · 自动选主</text>
 
-  <rect class="r" x="775" y="660" width="230" height="132" rx="8"/>
-  <rect x="874" y="674" width="32" height="8" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
-  <rect x="874" y="684" width="32" height="8" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
-  <rect x="874" y="694" width="32" height="8" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
-  <text class="tb" x="890" y="737" font-size="19">Redis 7 单节点</text>
-  <text class="s" x="890" y="760">缓存 / TTL / 排行榜</text>
+  <rect class="c" x="746" y="692" width="224" height="140" rx="6"/>
+  <rect x="842" y="712" width="32" height="8" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <rect x="842" y="724" width="32" height="8" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <rect x="842" y="736" width="32" height="8" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text class="t" x="858" y="786">Redis 7 单节点</text>
+  <text class="s" x="858" y="808">缓存 / TTL / 排行榜</text>
 
-  <rect class="r" x="1030" y="662" width="480" height="36" rx="7"/>
-  <text x="1046" y="686" font-size="17">JDBC / MyBatis-Plus · 结构化数据</text>
-  <rect class="r" x="1030" y="706" width="480" height="36" rx="7"/>
-  <text x="1046" y="730" font-size="17">Spring Data MongoDB · 文档与快照</text>
-  <rect class="r" x="1030" y="750" width="480" height="36" rx="7"/>
-  <text x="1046" y="774" font-size="17">Spring Data Redis · 缓存与 TTL</text>
+  <rect class="c" x="990" y="704" width="532" height="36" rx="6"/>
+  <text class="ld" x="1006" y="727">JDBC / MyBatis-Plus · 结构化数据</text>
+  <rect class="c" x="990" y="750" width="532" height="36" rx="6"/>
+  <text class="ld" x="1006" y="773">Spring Data MongoDB · 文档与快照</text>
+  <rect class="c" x="990" y="796" width="532" height="36" rx="6"/>
+  <text class="ld" x="1006" y="819">Spring Data Redis · 缓存与 TTL</text>
 
   <!-- 第六层：部署层 -->
-  <rect class="lbl" x="60" y="820" width="180" height="108" rx="6"/>
-  <text class="lt" x="150" y="881">部署层</text>
-  <rect class="g" x="260" y="820" width="1280" height="108" rx="8"/>
-  <rect class="r" x="278" y="842" width="300" height="64" rx="8"/>
-  <text class="tb" x="428" y="868" font-size="19">Windows 宿主机</text>
-  <text class="s" x="428" y="891">Vue 3 前端 · Spring Boot 后端</text>
-  <rect class="r" x="590" y="842" width="300" height="64" rx="8"/>
-  <text class="tb" x="740" y="868" font-size="19">VMware Ubuntu</text>
-  <text class="s" x="740" y="891">192.168.71.129 · 12GB 内存</text>
-  <rect class="r" x="902" y="842" width="300" height="64" rx="8"/>
-  <text class="tb" x="1052" y="868" font-size="19">Docker Engine</text>
-  <text class="s" x="1052" y="891">11 个容器 · 同机跨容器部署</text>
-  <rect class="r" x="1214" y="842" width="300" height="64" rx="8"/>
-  <text class="tb" x="1364" y="868" font-size="19">跨机 TCP 访问</text>
-  <text class="s" x="1364" y="891">JDBC / Mongo / Redis</text>
+  <rect class="lbl" x="56" y="864" width="178" height="112" rx="6"/>
+  <text class="lt" x="145" y="928">部署层</text>
+  <rect class="g" x="252" y="864" width="1292" height="112" rx="10"/>
+  <rect class="c" x="274" y="884" width="297" height="72" rx="6"/>
+  <text x="423" y="913" font-size="16.5" font-weight="700" text-anchor="middle">Windows 宿主机</text>
+  <text class="s" x="423" y="937">Vue 3 前端 · Spring Boot 后端</text>
+  <rect class="c" x="591" y="884" width="297" height="72" rx="6"/>
+  <text x="740" y="913" font-size="16.5" font-weight="700" text-anchor="middle">VMware Ubuntu</text>
+  <text class="s" x="740" y="937">192.168.71.129 · 12GB 内存</text>
+  <rect class="c" x="908" y="884" width="297" height="72" rx="6"/>
+  <text x="1057" y="913" font-size="16.5" font-weight="700" text-anchor="middle">Docker Engine</text>
+  <text class="s" x="1057" y="937">11 个容器 · 同机跨容器部署</text>
+  <rect class="c" x="1225" y="884" width="297" height="72" rx="6"/>
+  <text x="1374" y="913" font-size="16.5" font-weight="700" text-anchor="middle">跨机 TCP 访问</text>
+  <text class="s" x="1374" y="937">JDBC / Mongo / Redis</text>
 
   <!-- 第七层：基础设施层 -->
-  <rect class="lbl" x="60" y="938" width="180" height="150" rx="6"/>
-  <text class="lt" x="150" y="1021">基础设施层</text>
-  <rect class="g" x="260" y="938" width="1280" height="150" rx="8"/>
-  <rect class="r" x="280" y="952" width="232" height="48" rx="7"/>
-  <text class="t" x="396" y="983" font-size="18">TiDB Server ×1</text>
-  <rect class="r" x="524" y="952" width="232" height="48" rx="7"/>
-  <text class="t" x="640" y="983" font-size="18">PD ×3（TSO / 调度）</text>
-  <rect class="r" x="768" y="952" width="232" height="48" rx="7"/>
-  <text class="t" x="884" y="983" font-size="18">TiKV ×3（Raft）</text>
-  <rect class="r" x="1012" y="952" width="232" height="48" rx="7"/>
-  <text class="t" x="1128" y="983" font-size="18">MongoDB ×3</text>
-  <rect class="r" x="1256" y="952" width="232" height="48" rx="7"/>
-  <text class="t" x="1372" y="983" font-size="18">Redis 7 单节点</text>
-  <rect class="r" x="280" y="1012" width="232" height="48" rx="7"/>
-  <text class="t" x="396" y="1043" font-size="18">DeepSeek / Mock AI</text>
-  <rect class="r" x="524" y="1012" width="232" height="48" rx="7"/>
-  <text class="t" x="640" y="1043" font-size="18">Python 造数与压测</text>
-  <rect class="r" x="768" y="1012" width="232" height="48" rx="7"/>
-  <text class="t" x="884" y="1043" font-size="18">MongoDB 初始化</text>
-  <rect class="r" x="1012" y="1012" width="232" height="48" rx="7"/>
-  <text class="t" x="1128" y="1043" font-size="18">故障演练</text>
-  <rect class="r" x="1256" y="1012" width="232" height="48" rx="7"/>
-  <text class="t" x="1372" y="1043" font-size="18">证据复算导出</text>
+  <rect class="lbl" x="56" y="988" width="178" height="142" rx="6"/>
+  <text class="lt" x="145" y="1067">基础设施层</text>
+  <rect class="g" x="252" y="988" width="1292" height="142" rx="10"/>
+  <rect class="c" x="274" y="1008" width="236" height="46" rx="6"/>
+  <text x="392" y="1037" font-size="15" font-weight="700" text-anchor="middle">TiDB Server ×1</text>
+  <rect class="c" x="527" y="1008" width="236" height="46" rx="6"/>
+  <text x="645" y="1037" font-size="15" font-weight="700" text-anchor="middle">PD ×3（TSO / 调度）</text>
+  <rect class="c" x="780" y="1008" width="236" height="46" rx="6"/>
+  <text x="898" y="1037" font-size="15" font-weight="700" text-anchor="middle">TiKV ×3（Raft）</text>
+  <rect class="c" x="1033" y="1008" width="236" height="46" rx="6"/>
+  <text x="1151" y="1037" font-size="15" font-weight="700" text-anchor="middle">MongoDB ×3</text>
+  <rect class="c" x="1286" y="1008" width="236" height="46" rx="6"/>
+  <text x="1404" y="1037" font-size="15" font-weight="700" text-anchor="middle">Redis 7 单节点</text>
+  <rect class="c" x="274" y="1064" width="236" height="46" rx="6"/>
+  <text x="392" y="1093" font-size="15" font-weight="700" text-anchor="middle">DeepSeek / Mock AI</text>
+  <rect class="c" x="527" y="1064" width="236" height="46" rx="6"/>
+  <text x="645" y="1093" font-size="15" font-weight="700" text-anchor="middle">Python 造数与压测</text>
+  <rect class="c" x="780" y="1064" width="236" height="46" rx="6"/>
+  <text x="898" y="1093" font-size="15" font-weight="700" text-anchor="middle">MongoDB 初始化</text>
+  <rect class="c" x="1033" y="1064" width="236" height="46" rx="6"/>
+  <text x="1151" y="1093" font-size="15" font-weight="700" text-anchor="middle">故障演练</text>
+  <rect class="c" x="1286" y="1064" width="236" height="46" rx="6"/>
+  <text x="1404" y="1093" font-size="15" font-weight="700" text-anchor="middle">证据复算导出</text>
 
-  <text x="800" y="1122" text-anchor="middle" font-size="16" fill="#4b5563">说明：TiDB 为 Raft 三副本；MongoDB 为副本集自动选主；Redis 为单节点缓存，故障时回源主存储。</text>
+  <text x="800" y="1160" font-size="13" fill="#94a3b8" text-anchor="middle">说明：TiDB 为 Raft 三副本；MongoDB 为副本集自动选主；Redis 为单节点缓存，故障时回源主存储。</text>
+
 </svg>

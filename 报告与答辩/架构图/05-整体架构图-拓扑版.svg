@@ -1,191 +1,197 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1012" viewBox="0 0 1600 1012">
   <title>智途 AI 大学生成长平台拓扑架构图</title>
   <style>
-    text{font-family:Microsoft YaHei,SimHei,sans-serif;fill:#111827}
-    .g{fill:#f3f4f6;stroke:#e5e7eb;stroke-width:1.5}
-    .r{fill:#ffffff;stroke:#d1d5db;stroke-width:1.2}
-    .h{font-size:19px;font-weight:700}
-    .m{font-size:16px;font-weight:700}
-    .sm{font-size:12.5px;fill:#4b5563}
-    .mk{font-size:14px;font-weight:700;text-anchor:middle}
+    text{font-family:Microsoft YaHei,PingFang SC,SimHei,sans-serif;fill:#1f2937}
+    .ttl{font-size:32px;font-weight:700;fill:#0f172a;text-anchor:middle}
+    .sub{font-size:15px;fill:#64748b;text-anchor:middle}
+    .g{fill:#f4f6f9;stroke:#e4e9f0;stroke-width:1.2}
+    .r{fill:#ffffff;stroke:#d8dfe8;stroke-width:1.2}
+    .h{font-size:18px;font-weight:700;text-anchor:middle}
+    .m{font-size:15.5px;font-weight:700}
+    .mc{font-size:12.5px;fill:#64748b;text-anchor:middle}
+    .mk{font-size:11px;font-weight:700;text-anchor:middle;fill:#ffffff}
   </style>
-  <rect width="1600" height="1100" fill="#ffffff"/>
+  <rect width="1600" height="1012" fill="#ffffff"/>
 
-  <text x="800" y="42" text-anchor="middle" font-size="34" font-weight="700">智途 AI 大学生成长平台｜拓扑架构图</text>
-  <text x="800" y="76" text-anchor="middle" font-size="17" fill="#4b5563">浏览器 → Spring Boot 模块化单体 → TiDB / MongoDB rs0 / Redis，AI 能力可外部调用或离线降级</text>
+  <text class="ttl" x="800" y="44">智途 AI 大学生成长平台拓扑架构图</text>
+  <text class="sub" x="800" y="76">浏览器 → Spring Boot 模块化单体 → TiDB / MongoDB rs0 / Redis，AI 能力可外部调用或离线降级</text>
 
   <!-- 顶部：外部 AI 服务 -->
-  <rect class="g" x="560" y="98" width="430" height="118" rx="14"/>
-  <text class="h" x="775" y="127" text-anchor="middle">外部 AI 服务</text>
-  <circle cx="655" cy="158" r="17" fill="#8b5cf6"/>
-  <text x="655" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">D</text>
-  <circle cx="775" cy="158" r="17" fill="#3b82f6"/>
-  <text x="775" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">O</text>
-  <circle cx="895" cy="158" r="17" fill="#6b7280"/>
-  <text x="895" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">M</text>
-  <text class="sm" x="655" y="194" text-anchor="middle">DeepSeek</text>
-  <text class="sm" x="775" y="194" text-anchor="middle">OpenAI 兼容</text>
-  <text class="sm" x="895" y="194" text-anchor="middle">Mock / 离线规则</text>
+  <rect class="g" x="560" y="100" width="430" height="116" rx="12"/>
+  <text class="h" x="775" y="130">外部 AI 服务</text>
+  <circle cx="655" cy="162" r="16" fill="#7c3aed"/>
+  <text class="mk" x="655" y="166">D</text>
+  <circle cx="775" cy="162" r="16" fill="#2563eb"/>
+  <text class="mk" x="775" y="166">O</text>
+  <circle cx="895" cy="162" r="16" fill="#64748b"/>
+  <text class="mk" x="895" y="166">M</text>
+  <text class="mc" x="655" y="196">DeepSeek</text>
+  <text class="mc" x="775" y="196">OpenAI 兼容</text>
+  <text class="mc" x="895" y="196">Mock / 离线规则</text>
 
   <!-- 顶部 AI 与主服务双向连接 -->
-  <line x1="775" y1="216" x2="775" y2="250" stroke="#111827" stroke-width="1.8"/>
-  <polygon points="775,250 770,239 780,239" fill="#111827"/>
-  <polygon points="775,216 770,227 780,227" fill="#111827"/>
-  <text x="790" y="238" font-size="12" fill="#4b5563">HTTPS / 降级</text>
+  <line x1="775" y1="216" x2="775" y2="246" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="775,248 770,237 780,237" fill="#334155"/>
+  <polygon points="775,216 770,227 780,227" fill="#334155"/>
+  <text x="790" y="238" font-size="12" fill="#64748b">HTTPS / 降级</text>
 
   <!-- 中间：Spring Boot 模块化单体 -->
-  <rect class="g" x="540" y="250" width="470" height="570" rx="16"/>
-  <circle cx="588" cy="283" r="8" fill="#9ca3af"/>
-  <circle cx="606" cy="273" r="10" fill="#6b7280"/>
-  <circle cx="626" cy="283" r="8" fill="#9ca3af"/>
-  <text class="h" x="644" y="291" font-size="21">Spring Boot 模块化单体</text>
-  <text class="sm" x="775" y="316" text-anchor="middle">REST / Service / Mapper · 统一认证与异常处理</text>
+  <rect class="g" x="540" y="248" width="470" height="512" rx="14"/>
+  <text class="h" x="775" y="288" font-size="20">Spring Boot 模块化单体</text>
+  <text class="mc" x="775" y="312">REST / Service / Mapper · 统一认证与异常处理</text>
 
-  <rect class="r" x="558" y="335" width="200" height="400" rx="10"/>
-  <text class="h" x="658" y="365" text-anchor="middle" font-size="16">成长与 AI 模块</text>
-  <rect x="578" y="404" width="46" height="46" rx="9" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <rect x="590" y="413" width="18" height="24" rx="2" fill="#ffffff" opacity="0.9"/>
-  <path d="M592 453 h20 m-6 -5 l6 5 l-6 5" fill="none" stroke="#ffffff" stroke-width="2"/>
-  <text class="m" x="636" y="434">学习行为分析</text>
-  <rect x="578" y="502" width="46" height="46" rx="9" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <rect x="590" y="511" width="18" height="24" rx="2" fill="#ffffff" opacity="0.9"/>
-  <path d="M592 551 h20 m-6 -5 l6 5 l-6 5" fill="none" stroke="#ffffff" stroke-width="2"/>
-  <text class="m" x="636" y="532">成长档案规划</text>
-  <rect x="578" y="600" width="46" height="46" rx="9" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <rect x="590" y="609" width="18" height="24" rx="2" fill="#ffffff" opacity="0.9"/>
-  <path d="M592 649 h20 m-6 -5 l6 5 l-6 5" fill="none" stroke="#ffffff" stroke-width="2"/>
-  <text class="m" x="636" y="630">AI 对话与简历</text>
+  <rect class="r" x="558" y="330" width="200" height="362" rx="8"/>
+  <text class="h" x="658" y="362" font-size="16">成长与 AI 模块</text>
+  <rect x="578" y="419" width="46" height="46" rx="8" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="592" y="430" width="18" height="24" rx="2" fill="#ffffff"/>
+  <line x1="596" y1="438" x2="606" y2="438" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="596" y1="444" x2="604" y2="444" stroke="#f59e0b" stroke-width="1.5"/>
+  <text class="m" x="636" y="447">学习行为分析</text>
+  <rect x="578" y="510" width="46" height="46" rx="8" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="592" y="521" width="18" height="24" rx="2" fill="#ffffff"/>
+  <line x1="596" y1="529" x2="606" y2="529" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="596" y1="535" x2="604" y2="535" stroke="#f59e0b" stroke-width="1.5"/>
+  <text class="m" x="636" y="538">成长档案规划</text>
+  <rect x="578" y="601" width="46" height="46" rx="8" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="592" y="612" width="18" height="24" rx="2" fill="#ffffff"/>
+  <line x1="596" y1="620" x2="606" y2="620" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="596" y1="626" x2="604" y2="626" stroke="#f59e0b" stroke-width="1.5"/>
+  <text class="m" x="636" y="629">AI 对话与简历</text>
 
-  <rect class="r" x="790" y="335" width="202" height="400" rx="10"/>
-  <text class="h" x="891" y="365" text-anchor="middle" font-size="16">数据与实验模块</text>
-  <rect x="810" y="404" width="46" height="46" rx="9" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <rect x="822" y="413" width="18" height="24" rx="2" fill="#ffffff" opacity="0.9"/>
-  <path d="M824 453 h20 m-6 -5 l6 5 l-6 5" fill="none" stroke="#ffffff" stroke-width="2"/>
-  <text class="m" x="868" y="434">OULAD 分析</text>
-  <rect x="810" y="502" width="46" height="46" rx="9" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <rect x="822" y="511" width="18" height="24" rx="2" fill="#ffffff" opacity="0.9"/>
-  <path d="M824 551 h20 m-6 -5 l6 5 l-6 5" fill="none" stroke="#ffffff" stroke-width="2"/>
-  <text class="m" x="868" y="532">存储基准测试</text>
-  <rect x="810" y="600" width="46" height="46" rx="9" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-  <rect x="822" y="609" width="18" height="24" rx="2" fill="#ffffff" opacity="0.9"/>
-  <path d="M824 649 h20 m-6 -5 l6 5 l-6 5" fill="none" stroke="#ffffff" stroke-width="2"/>
-  <text class="m" x="868" y="630">分布式实验</text>
+  <rect class="r" x="790" y="330" width="202" height="362" rx="8"/>
+  <text class="h" x="891" y="362" font-size="16">数据与实验模块</text>
+  <rect x="810" y="419" width="46" height="46" rx="8" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="824" y="430" width="18" height="24" rx="2" fill="#ffffff"/>
+  <line x1="828" y1="438" x2="838" y2="438" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="828" y1="444" x2="836" y2="444" stroke="#f59e0b" stroke-width="1.5"/>
+  <text class="m" x="868" y="447">OULAD 分析</text>
+  <rect x="810" y="510" width="46" height="46" rx="8" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="824" y="521" width="18" height="24" rx="2" fill="#ffffff"/>
+  <line x1="828" y1="529" x2="838" y2="529" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="828" y1="535" x2="836" y2="535" stroke="#f59e0b" stroke-width="1.5"/>
+  <text class="m" x="868" y="538">存储基准测试</text>
+  <rect x="810" y="601" width="46" height="46" rx="8" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="824" y="612" width="18" height="24" rx="2" fill="#ffffff"/>
+  <line x1="828" y1="620" x2="838" y2="620" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="828" y1="626" x2="836" y2="626" stroke="#f59e0b" stroke-width="1.5"/>
+  <text class="m" x="868" y="629">分布式实验</text>
 
-  <text class="sm" x="775" y="786" text-anchor="middle">Spring Security + JWT · REST / NDJSON · 模块化单体</text>
+  <text class="mc" x="775" y="734" font-size="13">Spring Security + JWT · REST / NDJSON · 模块化单体</text>
 
   <!-- 左侧：客户端 -->
-  <rect class="g" x="40" y="420" width="190" height="100" rx="14"/>
+  <rect class="g" x="40" y="420" width="190" height="100" rx="12"/>
   <rect x="112" y="432" width="46" height="30" rx="3" fill="none" stroke="#2563eb" stroke-width="2"/>
   <line x1="135" y1="462" x2="135" y2="470" stroke="#2563eb" stroke-width="2"/>
   <line x1="122" y1="470" x2="148" y2="470" stroke="#2563eb" stroke-width="2"/>
   <text x="135" y="494" text-anchor="middle" font-size="17" font-weight="700">学生端</text>
-  <text class="sm" x="135" y="512" text-anchor="middle">Web 浏览器</text>
+  <text class="mc" x="135" y="513">Web 浏览器</text>
 
-  <rect class="g" x="40" y="590" width="190" height="100" rx="14"/>
+  <rect class="g" x="40" y="590" width="190" height="100" rx="12"/>
   <rect x="112" y="602" width="46" height="30" rx="3" fill="none" stroke="#2563eb" stroke-width="2"/>
   <line x1="135" y1="632" x2="135" y2="640" stroke="#2563eb" stroke-width="2"/>
   <line x1="122" y1="640" x2="148" y2="640" stroke="#2563eb" stroke-width="2"/>
   <text x="135" y="664" text-anchor="middle" font-size="17" font-weight="700">教师 / 管理端</text>
-  <text class="sm" x="135" y="682" text-anchor="middle">Web 浏览器</text>
+  <text class="mc" x="135" y="683">Web 浏览器</text>
 
   <!-- 接入与鉴权 -->
-  <rect class="g" x="280" y="410" width="220" height="240" rx="14"/>
-  <text class="h" x="390" y="443" text-anchor="middle" font-size="18">接入与鉴权</text>
-  <circle cx="316" cy="480" r="17" fill="#22c55e"/>
-  <text x="316" y="485" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">API</text>
-  <text x="345" y="486" font-size="14" font-weight="700">Vite 代理 /api</text>
-  <circle cx="316" cy="540" r="17" fill="#22c55e"/>
-  <text x="316" y="545" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">JWT</text>
-  <text x="345" y="546" font-size="14" font-weight="700">Spring 鉴权</text>
-  <circle cx="316" cy="600" r="17" fill="#22c55e"/>
-  <text x="316" y="605" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">REST</text>
-  <text x="345" y="606" font-size="14" font-weight="700">REST / NDJSON</text>
+  <rect class="g" x="280" y="410" width="220" height="240" rx="12"/>
+  <text class="h" x="390" y="443">接入与鉴权</text>
+  <circle cx="316" cy="480" r="17" fill="#16a34a"/>
+  <text class="mk" x="316" y="485">API</text>
+  <text x="345" y="486" font-size="14.5" font-weight="700">Vite 代理 /api</text>
+  <circle cx="316" cy="540" r="17" fill="#16a34a"/>
+  <text class="mk" x="316" y="545">JWT</text>
+  <text x="345" y="546" font-size="14.5" font-weight="700">Spring 鉴权</text>
+  <circle cx="316" cy="600" r="17" fill="#16a34a"/>
+  <text class="mk" x="316" y="605" font-size="10">REST</text>
+  <text x="345" y="606" font-size="14.5" font-weight="700">REST / NDJSON</text>
 
   <!-- 客户端到接入层箭头 -->
-  <polyline points="230,470 255,470 255,520 274,520" fill="none" stroke="#111827" stroke-width="1.8"/>
-  <polygon points="280,520 269,515 269,525" fill="#111827"/>
-  <polyline points="230,640 255,640 255,540 274,540" fill="none" stroke="#111827" stroke-width="1.8"/>
-  <polygon points="280,540 269,535 269,545" fill="#111827"/>
+  <polyline points="230,470 255,470 255,520 274,520" fill="none" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="280,520 269,515 269,525" fill="#334155"/>
+  <polyline points="230,640 255,640 255,540 274,540" fill="none" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="280,540 269,535 269,545" fill="#334155"/>
 
   <!-- 接入层到主服务 -->
-  <line x1="500" y1="530" x2="534" y2="530" stroke="#111827" stroke-width="1.8"/>
-  <polygon points="540,530 529,525 529,535" fill="#111827"/>
-  <text x="520" y="520" text-anchor="middle" font-size="11" fill="#4b5563">HTTP</text>
+  <line x1="500" y1="530" x2="534" y2="530" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="540,530 529,525 529,535" fill="#334155"/>
+  <text x="520" y="520" text-anchor="middle" font-size="11.5" fill="#64748b">HTTP</text>
 
   <!-- 右侧：TiDB 集群 -->
-  <rect class="g" x="1100" y="250" width="460" height="165" rx="14"/>
-  <path d="M1120 266 v22 a12 4 0 0 0 24 0 v-22" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
-  <ellipse cx="1132" cy="266" rx="12" ry="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
-  <text class="h" x="1156" y="285">TiDB 分布式集群</text>
-  <text x="1540" y="283" text-anchor="end" font-size="12" fill="#4b5563">SQL 1 · PD 3 · TiKV 3</text>
-  <path d="M1164 320 v42 a26 6 0 0 0 52 0 v-42" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-  <ellipse cx="1190" cy="320" rx="26" ry="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-  <text x="1190" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">TiKV 1</text>
-  <path d="M1284 320 v42 a26 6 0 0 0 52 0 v-42" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-  <ellipse cx="1310" cy="320" rx="26" ry="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-  <text x="1310" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">TiKV 2</text>
-  <path d="M1404 320 v42 a26 6 0 0 0 52 0 v-42" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-  <ellipse cx="1430" cy="320" rx="26" ry="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-  <text x="1430" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">TiKV 3</text>
-  <text class="sm" x="1330" y="406" text-anchor="middle">Raft 三副本 · 多数派写入</text>
+  <rect class="g" x="1100" y="248" width="460" height="165" rx="12"/>
+  <path d="M1120 264 v22 a12 4 0 0 0 24 0 v-22" fill="#e8f0fe" stroke="#64748b" stroke-width="1.4"/>
+  <ellipse cx="1132" cy="264" rx="12" ry="4" fill="#e8f0fe" stroke="#64748b" stroke-width="1.4"/>
+  <text x="1156" y="283" font-size="18" font-weight="700">TiDB 分布式集群</text>
+  <text x="1540" y="281" text-anchor="end" font-size="12" fill="#64748b">SQL 1 · PD 3 · TiKV 3</text>
+  <path d="M1164 320 v42 a26 6 0 0 0 52 0 v-42" fill="#e8f0fe" stroke="#64748b" stroke-width="1.4"/>
+  <ellipse cx="1190" cy="320" rx="26" ry="6" fill="#e8f0fe" stroke="#64748b" stroke-width="1.4"/>
+  <text x="1190" y="385" text-anchor="middle" font-size="13" font-weight="700">TiKV 1</text>
+  <path d="M1284 320 v42 a26 6 0 0 0 52 0 v-42" fill="#e8f0fe" stroke="#64748b" stroke-width="1.4"/>
+  <ellipse cx="1310" cy="320" rx="26" ry="6" fill="#e8f0fe" stroke="#64748b" stroke-width="1.4"/>
+  <text x="1310" y="385" text-anchor="middle" font-size="13" font-weight="700">TiKV 2</text>
+  <path d="M1404 320 v42 a26 6 0 0 0 52 0 v-42" fill="#e8f0fe" stroke="#64748b" stroke-width="1.4"/>
+  <ellipse cx="1430" cy="320" rx="26" ry="6" fill="#e8f0fe" stroke="#64748b" stroke-width="1.4"/>
+  <text x="1430" y="385" text-anchor="middle" font-size="13" font-weight="700">TiKV 3</text>
+  <text class="mc" x="1330" y="406">Raft 三副本 · 多数派写入</text>
 
   <!-- 右侧：MongoDB 副本集 -->
-  <rect class="g" x="1100" y="435" width="460" height="165" rx="14"/>
-  <path d="M1120 451 v22 a12 4 0 0 0 24 0 v-22" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
-  <ellipse cx="1132" cy="451" rx="12" ry="4" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
-  <text class="h" x="1156" y="470">MongoDB 副本集 rs0</text>
-  <text x="1540" y="468" text-anchor="end" font-size="12" fill="#4b5563">3 节点</text>
-  <path d="M1164 505 v42 a26 6 0 0 0 52 0 v-42" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-  <ellipse cx="1190" cy="505" rx="26" ry="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-  <text x="1190" y="570" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">Mongo 1</text>
-  <path d="M1284 505 v42 a26 6 0 0 0 52 0 v-42" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-  <ellipse cx="1310" cy="505" rx="26" ry="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-  <text x="1310" y="570" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">Mongo 2</text>
-  <path d="M1404 505 v42 a26 6 0 0 0 52 0 v-42" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-  <ellipse cx="1430" cy="505" rx="26" ry="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-  <text x="1430" y="570" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">Mongo 3</text>
-  <text class="sm" x="1330" y="591" text-anchor="middle">自动选主 · majority 写入</text>
+  <rect class="g" x="1100" y="435" width="460" height="165" rx="12"/>
+  <path d="M1120 451 v22 a12 4 0 0 0 24 0 v-22" fill="#e8f5ec" stroke="#64748b" stroke-width="1.4"/>
+  <ellipse cx="1132" cy="451" rx="12" ry="4" fill="#e8f5ec" stroke="#64748b" stroke-width="1.4"/>
+  <text x="1156" y="470" font-size="18" font-weight="700">MongoDB 副本集 rs0</text>
+  <text x="1540" y="468" text-anchor="end" font-size="12" fill="#64748b">3 节点</text>
+  <path d="M1164 505 v42 a26 6 0 0 0 52 0 v-42" fill="#e8f5ec" stroke="#64748b" stroke-width="1.4"/>
+  <ellipse cx="1190" cy="505" rx="26" ry="6" fill="#e8f5ec" stroke="#64748b" stroke-width="1.4"/>
+  <text x="1190" y="570" text-anchor="middle" font-size="13" font-weight="700">Mongo 1</text>
+  <path d="M1284 505 v42 a26 6 0 0 0 52 0 v-42" fill="#e8f5ec" stroke="#64748b" stroke-width="1.4"/>
+  <ellipse cx="1310" cy="505" rx="26" ry="6" fill="#e8f5ec" stroke="#64748b" stroke-width="1.4"/>
+  <text x="1310" y="570" text-anchor="middle" font-size="13" font-weight="700">Mongo 2</text>
+  <path d="M1404 505 v42 a26 6 0 0 0 52 0 v-42" fill="#e8f5ec" stroke="#64748b" stroke-width="1.4"/>
+  <ellipse cx="1430" cy="505" rx="26" ry="6" fill="#e8f5ec" stroke="#64748b" stroke-width="1.4"/>
+  <text x="1430" y="570" text-anchor="middle" font-size="13" font-weight="700">Mongo 3</text>
+  <text class="mc" x="1330" y="591">自动选主 · majority 写入</text>
 
   <!-- 右侧：Redis 单节点 -->
-  <rect class="g" x="1100" y="620" width="460" height="165" rx="14"/>
-  <rect x="1120" y="642" width="28" height="8" rx="2" fill="#fca5a5" stroke="#dc2626" stroke-width="1.4"/>
-  <rect x="1120" y="652" width="28" height="8" rx="2" fill="#fca5a5" stroke="#dc2626" stroke-width="1.4"/>
-  <rect x="1120" y="662" width="28" height="8" rx="2" fill="#fca5a5" stroke="#dc2626" stroke-width="1.4"/>
-  <text class="h" x="1160" y="660">Redis 7 单节点</text>
-  <text x="1540" y="658" text-anchor="end" font-size="12" fill="#4b5563">:6379</text>
-  <rect x="1303" y="672" width="54" height="14" rx="3" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/>
-  <rect x="1303" y="688" width="54" height="14" rx="3" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/>
-  <rect x="1303" y="704" width="54" height="14" rx="3" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/>
-  <text class="sm" x="1330" y="738" text-anchor="middle">缓存 · TTL · 排行榜 · 热点计数</text>
-  <text class="sm" x="1330" y="760" text-anchor="middle">单节点，失效回源 TiDB / MongoDB</text>
+  <rect class="g" x="1100" y="620" width="460" height="165" rx="12"/>
+  <rect x="1120" y="642" width="28" height="8" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="1120" y="652" width="28" height="8" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="1120" y="662" width="28" height="8" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="1160" y="660" font-size="18" font-weight="700">Redis 7 单节点</text>
+  <text x="1540" y="658" text-anchor="end" font-size="12" fill="#64748b">:6379</text>
+  <rect x="1303" y="672" width="54" height="14" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="1303" y="688" width="54" height="14" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="1303" y="704" width="54" height="14" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <text class="mc" x="1330" y="738">缓存 · TTL · 排行榜 · 热点计数</text>
+  <text class="mc" x="1330" y="760">单节点，失效回源 TiDB / MongoDB</text>
 
   <!-- 主服务到存储集群箭头 -->
-  <line x1="1010" y1="332" x2="1094" y2="332" stroke="#111827" stroke-width="1.8"/>
-  <polygon points="1100,332 1089,327 1089,337" fill="#111827"/>
-  <text x="1054" y="323" text-anchor="middle" font-size="11" fill="#4b5563">JDBC :4000</text>
-  <line x1="1010" y1="517" x2="1094" y2="517" stroke="#111827" stroke-width="1.8"/>
-  <polygon points="1100,517 1089,512 1089,522" fill="#111827"/>
-  <text x="1054" y="508" text-anchor="middle" font-size="11" fill="#4b5563">27017-27019</text>
-  <line x1="1010" y1="702" x2="1094" y2="702" stroke="#111827" stroke-width="1.8"/>
-  <polygon points="1100,702 1089,697 1089,707" fill="#111827"/>
-  <text x="1054" y="693" text-anchor="middle" font-size="11" fill="#4b5563">Lettuce :6379</text>
+  <line x1="1010" y1="332" x2="1094" y2="332" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="1100,332 1089,327 1089,337" fill="#334155"/>
+  <text x="1054" y="323" text-anchor="middle" font-size="11.5" fill="#64748b">JDBC :4000</text>
+  <line x1="1010" y1="517" x2="1094" y2="517" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="1100,517 1089,512 1089,522" fill="#334155"/>
+  <text x="1054" y="508" text-anchor="middle" font-size="11.5" fill="#64748b">27017-27019</text>
+  <line x1="1010" y1="702" x2="1094" y2="702" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="1100,702 1089,697 1089,707" fill="#334155"/>
+  <text x="1054" y="693" text-anchor="middle" font-size="11.5" fill="#64748b">Lettuce :6379</text>
 
   <!-- 底部：Python 实验与证据工具链 -->
-  <line x1="775" y1="820" x2="775" y2="844" stroke="#111827" stroke-width="1.8"/>
-  <polygon points="775,850 770,839 780,839" fill="#111827"/>
-  <text x="790" y="840" font-size="11" fill="#4b5563">离线实验</text>
-  <rect class="g" x="560" y="850" width="430" height="120" rx="14"/>
-  <text class="h" x="775" y="878" text-anchor="middle" font-size="17">Python 实验与证据工具链</text>
-  <circle cx="655" cy="905" r="17" fill="#22c55e"/>
-  <text x="655" y="910" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">GEN</text>
-  <circle cx="775" cy="905" r="17" fill="#f59e0b"/>
-  <text x="775" y="910" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">QPS</text>
-  <circle cx="895" cy="905" r="17" fill="#3b82f6"/>
-  <text x="895" y="910" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">CSV</text>
-  <text class="sm" x="655" y="937" text-anchor="middle">数据生成</text>
-  <text class="sm" x="775" y="937" text-anchor="middle">基准压测</text>
-  <text class="sm" x="895" y="937" text-anchor="middle">证据复算</text>
-  <text x="775" y="959" text-anchor="middle" font-size="10.5" fill="#6b7280">import-oulad · gen-bigdata · run-m3-bench · export-bench-evidence</text>
+  <line x1="775" y1="760" x2="775" y2="812" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="775,816 770,805 780,805" fill="#334155"/>
+  <text x="790" y="796" font-size="12" fill="#64748b">离线实验</text>
+  <rect class="g" x="560" y="816" width="430" height="132" rx="12"/>
+  <text class="h" x="775" y="846" font-size="17">Python 实验与证据工具链</text>
+  <circle cx="655" cy="884" r="17" fill="#16a34a"/>
+  <text class="mk" x="655" y="889">GEN</text>
+  <circle cx="775" cy="884" r="17" fill="#d97706"/>
+  <text class="mk" x="775" y="889">QPS</text>
+  <circle cx="895" cy="884" r="17" fill="#2563eb"/>
+  <text class="mk" x="895" y="889">CSV</text>
+  <text class="mc" x="655" y="916">数据生成</text>
+  <text class="mc" x="775" y="916">基准压测</text>
+  <text class="mc" x="895" y="916">证据复算</text>
+  <text class="mc" x="775" y="936" font-size="10.5">import-oulad · gen-bigdata · run-m3-bench · export-bench-evidence</text>
 
-  <text x="800" y="1040" text-anchor="middle" font-size="15" fill="#4b5563">浏览器 → Spring Boot 模块化单体 → TiDB / MongoDB rs0 / Redis；外部 AI 不可用时降级 OFFLINE_RULE。</text>
+  <text x="800" y="988" text-anchor="middle" font-size="14" fill="#64748b">浏览器 → Spring Boot 模块化单体 → TiDB / MongoDB rs0 / Redis；外部 AI 不可用时降级 OFFLINE_RULE。</text>
+
 </svg>
