@@ -58,6 +58,9 @@ import pymysql
 BCRYPT_123456 = "$2a$10$Cdp6ZQ1X9bqElozp94P3j.iTnR6Wpp/fVEhfjtyjd/CeeiWnHGBGG"
 PHONE_RE = re.compile(r"^137\d{8}$")
 DEMO_PHONE = "13800000000"
+DEMO_PLAN_TARGET = 30          # 演示账号学习计划目标条数
+DEMO_EVENT_RECENT = 450        # 演示账号近 30 天学习行为事件目标条数
+DEMO_EVENT_MONTH = 180         # 演示账号近 6 个自然月每月学习行为事件目标条数
 
 GRADES = ["2022", "2023", "2024", "2025"]
 SCHOOLS = ["智途大学", "黄河理工学院", "中原科技大学", "华中信息学院"]
@@ -464,7 +467,10 @@ def ensure_demo_seed(conn, cur, rng, course_ids):
 
     --reset / --reset-events 会清空 study_plan / growth_record / learning_behavior_event，
     而合成用户的热点集合不包含演示账号；若不单独补齐，前端「学生成长档案」跨库汇总会全部为 0。
-    仅在该用户对应表为空时写入，可安全重复执行。
+    按目标量增量补齐（缺多少补多少），可安全重复执行：
+      study_plan              target 30 条（过去已完成 + 今天起待完成）
+      growth_record           target 11 条（项目/竞赛/证书/荣誉/实习）
+      learning_behavior_event 近 30 天 450 条，近 6 个自然月每月 180 条
     """
     cur.execute("SELECT id FROM `user` WHERE phone=%s LIMIT 1", (DEMO_PHONE,))
     row = cur.fetchone()
@@ -480,8 +486,11 @@ def ensure_demo_seed(conn, cur, rng, course_ids):
 
     today = date.today()
 
-    cur.execute("SELECT COUNT(*) FROM study_plan WHERE user_id=%s", (uid,))
-    if int(cur.fetchone()[0] or 0) == 0:
+    # 1) study_plan：基础 10 条 + 增量补齐到 30 条
+    cur.execute("SELECT plan_date FROM study_plan WHERE user_id=%s", (uid,))
+    existing_dates = {r[0].isoformat() if hasattr(r[0], "isoformat") else str(r[0])
+                      for r in cur.fetchall() if r[0] is not None}
+    if not existing_dates:
         rows = []
         past_contents = [
             "复习线性表：手写单链表反转与环检测，完成 3 道 LeetCode",
@@ -508,34 +517,74 @@ def ensure_demo_seed(conn, cur, rng, course_ids):
         cur.executemany(
             "INSERT INTO study_plan (user_id, course_id, plan_date, content, is_completed) "
             "VALUES (%s,%s,%s,%s,%s)", rows)
-        log("演示账号 study_plan 已补齐 %d 条（3 条已完成 + 7 条待完成）" % len(rows))
+        existing_dates.update(r[2] for r in rows)
+        log("演示账号 study_plan 已初始化 %d 条（3 条已完成 + 7 条待完成）" % len(rows))
 
-    cur.execute("SELECT COUNT(*) FROM growth_record WHERE user_id=%s", (uid,))
-    if int(cur.fetchone()[0] or 0) == 0:
-        records = [
-            ("PROJECT", "校园二手交易平台",
-             "基于 Spring Boot + Vue 3 的前后端分离项目，实现商品发布、搜索、订单与即时通讯，独立完成数据库设计与后端接口开发",
-             today - timedelta(days=120)),
-            ("PROJECT", "个人博客系统",
-             "使用 Vue 3 + Vite 搭建，支持 Markdown 渲染与标签检索，已部署至云服务器",
-             today - timedelta(days=60)),
-            ("COMPETITION", "蓝桥杯省赛三等奖",
-             "Java 组个人赛，负责全部算法题训练与参赛",
-             today - timedelta(days=200)),
-            ("CERTIFICATE", "大学英语四级（CET-4）", "总分 538",
-             today - timedelta(days=300)),
-            ("HONOR", "校级一等奖学金", "2024-2025 学年，专业排名前 10%",
-             today - timedelta(days=150)),
-            ("INTERNSHIP", "某科技公司后端开发实习生",
-             "参与订单服务接口开发与单元测试编写，熟悉 Git 协作与 Code Review 流程",
-             today - timedelta(days=30)),
-        ]
+    cur.execute("SELECT COUNT(*) FROM study_plan WHERE user_id=%s", (uid,))
+    plan_total = int(cur.fetchone()[0] or 0)
+    if plan_total < DEMO_PLAN_TARGET:
+        need = DEMO_PLAN_TARGET - plan_total
+        rows = []
+        for offset in range(23, 3, -1):
+            if len(rows) >= need:
+                break
+            d = (today - timedelta(days=offset)).isoformat()
+            if d in existing_dates:
+                continue
+            cid, cname = rng.choice(course_rows)
+            content = rng.choice(PLAN_TEMPLATES).format(
+                c=cname, n=rng.randint(1, 12), m=rng.randint(5, 40))
+            rows.append((uid, cid, d, content[:500], 1 if offset >= 11 else 0))
+            existing_dates.add(d)
+        if rows:
+            cur.executemany(
+                "INSERT INTO study_plan (user_id, course_id, plan_date, content, is_completed) "
+                "VALUES (%s,%s,%s,%s,%s)", rows)
+            log("演示账号 study_plan 增量补齐 %d 条（目标 %d 条）" % (len(rows), DEMO_PLAN_TARGET))
+
+    # 2) growth_record：按 title 查重补齐到 11 条（项目 3 / 竞赛 3 / 证书 2 / 荣誉 2 / 实习 1）
+    growth_records = [
+        ("PROJECT", "校园二手交易平台",
+         "基于 Spring Boot + Vue 3 的前后端分离项目，实现商品发布、搜索、订单与即时通讯，独立完成数据库设计与后端接口开发",
+         today - timedelta(days=120)),
+        ("PROJECT", "个人博客系统",
+         "使用 Vue 3 + Vite 搭建，支持 Markdown 渲染与标签检索，已部署至云服务器",
+         today - timedelta(days=60)),
+        ("PROJECT", "课程设计：分布式存储监控平台",
+         "基于 Spring Boot + TiDB + MongoDB 实现多源存储监控与性能压测对比，独立完成数据建模与接口开发",
+         today - timedelta(days=45)),
+        ("COMPETITION", "蓝桥杯省赛三等奖",
+         "Java 组个人赛，负责全部算法题训练与参赛",
+         today - timedelta(days=200)),
+        ("COMPETITION", "全国大学生数学建模竞赛省级二等奖",
+         "三人团队，负责数据清洗与建模求解，按时提交完整论文",
+         today - timedelta(days=240)),
+        ("COMPETITION", "中国大学生计算机设计大赛省级三等奖",
+         "作品：智慧校园数据可视化平台，负责后端接口与数据库设计",
+         today - timedelta(days=330)),
+        ("CERTIFICATE", "大学英语四级（CET-4）", "总分 538",
+         today - timedelta(days=300)),
+        ("CERTIFICATE", "大学英语六级（CET-6）", "总分 512",
+         today - timedelta(days=180)),
+        ("HONOR", "校级一等奖学金", "2024-2025 学年，专业排名前 10%",
+         today - timedelta(days=150)),
+        ("HONOR", "校级三好学生", "2025-2026 学年，综合测评专业前 5%",
+         today - timedelta(days=90)),
+        ("INTERNSHIP", "某科技公司后端开发实习生",
+         "参与订单服务接口开发与单元测试编写，熟悉 Git 协作与 Code Review 流程",
+         today - timedelta(days=30)),
+    ]
+    cur.execute("SELECT title FROM growth_record WHERE user_id=%s", (uid,))
+    existing_titles = {str(r[0]) for r in cur.fetchall() if r[0] is not None}
+    to_add = [rec for rec in growth_records if rec[1] not in existing_titles]
+    if to_add:
         cur.executemany(
             "INSERT INTO growth_record (user_id, record_type, title, description, record_date) "
             "VALUES (%s,%s,%s,%s,%s)",
-            [(uid, rt, t, d, dt.isoformat()) for rt, t, d, dt in records])
-        log("演示账号 growth_record 已补齐 %d 条" % len(records))
+            [(uid, rt, t, d, dt.isoformat()) for rt, t, d, dt in to_add])
+        log("演示账号 growth_record 补齐 %d 条（共 %d 条）" % (len(to_add), len(growth_records)))
 
+    # 3) learning_behavior_event：近 30 天 450 条 + 近 6 个自然月每月 180 条
     cur.execute("SELECT NOW()")
     db_now = cur.fetchone()[0] or datetime.now()
     cur.execute("SELECT COALESCE(MAX(event_id), 0) FROM learning_behavior_event")
@@ -567,20 +616,29 @@ def ensure_demo_seed(conn, cur, rng, course_ids):
             etime = start + timedelta(seconds=int((i + 0.5) * step))
             if etime >= end:
                 etime = end - timedelta(seconds=1)
+            if etime < start:
+                etime = start
             duration = _event_duration(etype, rng)
             extra = json.dumps(_event_extra(etype, device, rng), ensure_ascii=False, separators=(",", ":"))
             out.append((uid, cid, etype, etime.strftime("%Y-%m-%d %H:%M:%S"),
                         duration, device, extra))
         return out
 
-    cur.execute("SELECT COUNT(*) FROM learning_behavior_event WHERE user_id=%s", (uid,))
-    if int(cur.fetchone()[0] or 0) == 0:
-        # 近 30 天 150 条：保证「近30天行为事件 / 学习时长」KPI 与窗口锚定
-        _ins_events(_build_events(db_now - timedelta(days=29), db_now, 150))
-        log("演示账号 learning_behavior_event 已补齐 150 条（近 30 天）")
+    def _count_events(start, end):
+        cur.execute(
+            "SELECT COUNT(*) FROM learning_behavior_event "
+            "WHERE user_id=%s AND event_time >= %s AND event_time < %s",
+            (uid, start, end))
+        return int(cur.fetchone()[0] or 0)
 
-    # 近 6 个自然月逐月检查：缺哪个月补哪个月，保证「学习时间趋势」「成长进度」有 6 个月数据
-    for k in range(1, 6):
+    recent_start = db_now - timedelta(days=29)
+    have = _count_events(recent_start, db_now + timedelta(seconds=1))
+    if have < DEMO_EVENT_RECENT:
+        add = DEMO_EVENT_RECENT - have
+        _ins_events(_build_events(recent_start, db_now, add))
+        log("演示账号 learning_behavior_event 近 30 天补齐 %d 条（目标 %d）" % (add, DEMO_EVENT_RECENT))
+
+    for k in range(0, 6):
         y, m = db_now.year, db_now.month - k
         while m <= 0:
             m += 12
@@ -588,13 +646,11 @@ def ensure_demo_seed(conn, cur, rng, course_ids):
         month_start = datetime(y, m, 1)
         next_month = datetime(y + 1, 1, 1) if m == 12 else datetime(y, m + 1, 1)
         month_end = min(next_month, db_now)
-        cur.execute(
-            "SELECT COUNT(*) FROM learning_behavior_event WHERE user_id=%s AND event_time >= %s AND event_time < %s",
-            (uid, month_start, next_month))
-        if int(cur.fetchone()[0] or 0) > 0:
-            continue
-        _ins_events(_build_events(month_start, month_end, 45))
-        log("演示账号 learning_behavior_event 已补齐 %04d-%02d 月 45 条" % (y, m))
+        have = _count_events(month_start, next_month)
+        if have < DEMO_EVENT_MONTH:
+            add = DEMO_EVENT_MONTH - have
+            _ins_events(_build_events(month_start, month_end, add))
+            log("演示账号 learning_behavior_event 补齐 %04d-%02d 月 %d 条（目标 %d）" % (y, m, add, DEMO_EVENT_MONTH))
 
     conn.commit()
 
