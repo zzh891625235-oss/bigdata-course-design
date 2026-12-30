@@ -536,33 +536,65 @@ def ensure_demo_seed(conn, cur, rng, course_ids):
             [(uid, rt, t, d, dt.isoformat()) for rt, t, d, dt in records])
         log("演示账号 growth_record 已补齐 %d 条" % len(records))
 
-    cur.execute("SELECT COUNT(*) FROM learning_behavior_event WHERE user_id=%s", (uid,))
-    if int(cur.fetchone()[0] or 0) == 0:
-        cur.execute("SELECT NOW()")
-        db_now = cur.fetchone()[0] or datetime.now()
-        cur.execute("SELECT COALESCE(MAX(event_id), 0) FROM learning_behavior_event")
-        next_id = int(cur.fetchone()[0] or 0) + 1
-        n = 150
-        span = 29 * 24 * 3600
-        step = span / float(n - 1)
-        rows = []
+    cur.execute("SELECT NOW()")
+    db_now = cur.fetchone()[0] or datetime.now()
+    cur.execute("SELECT COALESCE(MAX(event_id), 0) FROM learning_behavior_event")
+    next_id = int(cur.fetchone()[0] or 0) + 1
+
+    def _ins_events(payload_rows):
+        nonlocal next_id
+        if not payload_rows:
+            return
+        rows = [(next_id + i, r[0], r[1], r[2], r[3], r[4], r[5], r[6])
+                for i, r in enumerate(payload_rows)]
+        ph = ",".join(["(%s,%s,%s,%s,%s,%s,%s,%s)"] * len(rows))
+        cur.execute(
+            "INSERT INTO learning_behavior_event "
+            "(event_id, user_id, course_id, event_type, event_time, duration, device_type, extra_data) "
+            "VALUES " + ph, [v for r in rows for v in r])
+        next_id += len(rows)
+
+    def _build_events(start, end, n):
+        span = max(1, int((end - start).total_seconds()))
+        step = span / float(n)
+        out = []
         for i in range(n):
             etype = rng.choices(EVENT_TYPE_NAMES, weights=EVENT_TYPE_WEIGHTS, k=1)[0]
             cid, _ = rng.choice(course_rows)
             if etype == "COMPETITION_VIEW":
                 cid = None
             device = rng.choices(DEVICE_TYPES, weights=DEVICE_WEIGHTS, k=1)[0]
-            etime = db_now - timedelta(seconds=span - int(i * step))
+            etime = start + timedelta(seconds=int((i + 0.5) * step))
+            if etime >= end:
+                etime = end - timedelta(seconds=1)
             duration = _event_duration(etype, rng)
             extra = json.dumps(_event_extra(etype, device, rng), ensure_ascii=False, separators=(",", ":"))
-            rows.append((next_id + i, uid, cid, etype, etime.strftime("%Y-%m-%d %H:%M:%S"),
-                         duration, device, extra))
-        ph = ",".join(["(%s,%s,%s,%s,%s,%s,%s,%s)"] * len(rows))
+            out.append((uid, cid, etype, etime.strftime("%Y-%m-%d %H:%M:%S"),
+                        duration, device, extra))
+        return out
+
+    cur.execute("SELECT COUNT(*) FROM learning_behavior_event WHERE user_id=%s", (uid,))
+    if int(cur.fetchone()[0] or 0) == 0:
+        # 近 30 天 150 条：保证「近30天行为事件 / 学习时长」KPI 与窗口锚定
+        _ins_events(_build_events(db_now - timedelta(days=29), db_now, 150))
+        log("演示账号 learning_behavior_event 已补齐 150 条（近 30 天）")
+
+    # 近 6 个自然月逐月检查：缺哪个月补哪个月，保证「学习时间趋势」「成长进度」有 6 个月数据
+    for k in range(1, 6):
+        y, m = db_now.year, db_now.month - k
+        while m <= 0:
+            m += 12
+            y -= 1
+        month_start = datetime(y, m, 1)
+        next_month = datetime(y + 1, 1, 1) if m == 12 else datetime(y, m + 1, 1)
+        month_end = min(next_month, db_now)
         cur.execute(
-            "INSERT INTO learning_behavior_event "
-            "(event_id, user_id, course_id, event_type, event_time, duration, device_type, extra_data) "
-            "VALUES " + ph, [v for r in rows for v in r])
-        log("演示账号 learning_behavior_event 已补齐 %d 条（近 30 天）" % len(rows))
+            "SELECT COUNT(*) FROM learning_behavior_event WHERE user_id=%s AND event_time >= %s AND event_time < %s",
+            (uid, month_start, next_month))
+        if int(cur.fetchone()[0] or 0) > 0:
+            continue
+        _ins_events(_build_events(month_start, month_end, 45))
+        log("演示账号 learning_behavior_event 已补齐 %04d-%02d 月 45 条" % (y, m))
 
     conn.commit()
 
