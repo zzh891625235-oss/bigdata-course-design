@@ -15,7 +15,7 @@
 | 存储引擎 | 部署形态 | 承担的数据 | 选择理由 |
 | --- | --- | --- | --- |
 | **TiDB**（兼容 MySQL 协议） | 3 PD + 3 TiKV（Raft 3 副本）+ TiDB SQL 节点 | 用户、学生档案、学习计划、通知、成长记录、课程等 12 张结构化关系表；学习行为事件表 `learning_behavior_event`；OULAD 学习日志表 `learning_behavior_log` 与 `AUTO_RANDOM` 对照表 | 结构化强 Schema、多维条件聚合（GROUP BY 课程/事件类型/时间窗）、事务一致性；TiKV Raft 多副本支撑写扩展与故障切换实验；支持 `AUTO_RANDOM` 缓解单调主键写热点 |
-| **MongoDB** | 文档型数据库（3 节点副本集 `rs0`，端口 27017/27018/27019） | AI 对话消息 `chat_message`、AI 规划文档 `ai_plan`、成长简历文档 `resume`、学习事件原始上下文 `learning_event_context` | 半结构化 JSON 嵌套（上下文轨迹、计划条目、简历模块）无需固定列；天然适合存储 60~180KB 大文档与长文本；支持按 `eventId`、`userId` 建索引与跨库文档组装 |
+| **MongoDB** | 文档型数据库（3 节点副本集 `rs0`，端口 27017/27018/27019） | AI 对话消息 `chat_message`、AI 规划文档 `ai_plan`、成长简历文档 `resume`、学习事件原始上下文 `learning_event_context` | 半结构化 JSON 嵌套无需固定列；生成设计覆盖 60~180KB 文档，业务实测最大 BSON 约 79.8KB / 110.4KB；支持按 `eventId`、`userId` 建索引与跨库文档组装 |
 
 跨库关联方式：TiDB `learning_behavior_event.event_id` 与 MongoDB `learning_event_context.eventId` 通过应用层逻辑键关联（不使用数据库级外键），已抽样回查验证用户 ID、事件类型、时间与时长完全一致。
 
@@ -59,17 +59,17 @@
 | TiDB | `user` / `student_profile` | 各 100,000 | 合成用户与学生档案 |
 | MongoDB | `chat_message` | 1,000,000 | 逻辑大小约 1512MB（磁盘压缩后约 280MB），**5,032 个文档 >50KB** |
 | MongoDB | `learning_event_context` | 100,000 | 学习事件原始上下文，含 470 个 >50KB 大文档 |
-| **合计** | **业务数据总量** | **17,955,283 条** | **远超 100 万条下限要求** |
+| **合计** | **平台数据总量（含对照表）** | **17,955,283 条** | 合成业务子集 6,300,003 条，处于 100万~1000万级；另有 100 万 AUTO_RANDOM 对照行 |
 
 ### 3.2 三类数据倾斜实测验证
 
 - **热点 Key**：`learning_behavior_event` 中 Top5 热点用户贡献 **30.01%** 事件、Top5 热门课程贡献 **37.22%** 事件；OULAD 真实数据 Top10 学习资源占总记录的 **12.01%**（共 6,268 个资源，呈自然长尾）。
 - **单调键**：`event_id` 为 1～1,000,000 显式连续递增，`event_time` 从 `2025-01-01` 起按时间顺序单调铺开至 `2026-10-13`。
-- **大 Value**：TiDB `growth_record.description` 存在约 9~21KB 的长文本记录；MongoDB 两个集合均含 60~180KB 的大文档。
-- **写热点对照实验基础**：按 `id >> 58` 统计主键高位分片桶，普通自增表 `learning_behavior_log` 的 **100% 记录落在分片桶 0**（写热点集中于单一 Region）；而 `AUTO_RANDOM(5)` 对照表 **100 万行均匀打散到 0～31 全部 32 个分片桶**。
+- **大 Value**：TiDB `growth_record.description` 存在约 9~21KB 的长文本记录；MongoDB 生成设计覆盖 60~180KB 文档，实测 `chat_message` 最大 BSON 约 79.8KB、`learning_event_context` 最大约 110.4KB，另有 5,032 / 470 个大于 50KB 的文档。
+- **写热点对照实验基础**：按 `id >> 58` 统计主键高位分片桶，普通自增表 `learning_behavior_log` 的 **100% 记录落在分片桶 0**；`AUTO_RANDOM(5)` 对照表覆盖 0～31 全部 32 个高位桶。该统计只说明主键高位分布变化，不单独证明物理 Region、Leader 或节点负载完全均匀。
 - **7 种事件类型**：`COURSE_STUDY` 31.96%、`VIEW_COURSE` 23.96%、`CHECK_IN` 12.02%、`QUIZ_SUBMIT` 10.04%、`PLAN_COMPLETE` 9.01%、`COMPETITION_VIEW` 7.05%、`FAVORITE` 5.97%。
 
-完整的验证报告、原始导入日志、各表 CSV 抽样和 20 个 Sheet 的 Excel 汇总已归档在仓库 `experiments/` 目录。
+完整的验证报告、原始校验 JSON、各表 CSV 抽样和 20 个 Sheet 的 Excel 汇总已归档在仓库 `experiments/` 目录。
 
 ---
 

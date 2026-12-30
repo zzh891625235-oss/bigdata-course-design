@@ -360,6 +360,7 @@ public class StorageBenchService {
             + " ok=" + stats.get("successCount") + " fail=" + stats.get("failCount") + " qps=" + stats.get("qps")
             + " p50=" + stats.get("p50Ms") + "ms p95=" + stats.get("p95Ms") + "ms p99=" + stats.get("p99Ms") + "ms errorRate=" + stats.get("errorRatePct") + "%");
         res.put("rawLog", joinLogs(rawLogs));
+        res.put("latencySamplesMs", allLat);
         persistRecord(res, params, startTime, endTime, String.valueOf(res.get("rawLog")));
         return res;
     }
@@ -930,8 +931,12 @@ public class StorageBenchService {
 
     void persistRecord(Map<String, Object> res, Map<String, Object> params,
                        String startTime, String endTime, String rawLog) {
+        Object latencySamples = res.remove("latencySamplesMs");
         addHistoryMemory(res);
         try {
+            if (latencySamples != null) {
+                rawLog += "\nLATENCIES_MS=" + objectMapper.writeValueAsString(latencySamples);
+            }
             Map<String, Object> st = (Map<String, Object>) res.get("stats");
             if (st == null) {
                 Map<String, Object> ws = (Map<String, Object>) res.get("writeStats");

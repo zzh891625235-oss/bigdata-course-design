@@ -10,6 +10,7 @@
 #
 # 用法（在虚拟机里，本文件需与 database/ 同级）：
 #   docker compose -f docker-compose-cluster.yml up -d
+#   bash scripts/init-mongo-replica.sh
 #   docker compose -f docker-compose-cluster.yml ps
 #   docker logs -f zhitu-db-init
 #
@@ -204,6 +205,21 @@ services:
     volumes:
       - mongo3-data:/data/db
 
+  minio:
+    profiles: ["object"]
+    image: minio/minio:latest
+    container_name: zhitu-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-zhituadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-}
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+
   # ---------------- 关系库初始化（一次性） ----------------
   db-init:
     image: mysql:8.0
@@ -255,3 +271,4 @@ volumes:
   mongo-data:
   mongo2-data:
   mongo3-data:
+  minio-data:

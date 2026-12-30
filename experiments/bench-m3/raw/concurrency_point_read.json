@@ -4,67 +4,100 @@
   "items": [
     {
       "type": "POINT_READ",
-      "label": "单查询主键点读 · 并发 10",
+      "label": "单查询主键点读（event_id） · 并发 10",
       "stats": {
         "concurrency": 10,
         "elapsedSec": 4.0,
-        "totalOps": 21888,
+        "totalRequests": 9071,
+        "totalOps": 9071,
+        "successCount": 9071,
         "failCount": 0,
+        "errorRatePct": 0.0,
         "successRatePct": 100.0,
         "throughput": "OPS_PER_SEC",
-        "qps": 5470.5,
-        "avgMs": 1.83,
-        "p50Ms": 1.28,
-        "p90Ms": 3.24,
-        "p95Ms": 3.33,
-        "p99Ms": 3.5,
-        "maxMs": 10.08
+        "qps": 2267.24,
+        "avgMs": 4.41,
+        "p50Ms": 4.13,
+        "p90Ms": 6.28,
+        "p95Ms": 7.11,
+        "p99Ms": 9.38,
+        "maxMs": 30.37
       },
       "note": "持续压测窗口 4 秒",
-      "timestamp": "2026-12-28 13:28:52"
+      "timestamp": "2026-12-30 11:40:59",
+      "params": {
+        "workload": "POINT_READ",
+        "concurrency": 10,
+        "durationSec": 4
+      },
+      "startTime": "2026-12-30 11:40:55.877",
+      "endTime": "2026-12-30 11:40:59.880",
+      "rawLog": "[2026-12-30 11:40:55.877] START workload=POINT_READ concurrency=10 durationSec=4\n[2026-12-30 11:40:56.691] sample t=0.81s ops=1800 fail=0 windowQps=4500\n[2026-12-30 11:40:57.099] sample t=1.22s ops=2667 fail=0 windowQps=2167\n[2026-12-30 11:40:57.506] sample t=1.63s ops=3609 fail=0 windowQps=2355\n[2026-12-30 11:40:57.915] sample t=2.03s ops=4545 fail=0 windowQps=2340\n[2026-12-30 11:40:58.315] sample t=2.44s ops=5405 fail=0 windowQps=2150\n[2026-12-30 11:40:58.729] sample t=2.85s ops=6418 fail=0 windowQps=2532\n[2026-12-30 11:40:59.137] sample t=3.26s ops=7281 fail=0 windowQps=2157\n[2026-12-30 11:40:59.542] sample t=3.66s ops=8257 fail=0 windowQps=2440\n[2026-12-30 11:40:59.880] END elapsed=4.0s totalRequests=9071 ok=9071 fail=0 qps=2267.24 p50=4.13ms p95=7.11ms p99=9.38ms errorRate=0.0%\n"
     },
     {
       "type": "POINT_READ",
-      "label": "单查询主键点读 · 并发 50",
+      "label": "单查询主键点读（event_id） · 并发 50",
       "stats": {
         "concurrency": 50,
-        "elapsedSec": 4.0,
-        "totalOps": 54720,
+        "elapsedSec": 4.02,
+        "totalRequests": 11868,
+        "totalOps": 11868,
+        "successCount": 11868,
         "failCount": 0,
+        "errorRatePct": 0.0,
         "successRatePct": 100.0,
         "throughput": "OPS_PER_SEC",
-        "qps": 13664.33,
-        "avgMs": 3.65,
-        "p50Ms": 1.39,
-        "p90Ms": 9.53,
-        "p95Ms": 15.39,
-        "p99Ms": 28.71,
-        "maxMs": 92.79
+        "qps": 2954.18,
+        "avgMs": 16.88,
+        "p50Ms": 7.97,
+        "p90Ms": 41.71,
+        "p95Ms": 60.31,
+        "p99Ms": 103.46,
+        "maxMs": 492.82
       },
       "note": "持续压测窗口 4 秒",
-      "timestamp": "2026-12-28 13:28:56"
+      "timestamp": "2026-12-30 11:41:03",
+      "params": {
+        "workload": "POINT_READ",
+        "concurrency": 50,
+        "durationSec": 4
+      },
+      "startTime": "2026-12-30 11:40:59.926",
+      "endTime": "2026-12-30 11:41:03.946",
+      "rawLog": "[2026-12-30 11:40:59.926] START workload=POINT_READ concurrency=50 durationSec=4\n[2026-12-30 11:41:00.744] sample t=0.82s ops=2328 fail=0 windowQps=5820\n[2026-12-30 11:41:01.148] sample t=1.22s ops=3450 fail=0 windowQps=2805\n[2026-12-30 11:41:01.550] sample t=1.62s ops=4718 fail=0 windowQps=3170\n[2026-12-30 11:41:01.955] sample t=2.03s ops=5984 fail=0 windowQps=3165\n[2026-12-30 11:41:02.361] sample t=2.43s ops=7119 fail=0 windowQps=2837\n[2026-12-30 11:41:02.766] sample t=2.84s ops=8350 fail=0 windowQps=3077\n[2026-12-30 11:41:03.170] sample t=3.24s ops=9459 fail=0 windowQps=2772\n[2026-12-30 11:41:03.574] sample t=3.65s ops=10700 fail=0 windowQps=3102\n[2026-12-30 11:41:03.946] END elapsed=4.02s totalRequests=11868 ok=11868 fail=0 qps=2954.18 p50=7.97ms p95=60.31ms p99=103.46ms errorRate=0.0%\n"
     },
     {
       "type": "POINT_READ",
-      "label": "单查询主键点读 · 并发 100",
+      "label": "单查询主键点读（event_id） · 并发 100",
       "stats": {
         "concurrency": 100,
-        "elapsedSec": 4.01,
-        "totalOps": 54903,
+        "elapsedSec": 4.04,
+        "totalRequests": 12004,
+        "totalOps": 12004,
+        "successCount": 12004,
         "failCount": 0,
+        "errorRatePct": 0.0,
         "successRatePct": 100.0,
         "throughput": "OPS_PER_SEC",
-        "qps": 13694.13,
-        "avgMs": 7.29,
-        "p50Ms": 1.27,
-        "p90Ms": 2.5,
-        "p95Ms": 25.25,
-        "p99Ms": 166.73,
-        "maxMs": 958.73
+        "qps": 2967.7,
+        "avgMs": 33.49,
+        "p50Ms": 7.65,
+        "p90Ms": 105.35,
+        "p95Ms": 158.88,
+        "p99Ms": 285.5,
+        "maxMs": 687.82
       },
       "note": "持续压测窗口 4 秒",
-      "timestamp": "2026-12-28 13:29:00"
+      "timestamp": "2026-12-30 11:41:08",
+      "params": {
+        "workload": "POINT_READ",
+        "concurrency": 100,
+        "durationSec": 4
+      },
+      "startTime": "2026-12-30 11:41:03.978",
+      "endTime": "2026-12-30 11:41:08.034",
+      "rawLog": "[2026-12-30 11:41:03.978] START workload=POINT_READ concurrency=100 durationSec=4\n[2026-12-30 11:41:04.812] sample t=0.82s ops=2435 fail=0 windowQps=6087\n[2026-12-30 11:41:05.216] sample t=1.23s ops=3525 fail=0 windowQps=2725\n[2026-12-30 11:41:05.616] sample t=1.63s ops=4761 fail=0 windowQps=3090\n[2026-12-30 11:41:06.016] sample t=2.03s ops=5992 fail=0 windowQps=3077\n[2026-12-30 11:41:06.426] sample t=2.44s ops=7154 fail=0 windowQps=2905\n[2026-12-30 11:41:06.829] sample t=2.84s ops=8428 fail=0 windowQps=3185\n[2026-12-30 11:41:07.235] sample t=3.25s ops=9555 fail=0 windowQps=2817\n[2026-12-30 11:41:07.637] sample t=3.65s ops=10814 fail=0 windowQps=3147\n[2026-12-30 11:41:08.034] END elapsed=4.04s totalRequests=12004 ok=12004 fail=0 qps=2967.7 p50=7.65ms p95=158.88ms p99=285.5ms errorRate=0.0%\n"
     }
   ],
-  "totalCostMs": 12054
+  "totalCostMs": 12441
 }

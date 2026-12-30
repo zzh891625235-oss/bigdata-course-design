@@ -39,7 +39,7 @@
 
 - Ubuntu（VMware 虚拟机），已安装 Docker 与 `docker compose` 插件，且当前用户在 `docker` 用户组（免 sudo 执行 docker）。
 - 实测环境规格：8 核 CPU、11Gi 内存；独立 80GB 数据盘挂载于 `/data`，Docker `data-root` 配置为 `/data/docker`。
-- 对 Windows 本机放行的端口：`4000`（TiDB SQL）、`27017`（MongoDB）、`2379`（PD API，故障演练与状态观测用）。
+- 对 Windows 本机放行的端口：`4000`（TiDB SQL）、`27017`/`27018`/`27019`（MongoDB 三节点）、`2379`（PD API，故障演练与状态观测用）。
 
 ## 三、集群启动与初始化
 
@@ -63,6 +63,7 @@
 cd ~/大数据存储课程设计/源码
 docker compose -f docker-compose-cluster.yml up -d pd1 pd2 pd3 tikv1 tikv2 tikv3 tidb mongo mongo2 mongo3
 sleep 35
+bash scripts/init-mongo-replica.sh
 docker compose -f docker-compose-cluster.yml ps
 ```
 
@@ -190,7 +191,7 @@ mvn test
 python3 -m py_compile scripts/import-oulad.py scripts/gen-bigdata.py scripts/verify-data.py scripts/bench.py
 ```
 
-> 全量单元测试当前为 **166 个测试用例全部通过**。注意：在运行 `mvn test` 前请先停止 `mvn spring-boot:run`，避免两者争抢 `target/classes`。
+> 全量单元测试当前为 **170 个测试用例全部通过**。注意：在运行 `mvn test` 前请先停止 `mvn spring-boot:run`，避免两者争抢 `target/classes`。
 
 ## 七、五大核心功能与演示入口速查
 
