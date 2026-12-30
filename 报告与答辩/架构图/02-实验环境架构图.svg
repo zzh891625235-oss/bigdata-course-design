@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1280" viewBox="0 0 1920 1280" font-family="Microsoft YaHei, SimHei, sans-serif">
+<rect width="1920" height="1280" fill="#07110d"/>
+<text x="960" y="32" font-size="42" font-weight="700" fill="#eefbf4" text-anchor="middle" dominant-baseline="hanging">智途 AI 平台｜实验环境架构图</text>
+<text x="960" y="89" font-size="22" font-weight="400" fill="#54f5a4" text-anchor="middle" dominant-baseline="hanging">2026-12-29 当前只读核验：Windows 应用层 + VMware Ubuntu + Docker 11 个运行容器</text>
+<rect x="60" y="140" width="1800" height="255" rx="18" fill="#0d1f17" stroke="#64c7ff" stroke-width="2"/>
+<rect x="85" y="158" width="265" height="38" rx="19" fill="#07110d" stroke="#64c7ff" stroke-width="2"/>
+<text x="217.5" y="165" font-size="19" font-weight="700" fill="#64c7ff" text-anchor="middle" dominant-baseline="hanging">Windows 宿主机｜应用层</text>
+<rect x="90" y="220" width="360" height="130" rx="14" fill="#12291e" stroke="#64c7ff" stroke-width="2"/>
+<text x="270.0" y="242" font-size="25" font-weight="700" fill="#64c7ff" text-anchor="middle" dominant-baseline="hanging">浏览器</text>
+<text x="270.0" y="292" font-size="18" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">http://localhost:3000</text>
+<rect x="480" y="220" width="420" height="130" rx="14" fill="#12291e" stroke="#64c7ff" stroke-width="2"/>
+<text x="690.0" y="242" font-size="25" font-weight="700" fill="#64c7ff" text-anchor="middle" dominant-baseline="hanging">Vue 3 / Vite 前端</text>
+<text x="690.0" y="292" font-size="18" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">:3000｜/api 代理｜JWT</text>
+<rect x="930" y="220" width="460" height="130" rx="14" fill="#12291e" stroke="#54f5a4" stroke-width="2"/>
+<text x="1160.0" y="242" font-size="25" font-weight="700" fill="#54f5a4" text-anchor="middle" dominant-baseline="hanging">Spring Boot 后端</text>
+<text x="1160.0" y="292" font-size="18" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">:8080｜JDBC / Mongo / Redis / PD</text>
+<rect x="1420" y="220" width="410" height="130" rx="14" fill="#12291e" stroke="#c5a3ff" stroke-width="2"/>
+<text x="1625.0" y="242" font-size="25" font-weight="700" fill="#c5a3ff" text-anchor="middle" dominant-baseline="hanging">Python 与 Mock AI</text>
+<text x="1625.0" y="292" font-size="18" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">导入、验证、压测｜Mock :8899</text>
+<polyline points="450,285 480,285" fill="none" stroke="#64c7ff" stroke-width="3"/>
+<polygon points="480,285 468.06465669116693,292.31762120502924 468.06465669116693,277.68237879497076" fill="#64c7ff"/>
+<polyline points="900,285 930,285" fill="none" stroke="#54f5a4" stroke-width="3"/>
+<polygon points="930,285 918.0646566911669,292.31762120502924 918.0646566911669,277.68237879497076" fill="#54f5a4"/>
+<text x="1160" y="363" font-size="21" font-weight="400" fill="#ffca75" text-anchor="middle" dominant-baseline="hanging">展示前启动 8080 与 3000；虚拟机数据库可独立持续运行</text>
+<rect x="1480" y="30" width="380" height="82" rx="18" fill="#12291e" stroke="#c5a3ff" stroke-width="2"/>
+<text x="1670" y="45" font-size="23" font-weight="700" fill="#c5a3ff" text-anchor="middle" dominant-baseline="hanging">外部 DeepSeek API</text>
+<text x="1670" y="78" font-size="17" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">HTTPS｜失败可降级</text>
+<polyline points="1480,90 1400,90 1400,220" fill="none" stroke="#c5a3ff" stroke-width="3" stroke-dasharray="12 8"/>
+<polygon points="1400,220 1392.6823787949709,208.06465669116693 1407.3176212050291,208.06465669116693" fill="#c5a3ff"/>
+<polyline points="1160,395 1160,445" fill="none" stroke="#54f5a4" stroke-width="3"/>
+<polygon points="1160,445 1152.6823787949709,433.06465669116693 1167.3176212050291,433.06465669116693" fill="#54f5a4"/>
+<text x="1180" y="407" font-size="19" font-weight="400" fill="#54f5a4" text-anchor="start" dominant-baseline="hanging">跨 NAT 访问</text>
+<rect x="60" y="445" width="1800" height="745" rx="18" fill="#0d1f17" stroke="#54f5a4" stroke-width="2"/>
+<rect x="85" y="463" width="390" height="38" rx="19" fill="#07110d" stroke="#54f5a4" stroke-width="2"/>
+<text x="280.0" y="470" font-size="19" font-weight="700" fill="#54f5a4" text-anchor="middle" dominant-baseline="hanging">VMware Ubuntu VM｜master</text>
+<text x="510" y="472" font-size="22" font-weight="400" fill="#eefbf4" text-anchor="start" dominant-baseline="hanging">NAT：192.168.71.129｜SSH：zzh@192.168.71.129｜Docker 数据盘：/data</text>
+<rect x="90" y="535" width="1050" height="505" rx="18" fill="#12291e" stroke="#64c7ff" stroke-width="2"/>
+<text x="615" y="554" font-size="28" font-weight="700" fill="#64c7ff" text-anchor="middle" dominant-baseline="hanging">TiDB 分布式集群｜7 个容器</text>
+<rect x="125" y="610" width="980" height="68" rx="12" fill="#0d1f17" stroke="#64c7ff" stroke-width="2"/>
+<text x="615" y="625" font-size="22" font-weight="700" fill="#eefbf4" text-anchor="middle" dominant-baseline="hanging">zhitu-tidb ×1｜SQL 入口 192.168.71.129:4000｜当前 Up</text>
+<rect x="125" y="710" width="300" height="230" rx="12" fill="#0d1f17" stroke="#c5a3ff" stroke-width="2"/>
+<text x="275" y="730" font-size="27" font-weight="700" fill="#c5a3ff" text-anchor="middle" dominant-baseline="hanging">PD ×3</text>
+<text x="275" y="782" font-size="20" font-weight="400" fill="#eefbf4" text-anchor="middle" dominant-baseline="hanging">pd1 / pd2 / pd3</text>
+<text x="275" y="824" font-size="18" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">TSO / Region 路由 / 调度</text>
+<text x="275" y="866" font-size="19" font-weight="400" fill="#c5a3ff" text-anchor="middle" dominant-baseline="hanging">pd1 对外 :2379</text>
+<text x="275" y="906" font-size="18" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">内部 Peer :2380</text>
+<rect x="455" y="710" width="650" height="230" rx="12" fill="#0d1f17" stroke="#64c7ff" stroke-width="2"/>
+<text x="780" y="730" font-size="27" font-weight="700" fill="#64c7ff" text-anchor="middle" dominant-baseline="hanging">TiKV ×3｜3/3 Up</text>
+<rect x="480" y="785" width="180" height="112" rx="10" fill="#07110d" stroke="#64c7ff" stroke-width="2"/>
+<text x="570" y="800" font-size="21" font-weight="700" fill="#eefbf4" text-anchor="middle" dominant-baseline="hanging">tikv1</text>
+<text x="570" y="839" font-size="18" font-weight="400" fill="#64c7ff" text-anchor="middle" dominant-baseline="hanging">Leader 21</text>
+<text x="570" y="868" font-size="16" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">内部 :20160</text>
+<rect x="685" y="785" width="180" height="112" rx="10" fill="#07110d" stroke="#64c7ff" stroke-width="2"/>
+<text x="775" y="800" font-size="21" font-weight="700" fill="#eefbf4" text-anchor="middle" dominant-baseline="hanging">tikv2</text>
+<text x="775" y="839" font-size="18" font-weight="400" fill="#64c7ff" text-anchor="middle" dominant-baseline="hanging">Leader 27</text>
+<text x="775" y="868" font-size="16" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">内部 :20160</text>
+<rect x="890" y="785" width="180" height="112" rx="10" fill="#07110d" stroke="#64c7ff" stroke-width="2"/>
+<text x="980" y="800" font-size="21" font-weight="700" fill="#eefbf4" text-anchor="middle" dominant-baseline="hanging">tikv3</text>
+<text x="980" y="839" font-size="18" font-weight="400" fill="#64c7ff" text-anchor="middle" dominant-baseline="hanging">Leader 28</text>
+<text x="980" y="868" font-size="16" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">内部 :20160</text>
+<text x="780" y="914" font-size="18" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">Region 76｜三副本 Raft 多数派 = 2</text>
+<text x="615" y="975" font-size="19" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">应用只连接 TiDB SQL；PD 提供观测；TiKV 负责 Region 持久化与复制</text>
+<rect x="1180" y="535" width="640" height="350" rx="18" fill="#12291e" stroke="#54f5a4" stroke-width="2"/>
+<text x="1500" y="554" font-size="26" font-weight="700" fill="#54f5a4" text-anchor="middle" dominant-baseline="hanging">MongoDB 8.0 副本集 rs0｜3 个容器</text>
+<rect x="1215" y="615" width="570" height="62" rx="10" fill="#0d1f17" stroke="#54f5a4" stroke-width="2"/>
+<text x="1235" y="631" font-size="20" font-weight="700" fill="#eefbf4" text-anchor="start" dominant-baseline="hanging">zhitu-mongo  :27017</text>
+<text x="1690" y="630" font-size="20" font-weight="700" fill="#54f5a4" text-anchor="middle" dominant-baseline="hanging">SECONDARY</text>
+<rect x="1215" y="691" width="570" height="62" rx="10" fill="#0d1f17" stroke="#54f5a4" stroke-width="2"/>
+<text x="1235" y="707" font-size="20" font-weight="700" fill="#eefbf4" text-anchor="start" dominant-baseline="hanging">zhitu-mongo2  :27018</text>
+<text x="1690" y="706" font-size="20" font-weight="700" fill="#54f5a4" text-anchor="middle" dominant-baseline="hanging">SECONDARY</text>
+<rect x="1215" y="767" width="570" height="62" rx="10" fill="#0d1f17" stroke="#ffca75" stroke-width="2"/>
+<text x="1235" y="783" font-size="20" font-weight="700" fill="#eefbf4" text-anchor="start" dominant-baseline="hanging">zhitu-mongo3  :27019</text>
+<text x="1690" y="782" font-size="20" font-weight="700" fill="#ffca75" text-anchor="middle" dominant-baseline="hanging">PRIMARY</text>
+<text x="1500" y="846" font-size="19" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">当前 1 PRIMARY + 2 SECONDARY｜角色随选举变化</text>
+<rect x="1180" y="915" width="640" height="125" rx="18" fill="#12291e" stroke="#ffca75" stroke-width="2"/>
+<text x="1500" y="933" font-size="25" font-weight="700" fill="#ffca75" text-anchor="middle" dominant-baseline="hanging">Redis 7｜zhitu-redis｜当前 Up</text>
+<text x="1500" y="979" font-size="18" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">192.168.71.129:6379｜单节点缓存，无副本与 Sentinel</text>
+<text x="100" y="1070" font-size="19" font-weight="400" fill="#eefbf4" text-anchor="start" dominant-baseline="hanging">业务连接：JDBC :4000｜Mongo :27017/:27018/:27019｜Redis :6379</text>
+<text x="100" y="1110" font-size="19" font-weight="400" fill="#c1d5ca" text-anchor="start" dominant-baseline="hanging">观测与控制：PD HTTP :2379｜SSH → Docker inspect / stop / start / kill（仅受控演练）</text>
+<text x="100" y="1150" font-size="19" font-weight="400" fill="#c1d5ca" text-anchor="start" dominant-baseline="hanging">存储：/dev/sdb 挂载 /data，79G 总量，当前约 58G 可用；所有数据库同处一台 VM</text>
+<text x="960" y="1203" font-size="22" font-weight="700" fill="#ffca75" text-anchor="middle" dominant-baseline="hanging">环境边界：单机多容器只验证容器级故障容错，不代表跨物理机容灾</text>
+<text x="960" y="1240" font-size="21" font-weight="700" fill="#ffca75" text-anchor="middle" dominant-baseline="hanging">TiDB SQL 为单入口，Redis 为单节点；所有数据库均位于同一台 VM</text>
+</svg>

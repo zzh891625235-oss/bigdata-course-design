@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1280" viewBox="0 0 1920 1280" font-family="Microsoft YaHei, SimHei, sans-serif">
+<rect width="1920" height="1280" fill="#07110d"/>
+<text x="960" y="34" font-size="42" font-weight="700" fill="#eefbf4" text-anchor="middle" dominant-baseline="hanging">智途 AI 大学生成长平台｜项目架构图</text>
+<text x="960" y="91" font-size="22" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">Vue 3 + Spring Boot + TiDB + MongoDB + Redis｜业务数据、AI 链路与实验工具协同</text>
+<rect x="70" y="145" width="500" height="112" rx="18" fill="#12291e" stroke="#64c7ff" stroke-width="2"/>
+<text x="320" y="164" font-size="28" font-weight="700" fill="#64c7ff" text-anchor="middle" dominant-baseline="hanging">用户 / 教师浏览器</text>
+<text x="320" y="208" font-size="20" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">页面操作、图表查看、实验结果验收</text>
+<rect x="710" y="145" width="500" height="112" rx="18" fill="#12291e" stroke="#ffca75" stroke-width="2"/>
+<text x="960" y="164" font-size="27" font-weight="700" fill="#ffca75" text-anchor="middle" dominant-baseline="hanging">OULAD 公开 CSV + 合成业务数据</text>
+<text x="960" y="208" font-size="20" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">离线导入与造数，不是在线微服务</text>
+<rect x="1350" y="145" width="500" height="112" rx="18" fill="#12291e" stroke="#c5a3ff" stroke-width="2"/>
+<text x="1600" y="164" font-size="27" font-weight="700" fill="#c5a3ff" text-anchor="middle" dominant-baseline="hanging">DeepSeek / OpenAI 兼容端点</text>
+<text x="1600" y="208" font-size="20" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">外部 HTTPS；不可用则进入离线规则</text>
+<rect x="70" y="310" width="1780" height="120" rx="18" fill="#0d1f17" stroke="#64c7ff" stroke-width="2"/>
+<rect x="95" y="328" width="155" height="38" rx="19" fill="#07110d" stroke="#64c7ff" stroke-width="2"/>
+<text x="172.5" y="335" font-size="19" font-weight="700" fill="#64c7ff" text-anchor="middle" dominant-baseline="hanging">表现层 :3000</text>
+<text x="105" y="382" font-size="27" font-weight="700" fill="#eefbf4" text-anchor="start" dominant-baseline="hanging">Vue 3 + Vite</text>
+<text x="470" y="382" font-size="23" font-weight="400" fill="#c1d5ca" text-anchor="start" dominant-baseline="hanging">Element Plus 卡片界面</text>
+<text x="940" y="382" font-size="23" font-weight="400" fill="#c1d5ca" text-anchor="start" dominant-baseline="hanging">ECharts 数据可视化</text>
+<text x="1370" y="382" font-size="23" font-weight="400" fill="#c1d5ca" text-anchor="start" dominant-baseline="hanging">Axios + JWT + Vue Router</text>
+<rect x="70" y="500" width="1780" height="260" rx="18" fill="#0d1f17" stroke="#54f5a4" stroke-width="2"/>
+<rect x="95" y="518" width="190" height="38" rx="19" fill="#07110d" stroke="#54f5a4" stroke-width="2"/>
+<text x="190.0" y="525" font-size="19" font-weight="700" fill="#54f5a4" text-anchor="middle" dominant-baseline="hanging">应用层 :8080</text>
+<rect x="100" y="580" width="405" height="145" rx="14" fill="#12291e" stroke="#64c7ff" stroke-width="2"/>
+<text x="302" y="598" font-size="25" font-weight="700" fill="#64c7ff" text-anchor="middle" dominant-baseline="hanging">接口与安全</text>
+<text x="302" y="643" font-size="19" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">Controller / REST / NDJSON</text>
+<text x="302" y="678" font-size="19" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">Spring Security / JWT / 角色权限</text>
+<rect x="535" y="580" width="405" height="145" rx="14" fill="#12291e" stroke="#54f5a4" stroke-width="2"/>
+<text x="737" y="598" font-size="25" font-weight="700" fill="#54f5a4" text-anchor="middle" dominant-baseline="hanging">业务与分析</text>
+<text x="737" y="643" font-size="19" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">行为分析 / OULAD OLAP</text>
+<text x="737" y="678" font-size="19" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">成长档案 / 规划 / 简历</text>
+<rect x="970" y="580" width="405" height="145" rx="14" fill="#12291e" stroke="#c5a3ff" stroke-width="2"/>
+<text x="1172" y="598" font-size="25" font-weight="700" fill="#c5a3ff" text-anchor="middle" dominant-baseline="hanging">AI Agent 与 Provider</text>
+<text x="1172" y="643" font-size="19" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">RAG / Function Calling</text>
+<text x="1172" y="678" font-size="19" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">DeepSeekProvider / OFFLINE_RULE</text>
+<rect x="1405" y="580" width="405" height="145" rx="14" fill="#12291e" stroke="#ffca75" stroke-width="2"/>
+<text x="1607" y="598" font-size="25" font-weight="700" fill="#ffca75" text-anchor="middle" dominant-baseline="hanging">实验与运维</text>
+<text x="1607" y="643" font-size="19" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">StorageBench / DistributedLab</text>
+<text x="1607" y="678" font-size="19" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">性能压测 / 故障与降级演练</text>
+<polyline points="320,257 320,310" fill="none" stroke="#64c7ff" stroke-width="3"/>
+<polygon points="320,310 312.68237879497076,298.06465669116693 327.31762120502924,298.06465669116693" fill="#64c7ff"/>
+<text x="338" y="274" font-size="18" font-weight="400" fill="#64c7ff" text-anchor="start" dominant-baseline="hanging">HTTP</text>
+<polyline points="960,430 960,500" fill="none" stroke="#54f5a4" stroke-width="3"/>
+<polygon points="960,500 952.6823787949708,488.06465669116693 967.3176212050292,488.06465669116693" fill="#54f5a4"/>
+<text x="978" y="449" font-size="18" font-weight="400" fill="#54f5a4" text-anchor="start" dominant-baseline="hanging">/api + JWT（Vite 代理）</text>
+<polyline points="1800,257 1800,500" fill="none" stroke="#c5a3ff" stroke-width="3" stroke-dasharray="12 8"/>
+<polygon points="1800,500 1792.6823787949709,488.06465669116693 1807.3176212050291,488.06465669116693" fill="#c5a3ff"/>
+<text x="1620" y="462" font-size="20" font-weight="400" fill="#c5a3ff" text-anchor="start" dominant-baseline="hanging">/chat/completions</text>
+<rect x="70" y="850" width="800" height="260" rx="18" fill="#0d1f17" stroke="#64c7ff" stroke-width="2"/>
+<rect x="95" y="868" width="200" height="38" rx="19" fill="#07110d" stroke="#64c7ff" stroke-width="2"/>
+<text x="195.0" y="875" font-size="19" font-weight="700" fill="#64c7ff" text-anchor="middle" dominant-baseline="hanging">结构化主存储</text>
+<text x="470" y="875" font-size="30" font-weight="700" fill="#64c7ff" text-anchor="middle" dominant-baseline="hanging">TiDB 分布式关系集群</text>
+<text x="110" y="935" font-size="22" font-weight="400" fill="#eefbf4" text-anchor="start" dominant-baseline="hanging">1 TiDB SQL + 3 PD + 3 TiKV｜Region Raft 三副本</text>
+<text x="110" y="978" font-size="20" font-weight="400" fill="#c1d5ca" text-anchor="start" dominant-baseline="hanging">用户、学籍、课程、百万行为事件、OULAD、实验元数据</text>
+<text x="110" y="1020" font-size="20" font-weight="400" fill="#c1d5ca" text-anchor="start" dominant-baseline="hanging">JDBC / MyBatis-Plus / JdbcTemplate｜事务与多表聚合</text>
+<text x="110" y="1062" font-size="20" font-weight="400" fill="#c1d5ca" text-anchor="start" dominant-baseline="hanging">AUTO_RANDOM 分片｜PD 负责 TSO、路由与调度</text>
+<rect x="900" y="850" width="590" height="260" rx="18" fill="#0d1f17" stroke="#54f5a4" stroke-width="2"/>
+<rect x="925" y="868" width="180" height="38" rx="19" fill="#07110d" stroke="#54f5a4" stroke-width="2"/>
+<text x="1015.0" y="875" font-size="19" font-weight="700" fill="#54f5a4" text-anchor="middle" dominant-baseline="hanging">文档与快照</text>
+<text x="1280" y="875" font-size="30" font-weight="700" fill="#54f5a4" text-anchor="middle" dominant-baseline="hanging">MongoDB rs0</text>
+<text x="940" y="935" font-size="22" font-weight="400" fill="#eefbf4" text-anchor="start" dominant-baseline="hanging">三节点副本集｜majority 写入｜驱动自动寻主</text>
+<text x="940" y="978" font-size="21" font-weight="400" fill="#c1d5ca" text-anchor="start" dominant-baseline="hanging">AI 对话、工具轨迹、规划与简历版本</text>
+<text x="940" y="1020" font-size="21" font-weight="400" fill="#c1d5ca" text-anchor="start" dominant-baseline="hanging">行为复杂上下文、成长快照、大文档</text>
+<text x="940" y="1062" font-size="21" font-weight="400" fill="#c1d5ca" text-anchor="start" dominant-baseline="hanging">eventId/userId 关联 TiDB｜生成版本追加</text>
+<rect x="1520" y="850" width="330" height="260" rx="18" fill="#0d1f17" stroke="#ffca75" stroke-width="2"/>
+<rect x="1545" y="868" width="155" height="38" rx="19" fill="#07110d" stroke="#ffca75" stroke-width="2"/>
+<text x="1622.5" y="875" font-size="19" font-weight="700" fill="#ffca75" text-anchor="middle" dominant-baseline="hanging">内存加速</text>
+<text x="1685" y="925" font-size="27" font-weight="700" fill="#ffca75" text-anchor="middle" dominant-baseline="hanging">Redis 7 单节点</text>
+<text x="1685" y="975" font-size="20" font-weight="400" fill="#eefbf4" text-anchor="middle" dominant-baseline="hanging">String / Hash / ZSet</text>
+<text x="1685" y="1017" font-size="19" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">缓存、排行、计数、TTL</text>
+<text x="1685" y="1059" font-size="18" font-weight="400" fill="#c1d5ca" text-anchor="middle" dominant-baseline="hanging">失效可回源 TiDB / MongoDB</text>
+<polyline points="480,760 480,850" fill="none" stroke="#64c7ff" stroke-width="3"/>
+<polygon points="480,850 472.68237879497076,838.0646566911669 487.31762120502924,838.0646566911669" fill="#64c7ff"/>
+<text x="498" y="786" font-size="18" font-weight="400" fill="#64c7ff" text-anchor="start" dominant-baseline="hanging">JDBC :4000</text>
+<polyline points="1195,760 1195,850" fill="none" stroke="#54f5a4" stroke-width="3"/>
+<polygon points="1195,850 1187.6823787949709,838.0646566911669 1202.3176212050291,838.0646566911669" fill="#54f5a4"/>
+<text x="1213" y="786" font-size="18" font-weight="400" fill="#54f5a4" text-anchor="start" dominant-baseline="hanging">Mongo Driver :27017–27019</text>
+<polyline points="1685,760 1685,850" fill="none" stroke="#ffca75" stroke-width="3"/>
+<polygon points="1685,850 1677.6823787949709,838.0646566911669 1692.3176212050291,838.0646566911669" fill="#ffca75"/>
+<text x="1500" y="786" font-size="18" font-weight="400" fill="#ffca75" text-anchor="start" dominant-baseline="hanging">Lettuce :6379</text>
+<rect x="70" y="1150" width="1780" height="82" rx="18" fill="#12291e" stroke="#c5a3ff" stroke-width="2"/>
+<text x="100" y="1167" font-size="24" font-weight="700" fill="#c5a3ff" text-anchor="start" dominant-baseline="hanging">Python 实验工具链</text>
+<text x="390" y="1171" font-size="20" font-weight="400" fill="#eefbf4" text-anchor="start" dominant-baseline="hanging">import-oulad.py  →  gen-bigdata.py  →  verify-data.py  →  bench.py / run-m3-bench.py  →  CSV / JSON / SVG 归档</text>
+<polyline points="710,257 45,257 45,1191 70,1191" fill="none" stroke="#ffca75" stroke-width="3" stroke-dasharray="12 8"/>
+<polygon points="70,1191 58.06465669116692,1198.3176212050291 58.06465669116692,1183.6823787949709" fill="#ffca75"/>
+</svg>
