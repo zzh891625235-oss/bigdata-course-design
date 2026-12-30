@@ -1,66 +1,136 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Microsoft YaHei, SimHei, sans-serif">
-  <rect width="1600" height="1000" fill="#07110d"/>
-  <text x="800" y="70" text-anchor="middle" font-size="42" font-weight="700" fill="#eefbf4">数据库架构与运行环境</text>
-  <text x="800" y="116" text-anchor="middle" font-size="22" fill="#54f5a4">VMware Ubuntu · Docker · 11 个容器</text>
+  <title>异构数据库架构与运行环境：Redis 缓存、MongoDB 副本集 rs0 与 TiDB 分布式集群</title>
+  <rect width="1600" height="1000" fill="#ffffff"/>
 
-  <rect x="50" y="155" width="1500" height="750" rx="24" fill="#0d1f17" stroke="#385c49" stroke-width="2"/>
-  <text x="85" y="202" font-size="21" font-weight="700" fill="#c1d5ca">Ubuntu VM</text>
-  <text x="1515" y="202" text-anchor="end" font-size="20" fill="#c1d5ca">192.168.71.129</text>
+  <text x="800" y="52" text-anchor="middle" font-size="38" font-weight="700" fill="#0f172a">异构数据库架构与运行环境</text>
+  <text x="800" y="94" text-anchor="middle" font-size="19" fill="#64748b">TiDB + MongoDB rs0 + Redis · VMware Ubuntu · Docker 11 个容器</text>
 
-  <rect x="85" y="235" width="875" height="610" rx="22" fill="#10251c" stroke="#64c7ff" stroke-width="3"/>
-  <text x="125" y="290" font-size="32" font-weight="700" fill="#64c7ff">TiDB 分布式集群</text>
-  <text x="920" y="289" text-anchor="end" font-size="21" fill="#eefbf4">7 容器 · 结构化数据</text>
+  <rect x="50" y="132" width="1500" height="766" rx="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="82" y="176" font-size="22" font-weight="700" fill="#334155">VMware Ubuntu 虚拟机</text>
+  <text x="1518" y="176" text-anchor="end" font-size="19" fill="#64748b">192.168.71.129 · Docker · 11 个容器</text>
+  <line x1="80" y1="194" x2="1520" y2="194" stroke="#e2e8f0" stroke-width="1.5"/>
 
-  <rect x="285" y="330" width="475" height="88" rx="16" fill="#07110d" stroke="#64c7ff" stroke-width="2"/>
-  <text x="522" y="369" text-anchor="middle" font-size="26" font-weight="700" fill="#eefbf4">TiDB SQL ×1</text>
-  <text x="522" y="400" text-anchor="middle" font-size="19" fill="#64c7ff">SQL 入口 :4000</text>
+  <!-- Redis：左上缓存层 -->
+  <rect x="90" y="220" width="430" height="146" rx="18" fill="#fff7ed" stroke="#f59e0b" stroke-width="3"/>
+  <text x="116" y="258" font-size="30" font-weight="700" fill="#b45309">Redis 7</text>
+  <text x="496" y="256" text-anchor="end" font-size="17" font-weight="700" fill="#92400e">单节点缓存</text>
+  <text x="116" y="292" font-size="20" fill="#0f172a">内存缓存 · 端口 :6379</text>
+  <text x="116" y="325" font-size="18" fill="#7c2d12">String / Hash / ZSet · TTL</text>
+  <text x="116" y="351" font-size="16" fill="#92400e">排行榜 · 热点计数 · 缓存失效回源</text>
 
-  <path d="M522 418 V456 M267 456 H777 M267 456 V496 M777 456 V496" fill="none" stroke="#64c7ff" stroke-width="3"/>
-  <polygon points="267,496 259,481 275,481" fill="#64c7ff"/>
-  <polygon points="777,496 769,481 785,481" fill="#64c7ff"/>
+  <!-- MongoDB 副本集：左下三节点 -->
+  <rect x="90" y="500" width="430" height="335" rx="20" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+  <text x="114" y="542" font-size="25" font-weight="700" fill="#047857">MongoDB 副本集 rs0</text>
+  <text x="496" y="540" text-anchor="end" font-size="16" font-weight="700" fill="#065f46">3 容器</text>
+  <text x="114" y="572" font-size="17" fill="#065f46">文档与快照 · 27017 / 27018 / 27019</text>
 
-  <rect x="125" y="496" width="285" height="210" rx="18" fill="#0b1a14" stroke="#c5a3ff" stroke-width="2"/>
-  <text x="267" y="552" text-anchor="middle" font-size="29" font-weight="700" fill="#c5a3ff">PD ×3</text>
-  <text x="267" y="606" text-anchor="middle" font-size="21" fill="#eefbf4">TSO</text>
-  <text x="267" y="650" text-anchor="middle" font-size="21" fill="#eefbf4">路由 · 调度</text>
+  <!-- MongoDB 节点 1：Primary -->
+  <path d="M112 606 v100 a56 13 0 0 0 112 0 v-100" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <ellipse cx="168" cy="606" rx="56" ry="13" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <text x="168" y="642" text-anchor="middle" font-size="18" font-weight="700" fill="#065f46">主节点</text>
+  <text x="168" y="668" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">Primary</text>
+  <text x="168" y="693" text-anchor="middle" font-size="14" fill="#475569">:27017</text>
 
-  <rect x="445" y="496" width="475" height="265" rx="18" fill="#0b1a14" stroke="#64c7ff" stroke-width="2"/>
-  <text x="682" y="548" text-anchor="middle" font-size="29" font-weight="700" fill="#64c7ff">TiKV ×3</text>
-  <rect x="475" y="580" width="120" height="60" rx="12" fill="#12291e" stroke="#64c7ff"/>
-  <rect x="622" y="580" width="120" height="60" rx="12" fill="#12291e" stroke="#64c7ff"/>
-  <rect x="769" y="580" width="120" height="60" rx="12" fill="#12291e" stroke="#64c7ff"/>
-  <text x="535" y="619" text-anchor="middle" font-size="20" fill="#eefbf4">TiKV 1</text>
-  <text x="682" y="619" text-anchor="middle" font-size="20" fill="#eefbf4">TiKV 2</text>
-  <text x="829" y="619" text-anchor="middle" font-size="20" fill="#eefbf4">TiKV 3</text>
-  <text x="682" y="693" text-anchor="middle" font-size="23" fill="#54f5a4">Region · Raft 三副本</text>
-  <text x="682" y="732" text-anchor="middle" font-size="19" fill="#c1d5ca">多数派写入</text>
+  <!-- MongoDB 节点 2：Secondary -->
+  <path d="M254 606 v100 a56 13 0 0 0 112 0 v-100" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <ellipse cx="310" cy="606" rx="56" ry="13" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <text x="310" y="642" text-anchor="middle" font-size="18" font-weight="700" fill="#065f46">从节点</text>
+  <text x="310" y="668" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">Secondary</text>
+  <text x="310" y="693" text-anchor="middle" font-size="14" fill="#475569">:27018</text>
 
-  <text x="267" y="805" text-anchor="middle" font-size="18" fill="#c1d5ca">:2379</text>
+  <!-- MongoDB 节点 3：Secondary -->
+  <path d="M396 606 v100 a56 13 0 0 0 112 0 v-100" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <ellipse cx="452" cy="606" rx="56" ry="13" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <text x="452" y="642" text-anchor="middle" font-size="18" font-weight="700" fill="#065f46">从节点</text>
+  <text x="452" y="668" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">Secondary</text>
+  <text x="452" y="693" text-anchor="middle" font-size="14" fill="#475569">:27019</text>
 
-  <rect x="995" y="235" width="520" height="390" rx="22" fill="#10251c" stroke="#54f5a4" stroke-width="3"/>
-  <text x="1035" y="290" font-size="30" font-weight="700" fill="#54f5a4">MongoDB 副本集</text>
-  <text x="1475" y="289" text-anchor="end" font-size="20" fill="#eefbf4">3 容器</text>
-  <text x="1255" y="335" text-anchor="middle" font-size="20" fill="#c1d5ca">rs0 · 文档与快照</text>
+  <!-- 副本集节点间复制箭头 -->
+  <line x1="228" y1="652" x2="250" y2="652" stroke="#10b981" stroke-width="1.8"/>
+  <polygon points="224,652 231,648 231,656" fill="#10b981"/>
+  <polygon points="254,652 247,648 247,656" fill="#10b981"/>
+  <line x1="370" y1="652" x2="392" y2="652" stroke="#10b981" stroke-width="1.8"/>
+  <polygon points="366,652 373,648 373,656" fill="#10b981"/>
+  <polygon points="396,652 389,648 389,656" fill="#10b981"/>
 
-  <rect x="1040" y="375" width="130" height="72" rx="14" fill="#07110d" stroke="#54f5a4"/>
-  <rect x="1190" y="375" width="130" height="72" rx="14" fill="#07110d" stroke="#54f5a4"/>
-  <rect x="1340" y="375" width="130" height="72" rx="14" fill="#07110d" stroke="#54f5a4"/>
-  <text x="1105" y="407" text-anchor="middle" font-size="18" fill="#eefbf4">Mongo 1</text>
-  <text x="1255" y="407" text-anchor="middle" font-size="18" fill="#eefbf4">Mongo 2</text>
-  <text x="1405" y="407" text-anchor="middle" font-size="18" fill="#eefbf4">Mongo 3</text>
-  <text x="1105" y="433" text-anchor="middle" font-size="16" fill="#c1d5ca">:27017</text>
-  <text x="1255" y="433" text-anchor="middle" font-size="16" fill="#c1d5ca">:27018</text>
-  <text x="1405" y="433" text-anchor="middle" font-size="16" fill="#c1d5ca">:27019</text>
+  <rect x="112" y="730" width="386" height="34" rx="17" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="305" y="753" text-anchor="middle" font-size="17" font-weight="700" fill="#065f46">故障自动选主 · 角色可切换</text>
+  <text x="305" y="790" text-anchor="middle" font-size="16" fill="#047857">三节点 oplog 复制 · majority 写入</text>
+  <text x="305" y="815" text-anchor="middle" font-size="15" fill="#475569">单节点故障自动切换 · 多数派可写</text>
 
-  <text x="1255" y="510" text-anchor="middle" font-size="24" font-weight="700" fill="#eefbf4">1 Primary + 2 Secondary</text>
-  <text x="1255" y="560" text-anchor="middle" font-size="21" fill="#54f5a4">majority 写入 · 自动选举</text>
+  <!-- TiDB 分布式集群：右侧大框 -->
+  <rect x="620" y="220" width="880" height="615" rx="24" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="655" y="262" font-size="29" font-weight="700" fill="#1d4ed8">TiDB 分布式集群</text>
+  <text x="1465" y="260" text-anchor="end" font-size="19" font-weight="700" fill="#1d4ed8">HA · 7 容器</text>
+  <text x="655" y="295" font-size="18" fill="#475569">SQL 计算 · TSO 调度 · Raft 三副本存储</text>
 
-  <rect x="995" y="660" width="520" height="185" rx="22" fill="#10251c" stroke="#ffca75" stroke-width="3"/>
-  <text x="1035" y="713" font-size="30" font-weight="700" fill="#ffca75">Redis 7</text>
-  <text x="1475" y="712" text-anchor="end" font-size="20" fill="#eefbf4">单节点 · :6379</text>
-  <text x="1255" y="770" text-anchor="middle" font-size="24" fill="#eefbf4">缓存 · TTL · 排行榜</text>
-  <text x="1255" y="813" text-anchor="middle" font-size="19" fill="#c1d5ca">失效回源主存储</text>
+  <!-- TiDB SQL 层 -->
+  <rect x="700" y="325" width="720" height="84" rx="14" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="1060" y="360" text-anchor="middle" font-size="23" font-weight="700" fill="#1e3a8a">TiDB Server（SQL 层）×1</text>
+  <text x="1060" y="389" text-anchor="middle" font-size="17" fill="#475569">无状态计算 · MySQL 协议 :4000 · JDBC / MyBatis</text>
 
-  <rect x="50" y="930" width="1500" height="1" fill="#385c49"/>
-  <text x="800" y="970" text-anchor="middle" font-size="20" fill="#ffca75">同一虚拟机 · 容器级故障容错</text>
+  <!-- SQL 层到 PD 与 TiKV -->
+  <line x1="1060" y1="409" x2="1060" y2="430" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="805" y1="430" x2="1222" y2="430" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="805" y1="430" x2="805" y2="473" stroke="#2563eb" stroke-width="2.5"/>
+  <polygon points="805,480 797,466 813,466" fill="#2563eb"/>
+  <line x1="1222" y1="430" x2="1222" y2="473" stroke="#2563eb" stroke-width="2.5"/>
+  <polygon points="1222,480 1214,466 1230,466" fill="#2563eb"/>
+
+  <!-- PD 集群 -->
+  <rect x="655" y="480" width="300" height="305" rx="16" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="805" y="512" text-anchor="middle" font-size="24" font-weight="700" fill="#6d28d9">PD ×3</text>
+  <text x="805" y="538" text-anchor="middle" font-size="16" fill="#5b21b6">TSO · 路由 · 调度</text>
+
+  <rect x="675" y="552" width="260" height="32" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="805" y="574" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">PD 1</text>
+  <rect x="675" y="586" width="260" height="32" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="805" y="608" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">PD 2</text>
+  <rect x="675" y="620" width="260" height="32" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="805" y="642" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">PD 3</text>
+
+  <text x="805" y="682" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">Raft 多数派</text>
+  <text x="805" y="711" text-anchor="middle" font-size="15" fill="#475569">均衡调度 · 元数据管理</text>
+  <text x="805" y="740" text-anchor="middle" font-size="15" fill="#475569">宿主机端口 :2379</text>
+
+  <!-- TiKV 集群 -->
+  <rect x="980" y="480" width="485" height="305" rx="16" fill="#ffffff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="1222" y="512" text-anchor="middle" font-size="24" font-weight="700" fill="#0369a1">TiKV ×3</text>
+  <text x="1222" y="538" text-anchor="middle" font-size="16" fill="#075985">Region · Raft 三副本 · 多数派写入</text>
+
+  <path d="M1018 570 v100 a60 13 0 0 0 120 0 v-100" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="2"/>
+  <ellipse cx="1078" cy="570" rx="60" ry="13" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="1078" y="604" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">TiKV 1</text>
+  <text x="1078" y="629" text-anchor="middle" font-size="14" fill="#334155">RocksDB</text>
+  <text x="1078" y="652" text-anchor="middle" font-size="13" fill="#334155">Raft 副本</text>
+  <text x="1078" y="674" text-anchor="middle" font-size="12" fill="#64748b">zhitu-tikv1</text>
+
+  <path d="M1158 570 v100 a60 13 0 0 0 120 0 v-100" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="2"/>
+  <ellipse cx="1218" cy="570" rx="60" ry="13" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="1218" y="604" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">TiKV 2</text>
+  <text x="1218" y="629" text-anchor="middle" font-size="14" fill="#334155">RocksDB</text>
+  <text x="1218" y="652" text-anchor="middle" font-size="13" fill="#334155">Raft 副本</text>
+  <text x="1218" y="674" text-anchor="middle" font-size="12" fill="#64748b">zhitu-tikv2</text>
+
+  <path d="M1298 570 v100 a60 13 0 0 0 120 0 v-100" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="2"/>
+  <ellipse cx="1358" cy="570" rx="60" ry="13" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="1358" y="604" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">TiKV 3</text>
+  <text x="1358" y="629" text-anchor="middle" font-size="14" fill="#334155">RocksDB</text>
+  <text x="1358" y="652" text-anchor="middle" font-size="13" fill="#334155">Raft 副本</text>
+  <text x="1358" y="674" text-anchor="middle" font-size="12" fill="#64748b">zhitu-tikv3</text>
+
+  <text x="1222" y="716" text-anchor="middle" font-size="15" fill="#075985">Region 自动分裂 · 三副本分布</text>
+  <text x="1222" y="743" text-anchor="middle" font-size="15" fill="#475569">单节点故障不丢数据（多数派提交）</text>
+
+  <text x="1060" y="820" text-anchor="middle" font-size="17" font-weight="700" fill="#1e40af">分层解耦 · 无中心节点 · 自动故障恢复</text>
+
+  <!-- Redis 到主存储的回源关系 -->
+  <line x1="305" y1="366" x2="305" y2="418" stroke="#d97706" stroke-width="2.5"/>
+  <line x1="305" y1="418" x2="611" y2="418" stroke="#d97706" stroke-width="2.5"/>
+  <polygon points="620,418 606,410 606,426" fill="#d97706"/>
+  <line x1="305" y1="418" x2="305" y2="491" stroke="#d97706" stroke-width="2.5"/>
+  <polygon points="305,500 297,486 313,486" fill="#d97706"/>
+  <text x="462" y="408" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">未命中回源（按业务键）</text>
+
+  <text x="800" y="878" text-anchor="middle" font-size="17" fill="#475569">容器分布：TiDB 1 + PD 3 + TiKV 3 + MongoDB 3 + Redis 1 = 11</text>
 </svg>
