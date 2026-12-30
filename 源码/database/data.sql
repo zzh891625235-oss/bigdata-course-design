@@ -907,16 +907,19 @@ ON DUPLICATE KEY UPDATE
 -- 说明：四年规划与简历属于 AI 产物，已迁到 MongoDB（集合 ai_plan / resume），
 --       由后端启动时的 DemoArtifactSeeder 写入，本文件不再包含这两段。
 
--- 每日学习计划（今天起 7 天）
-DELETE FROM study_plan WHERE user_id = @demo_uid AND plan_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 6 DAY);
+-- 每日学习计划（过去 3 天已完成 + 今天起 7 天待完成）
+DELETE FROM study_plan WHERE user_id = @demo_uid;
 INSERT INTO study_plan (user_id, course_id, plan_date, content, is_completed) VALUES
-(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = '数据结构' LIMIT 1), CURDATE(), '复习线性表：手写单链表反转与环检测，完成 3 道 LeetCode', 0),
-(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = '算法设计与分析' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 1 DAY), '动态规划入门：01 背包与最长递增子序列，完成 4 道题', 0),
-(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = 'Spring Boot框架' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 2 DAY), '为课程项目补上统一异常处理与参数校验', 0),
-(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = '数据结构' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 3 DAY), '二叉树专题：前中后序非递归遍历 + 层序遍历', 0),
-(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = '数据库原理' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 4 DAY), '索引原理与执行计划分析，优化 3 条慢查询', 0),
-(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = '计算机网络' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 5 DAY), 'TCP 三次握手四次挥手 + HTTP 缓存机制整理成笔记', 0),
-(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = 'Web前端开发' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 6 DAY), '给项目做移动端适配，完成响应式布局改造', 0);
+(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = '数据结构' LIMIT 1), DATE_SUB(CURDATE(), INTERVAL 3 DAY), '复习线性表：手写单链表反转与环检测，完成 3 道 LeetCode', 1),
+(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = '算法设计与分析' LIMIT 1), DATE_SUB(CURDATE(), INTERVAL 2 DAY), '动态规划入门：01 背包与最长递增子序列，完成 4 道题', 1),
+(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = 'Spring Boot框架' LIMIT 1), DATE_SUB(CURDATE(), INTERVAL 1 DAY), '为课程项目补上统一异常处理与参数校验', 1),
+(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = '数据结构' LIMIT 1), CURDATE(), '二叉树专题：前中后序非递归遍历 + 层序遍历', 0),
+(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = '数据库原理' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 1 DAY), '索引原理与执行计划分析，优化 3 条慢查询', 0),
+(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = '计算机网络' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 2 DAY), 'TCP 三次握手四次挥手 + HTTP 缓存机制整理成笔记', 0),
+(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = 'Web前端开发' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 3 DAY), '给项目做移动端适配，完成响应式布局改造', 0),
+(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = '数据结构' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 4 DAY), '完成《数据结构》配套习题 10 道并整理错题', 0),
+(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = '算法设计与分析' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 5 DAY), '完成《算法设计与分析》第 3 章学习并整理笔记', 0),
+(@demo_uid, (SELECT id FROM course WHERE major_id = 1 AND name = '数据库原理' LIMIT 1), DATE_ADD(CURDATE(), INTERVAL 6 DAY), '复盘《数据库原理》第 2 章错题 5 道', 0);
 
 -- 学习记录（课程进度）
 INSERT INTO learning_record (user_id, course_id, progress, study_minutes, status) VALUES

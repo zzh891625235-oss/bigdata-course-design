@@ -39,6 +39,9 @@
       与 --reset-mongo（drop chat_message 与 learning_event_context）。
     * learning_behavior_event 显式写入 event_id（从 max(event_id)+1 往后递增），
       这样 MongoDB learning_event_context 的 eventId 与 TiDB 行一一对应。
+    * --reset / --reset-events 会清空演示账号（13800000000）的 study_plan /
+      growth_record / learning_behavior_event，脚本生成结束后会自动为演示账号补齐真实数据；
+      只需修复演示账号时可执行 python scripts/gen-bigdata.py --demo-only。
 """
 import argparse
 import json
@@ -54,6 +57,7 @@ import pymysql
 # 与 data.sql 中演示账号一致的 BCrypt 哈希（明文 123456）
 BCRYPT_123456 = "$2a$10$Cdp6ZQ1X9bqElozp94P3j.iTnR6Wpp/fVEhfjtyjd/CeeiWnHGBGG"
 PHONE_RE = re.compile(r"^137\d{8}$")
+DEMO_PHONE = "13800000000"
 
 GRADES = ["2022", "2023", "2024", "2025"]
 SCHOOLS = ["智途大学", "黄河理工学院", "中原科技大学", "华中信息学院"]
@@ -171,6 +175,8 @@ def parse_args():
     p.add_argument("--skip-chats", action="store_true", help="跳过 MongoDB chat_message 部分")
     p.add_argument("--skip-event-contexts", action="store_true",
                    help="跳过 MongoDB learning_event_context 部分")
+    p.add_argument("--demo-only", action="store_true",
+                   help="仅补齐演示账号（手机号 13800000000）的 study_plan / growth_record / 近30天行为事件")
     return p.parse_args()
 
 
@@ -453,6 +459,114 @@ def gen_behavior_events(conn, cur, n, user_ids, course_ids, batch, rng):
     return start_id, n
 
 
+def ensure_demo_seed(conn, cur, rng, course_ids):
+    """为演示账号（手机号 13800000000）保障真实业务数据。
+
+    --reset / --reset-events 会清空 study_plan / growth_record / learning_behavior_event，
+    而合成用户的热点集合不包含演示账号；若不单独补齐，前端「学生成长档案」跨库汇总会全部为 0。
+    仅在该用户对应表为空时写入，可安全重复执行。
+    """
+    cur.execute("SELECT id FROM `user` WHERE phone=%s LIMIT 1", (DEMO_PHONE,))
+    row = cur.fetchone()
+    if not row:
+        log("未找到演示账号 %s，跳过演示数据保障" % DEMO_PHONE)
+        return
+    uid = int(row[0])
+
+    cur.execute("SELECT id, name FROM course ORDER BY id LIMIT 5000")
+    course_rows = [(int(r[0]), str(r[1])) for r in cur.fetchall()]
+    if not course_rows:
+        course_rows = [(cid, cname) for cid, cname in zip(course_ids or [], COURSE_NAMES)] or [(None, c) for c in COURSE_NAMES]
+
+    today = date.today()
+
+    cur.execute("SELECT COUNT(*) FROM study_plan WHERE user_id=%s", (uid,))
+    if int(cur.fetchone()[0] or 0) == 0:
+        rows = []
+        past_contents = [
+            "复习线性表：手写单链表反转与环检测，完成 3 道 LeetCode",
+            "动态规划入门：01 背包与最长递增子序列，完成 4 道题",
+            "为课程项目补上统一异常处理与参数校验",
+        ]
+        for offset, content in zip((3, 2, 1), past_contents):
+            cid, _ = rng.choice(course_rows)
+            rows.append((uid, cid, (today - timedelta(days=offset)).isoformat(), content[:500], 1))
+        future_contents = [
+            "二叉树专题：前中后序非递归遍历 + 层序遍历",
+            "索引原理与执行计划分析，优化 3 条慢查询",
+            "TCP 三次握手四次挥手 + HTTP 缓存机制整理成笔记",
+            "给项目做移动端适配，完成响应式布局改造",
+        ]
+        for offset in range(7):
+            cid, cname = rng.choice(course_rows)
+            if offset < len(future_contents):
+                content = future_contents[offset]
+            else:
+                content = rng.choice(PLAN_TEMPLATES).format(
+                    c=cname, n=rng.randint(1, 12), m=rng.randint(5, 40))
+            rows.append((uid, cid, (today + timedelta(days=offset)).isoformat(), content[:500], 0))
+        cur.executemany(
+            "INSERT INTO study_plan (user_id, course_id, plan_date, content, is_completed) "
+            "VALUES (%s,%s,%s,%s,%s)", rows)
+        log("演示账号 study_plan 已补齐 %d 条（3 条已完成 + 7 条待完成）" % len(rows))
+
+    cur.execute("SELECT COUNT(*) FROM growth_record WHERE user_id=%s", (uid,))
+    if int(cur.fetchone()[0] or 0) == 0:
+        records = [
+            ("PROJECT", "校园二手交易平台",
+             "基于 Spring Boot + Vue 3 的前后端分离项目，实现商品发布、搜索、订单与即时通讯，独立完成数据库设计与后端接口开发",
+             today - timedelta(days=120)),
+            ("PROJECT", "个人博客系统",
+             "使用 Vue 3 + Vite 搭建，支持 Markdown 渲染与标签检索，已部署至云服务器",
+             today - timedelta(days=60)),
+            ("COMPETITION", "蓝桥杯省赛三等奖",
+             "Java 组个人赛，负责全部算法题训练与参赛",
+             today - timedelta(days=200)),
+            ("CERTIFICATE", "大学英语四级（CET-4）", "总分 538",
+             today - timedelta(days=300)),
+            ("HONOR", "校级一等奖学金", "2024-2025 学年，专业排名前 10%",
+             today - timedelta(days=150)),
+            ("INTERNSHIP", "某科技公司后端开发实习生",
+             "参与订单服务接口开发与单元测试编写，熟悉 Git 协作与 Code Review 流程",
+             today - timedelta(days=30)),
+        ]
+        cur.executemany(
+            "INSERT INTO growth_record (user_id, record_type, title, description, record_date) "
+            "VALUES (%s,%s,%s,%s,%s)",
+            [(uid, rt, t, d, dt.isoformat()) for rt, t, d, dt in records])
+        log("演示账号 growth_record 已补齐 %d 条" % len(records))
+
+    cur.execute("SELECT COUNT(*) FROM learning_behavior_event WHERE user_id=%s", (uid,))
+    if int(cur.fetchone()[0] or 0) == 0:
+        cur.execute("SELECT NOW()")
+        db_now = cur.fetchone()[0] or datetime.now()
+        cur.execute("SELECT COALESCE(MAX(event_id), 0) FROM learning_behavior_event")
+        next_id = int(cur.fetchone()[0] or 0) + 1
+        n = 150
+        span = 29 * 24 * 3600
+        step = span / float(n - 1)
+        rows = []
+        for i in range(n):
+            etype = rng.choices(EVENT_TYPE_NAMES, weights=EVENT_TYPE_WEIGHTS, k=1)[0]
+            cid, _ = rng.choice(course_rows)
+            if etype == "COMPETITION_VIEW":
+                cid = None
+            device = rng.choices(DEVICE_TYPES, weights=DEVICE_WEIGHTS, k=1)[0]
+            etime = db_now - timedelta(seconds=span - int(i * step))
+            duration = _event_duration(etype, rng)
+            extra = json.dumps(_event_extra(etype, device, rng), ensure_ascii=False, separators=(",", ":"))
+            rows.append((next_id + i, uid, cid, etype, etime.strftime("%Y-%m-%d %H:%M:%S"),
+                         duration, device, extra))
+        ph = ",".join(["(%s,%s,%s,%s,%s,%s,%s,%s)"] * len(rows))
+        cur.execute(
+            "INSERT INTO learning_behavior_event "
+            "(event_id, user_id, course_id, event_type, event_time, duration, device_type, extra_data) "
+            "VALUES " + ph, [v for r in rows for v in r])
+        log("演示账号 learning_behavior_event 已补齐 %d 条（近 30 天）" % len(rows))
+
+    conn.commit()
+
+
 # ---------------------------- MongoDB 合成 ----------------------------
 
 def gen_chats(args, user_ids, rng, major_names):
@@ -666,6 +780,13 @@ def main():
                 cur.execute("TRUNCATE TABLE learning_behavior_event")
                 conn.commit()
 
+            if args.demo_only:
+                cur.execute("SELECT id FROM course LIMIT 5000")
+                course_ids = [r[0] for r in cur.fetchall()]
+                ensure_demo_seed(conn, cur, rng, course_ids)
+                log("演示账号数据补齐完成")
+                return 0
+
             cur.execute("SELECT id, name FROM major")
             major_rows = cur.fetchall()
             major_ids = [r[0] for r in major_rows]
@@ -685,6 +806,7 @@ def main():
             gen_notifications(conn, cur, args.notifications, user_ids, args.batch, rng)
             gen_growth(conn, cur, args.growth, user_ids, args.batch, rng, args.big_ratio)
             event_range = gen_behavior_events(conn, cur, args.events, user_ids, course_ids, args.batch, rng)
+            ensure_demo_seed(conn, cur, rng, course_ids)
 
         gen_chats(args, user_ids, rng, major_names)
         gen_event_contexts(args, conn, event_range, rng)
