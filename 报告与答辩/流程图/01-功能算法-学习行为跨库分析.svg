@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1230" viewBox="0 0 1200 1230" font-family="Microsoft YaHei, SimHei, sans-serif">
+<rect width="1200" height="1230" fill="#ffffff"/>
+<rect x="360.0" y="40" width="220" height="56" rx="28.0" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="470" y="68.0" font-size="23" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">开始</text>
+<polygon points="230.0,150 740.0,150 710.0,234 200.0,234" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="470" y="176.38" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">分析筛选条件输入</text>
+<text x="470" y="207.62" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">userId / 课程 / 时间范围 / 行为类型</text>
+<rect x="210.0" y="288" width="520" height="74" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="470" y="309.38" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">参数合法性校验</text>
+<text x="470" y="340.62" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">ID 为正整数、日期 yyyy-MM-dd、类型白名单</text>
+<rect x="200.0" y="416" width="540" height="74" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="470" y="437.38" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">构造 Redis 缓存 Key</text>
+<text x="470" y="468.62" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">zhitu:stats:behavior_overview:v2:{scope}</text>
+<polygon points="470,544 625.0,609.0 470,674 315.0,609.0" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="470" y="593.38" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">Redis 缓存</text>
+<text x="470" y="624.62" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">是否命中？</text>
+<rect x="200.0" y="728" width="540" height="100" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="470" y="746.76" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">TiDB 多维聚合（8 项指标）</text>
+<text x="470" y="778.0" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">总体指标 / DAU / 事件类型 / Top10 课程</text>
+<text x="470" y="809.24" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">月度趋势 / 设备分布 / 用户排行 / 热点倾斜</text>
+<rect x="210.0" y="882" width="520" height="74" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="470" y="903.38" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">聚合结果回写 Redis</text>
+<text x="470" y="934.62" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">TTL = 300 秒</text>
+<rect x="780.0" y="764" width="300" height="80" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="930" y="788.38" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">读取 Redis 缓存结果</text>
+<text x="930" y="819.62" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">cacheHit = true</text>
+<polygon points="230.0,1010 740.0,1010 710.0,1090 200.0,1090" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="470" y="1034.38" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">输出行为概览结果（JSON）</text>
+<text x="470" y="1065.6200000000001" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">含 cacheHit / cacheSource / 各维度指标</text>
+<rect x="360.0" y="1138" width="220" height="56" rx="28.0" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="470" y="1166.0" font-size="23" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">结束</text>
+<polyline points="470,96 470,150" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="470,150 464.54,137.0 475.46,137.0" fill="#1e1e1e"/>
+<polyline points="470,234 470,288" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="470,288 464.54,275.0 475.46,275.0" fill="#1e1e1e"/>
+<polyline points="470,362 470,416" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="470,416 464.54,403.0 475.46,403.0" fill="#1e1e1e"/>
+<polyline points="470,490 470,544" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="470,544 464.54,531.0 475.46,531.0" fill="#1e1e1e"/>
+<polyline points="470,674 470,728" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="470,728 464.54,715.0 475.46,715.0" fill="#1e1e1e"/>
+<text x="488" y="697.0" font-size="21" fill="#111111" text-anchor="start" dominant-baseline="central">否</text>
+<polyline points="470,828 470,882" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="470,882 464.54,869.0 475.46,869.0" fill="#1e1e1e"/>
+<polyline points="625.0,609.0 930,609.0 930,764" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="930,764 924.54,751.0 935.46,751.0" fill="#1e1e1e"/>
+<text x="651.0" y="583.0" font-size="21" fill="#111111" text-anchor="start" dominant-baseline="central">是</text>
+<polyline points="470,956 470,970" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="930,844 930,970 470,970" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="470,970 470,1010" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="470,1010 464.54,997.0 475.46,997.0" fill="#1e1e1e"/>
+<polyline points="470,1090 470,1138" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="470,1138 464.54,1125.0 475.46,1125.0" fill="#1e1e1e"/>
+</svg>

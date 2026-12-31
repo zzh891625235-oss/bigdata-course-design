@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1720" viewBox="0 0 1200 1720" font-family="Microsoft YaHei, SimHei, sans-serif">
+<rect width="1200" height="1720" fill="#ffffff"/>
+<rect x="410.0" y="40" width="220" height="56" rx="28.0" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="520" y="68.0" font-size="23" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">开始</text>
+<polygon points="260.0,150 810.0,150 780.0,244 230.0,244" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="520" y="183.51" font-size="19" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">生成请求输入：userId、planType</text>
+<text x="520" y="210.48999999999998" font-size="19" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">FOUR_YEAR / WEEK / MONTH / WEAK / COMPETITION</text>
+<rect x="260.0" y="290" width="520" height="74" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="520" y="311.38" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">读取 TiDB 学生档案</text>
+<text x="520" y="342.62" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">student_profile / user / major</text>
+<rect x="260.0" y="420" width="520" height="74" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="520" y="441.38" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">读取 MongoDB 历史上下文</text>
+<text x="520" y="472.62" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">历史规划、近期对话、执行反馈</text>
+<rect x="240.0" y="550" width="560" height="94" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="520" y="565.76" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">TiDB 行为事实聚合 + MongoDB 上下文</text>
+<text x="520" y="597.0" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">课程进度、7 日打卡完成率、近 30 天行为</text>
+<text x="520" y="628.24" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">薄弱课程（进度 &lt;60%）、可参与竞赛</text>
+<rect x="240.0" y="700" width="560" height="90" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="520" y="713.76" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">计算动态调整策略</text>
+<text x="520" y="745.0" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">完成率 &lt;60% 减量约 30%；≥85% 增加实战</text>
+<text x="520" y="776.24" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">薄弱课程优先分配约 40% 学习时间</text>
+<rect x="240.0" y="846" width="560" height="90" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="520" y="859.76" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">拼接 Prompt</text>
+<text x="520" y="891.0" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">学生信息 + 历史版本要点 + 执行反馈</text>
+<text x="520" y="922.24" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">+ 真实行为事实 + 动态调整策略</text>
+<rect x="260.0" y="992" width="520" height="74" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="520" y="1013.38" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">调用 LLM 生成规划 JSON</text>
+<text x="520" y="1044.62" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">aiService.chatForUser()</text>
+<polygon points="520,1122 680.0,1187.0 520,1252 360.0,1187.0" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="520" y="1171.38" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">规划 JSON</text>
+<text x="520" y="1202.6200000000001" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">结构校验通过？</text>
+<rect x="770.0" y="1141" width="340" height="92" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="940" y="1155.76" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">规则模板兜底生成</text>
+<text x="940" y="1187.0" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">buildTypedFallbackPlan</text>
+<text x="940" y="1218.24" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">mode = OFFLINE_RULE</text>
+<rect x="240.0" y="1320" width="560" height="94" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="520" y="1337.18" font-size="21" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">追加写入 MongoDB ai_plan</text>
+<text x="520" y="1367.0" font-size="21" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">version = max(version) + 1</text>
+<text x="520" y="1396.8200000000002" font-size="21" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">modifyHistory 追加 GENERATE 记录（保留旧版本）</text>
+<rect x="270.0" y="1460" width="500" height="76" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="520" y="1498.0" font-size="22" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">输出新版本规划（含 mode / 动态调整）</text>
+<rect x="410.0" y="1582" width="220" height="56" rx="28.0" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+<text x="520" y="1610.0" font-size="23" font-weight="400" fill="#111111" text-anchor="middle" dominant-baseline="central">结束</text>
+<polyline points="520,96 520,150" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="520,150 514.54,137.0 525.46,137.0" fill="#1e1e1e"/>
+<polyline points="520,244 520,290" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="520,290 514.54,277.0 525.46,277.0" fill="#1e1e1e"/>
+<polyline points="520,364 520,420" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="520,420 514.54,407.0 525.46,407.0" fill="#1e1e1e"/>
+<polyline points="520,494 520,550" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="520,550 514.54,537.0 525.46,537.0" fill="#1e1e1e"/>
+<polyline points="520,644 520,700" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="520,700 514.54,687.0 525.46,687.0" fill="#1e1e1e"/>
+<polyline points="520,790 520,846" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="520,846 514.54,833.0 525.46,833.0" fill="#1e1e1e"/>
+<polyline points="520,936 520,992" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="520,992 514.54,979.0 525.46,979.0" fill="#1e1e1e"/>
+<polyline points="520,1066 520,1122" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="520,1122 514.54,1109.0 525.46,1109.0" fill="#1e1e1e"/>
+<polyline points="520,1252 520,1320" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="520,1320 514.54,1307.0 525.46,1307.0" fill="#1e1e1e"/>
+<text x="538" y="1284.0" font-size="21" fill="#111111" text-anchor="start" dominant-baseline="central">是</text>
+<polyline points="680.0,1187.0 770,1187.0" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="770,1187.0 757.0,1192.46 757.0,1181.54" fill="#1e1e1e"/>
+<text x="694.0" y="1161.0" font-size="21" fill="#111111" text-anchor="start" dominant-baseline="central">否</text>
+<polyline points="940,1233 940,1300 520,1300" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="520,1300 520,1320" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="520,1320 514.54,1307.0 525.46,1307.0" fill="#1e1e1e"/>
+<polyline points="520,1414 520,1460" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="520,1460 514.54,1447.0 525.46,1447.0" fill="#1e1e1e"/>
+<polyline points="520,1536 520,1582" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="520,1582 514.54,1569.0 525.46,1569.0" fill="#1e1e1e"/>
+</svg>
