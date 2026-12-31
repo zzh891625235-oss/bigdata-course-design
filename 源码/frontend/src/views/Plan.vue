@@ -22,7 +22,7 @@
       <template v-if="insight.facts">
         <div class="fact-grid">
           <div class="fact-box">
-            <span class="f-label">课程平均进度（learning_record）</span>
+            <span class="f-label">课程平均进度（{{ insight.facts.learningRecord?.source === 'learning_behavior_event' ? 'behavior_event 兜底' : 'learning_record' }}）</span>
             <b>{{ insight.facts.learningRecord?.avg_progress ?? 0 }}%</b>
             <small>已学完 {{ insight.facts.learningRecord?.completed_courses ?? 0 }} / {{ insight.facts.learningRecord?.total_courses ?? 0 }} 门</small>
           </div>

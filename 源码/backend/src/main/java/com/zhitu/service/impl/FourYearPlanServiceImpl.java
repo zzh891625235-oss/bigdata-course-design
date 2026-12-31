@@ -37,6 +37,9 @@ public class FourYearPlanServiceImpl implements FourYearPlanService {
     public static final Set<String> SUPPORTED_PLAN_TYPES = new LinkedHashSet<>(
         Arrays.asList("FOUR_YEAR", "WEEK", "MONTH", "WEAK", "COMPETITION"));
 
+    /** 批量造数脚本生成的模板流水特征：竞赛/成果统计只保留学生本人录入（非模板描述）的记录，与 GrowthCrossDbService 口径一致 */
+    private static final String PERSONAL_COND = "(description IS NULL OR (description NOT LIKE '参与%完成主要任务并通过验收%' AND description NOT LIKE '【第%份复盘】%'))";
+
     private final StudentProfileMapper profileMapper;
     private final UserMapper userMapper;
     private final AiPlanRepository aiPlanRepository;
@@ -375,11 +378,34 @@ public class FourYearPlanServiceImpl implements FourYearPlanService {
         facts.put("available", jdbcTemplate != null);
         if (jdbcTemplate == null) return facts;
 
+        boolean usedBehaviorFallback = false;
         try {
-            Map<String, Object> lr = jdbcTemplate.queryForMap(
+            Map<String, Object> lr = new LinkedHashMap<>(jdbcTemplate.queryForMap(
                 "SELECT COUNT(*) AS total_courses, COALESCE(SUM(CASE WHEN status='COMPLETED' THEN 1 ELSE 0 END),0) AS completed_courses, " +
                 "COALESCE(ROUND(AVG(progress),1),0) AS avg_progress, COALESCE(SUM(study_minutes),0) AS total_study_minutes " +
-                "FROM learning_record WHERE user_id = ?", userId);
+                "FROM learning_record WHERE user_id = ?", userId));
+            if (num(lr.get("total_courses")) == 0) {
+                // 兼容纯行为数据用户：未录入 learning_record 时用 learning_behavior_event 课程学习事件聚合
+                try {
+                    Map<String, Object> bc = jdbcTemplate.queryForMap(
+                        "SELECT COUNT(DISTINCT course_id) AS total_courses, " +
+                        "COUNT(DISTINCT CASE WHEN extra_data LIKE '%\"completed\": true%' THEN course_id END) AS completed_courses " +
+                        "FROM learning_behavior_event WHERE user_id = ? AND event_type = 'COURSE_STUDY' AND course_id IS NOT NULL", userId);
+                    long tc = num(bc.get("total_courses"));
+                    long cc = num(bc.get("completed_courses"));
+                    lr.put("total_courses", tc);
+                    lr.put("completed_courses", cc);
+                    lr.put("avg_progress", tc == 0 ? 0 : round1(cc * 100.0 / tc));
+                    long effectiveSec = jdbcTemplate.queryForObject(StudyTime.total(" WHERE user_id=?"), Long.class, userId);
+                    lr.put("total_study_minutes", effectiveSec / 60);
+                    lr.put("source", "learning_behavior_event");
+                    usedBehaviorFallback = true;
+                } catch (Exception ignored) {
+                    lr.put("source", "learning_record");
+                }
+            } else {
+                lr.put("source", "learning_record");
+            }
             facts.put("learningRecord", lr);
         } catch (Exception e) { facts.put("learningRecordError", e.getMessage()); }
 
@@ -409,6 +435,18 @@ public class FourYearPlanServiceImpl implements FourYearPlanService {
                 "COALESCE(lr.progress,0) AS progress, COALESCE(lr.study_minutes,0) AS study_minutes " +
                 "FROM learning_record lr LEFT JOIN course c ON c.id = lr.course_id " +
                 "WHERE lr.user_id = ? AND COALESCE(lr.progress,0) < 60 ORDER BY lr.progress ASC LIMIT 6", userId);
+            if (weakCourses.isEmpty() && usedBehaviorFallback) {
+                // 无 learning_record 时按行为事件完成率识别薄弱课程（完成事件占比 < 60%，按投入时长降序）
+                weakCourses = jdbcTemplate.queryForList(
+                    "SELECT e.course_id, COALESCE(c.name, CONCAT('课程 #', e.course_id)) AS course_name, " +
+                    "ROUND(100.0 * SUM(CASE WHEN e.extra_data LIKE '%\"completed\": true%' THEN 1 ELSE 0 END) / COUNT(*), 0) AS progress, " +
+                    "ROUND(SUM(e.duration) / 60, 0) AS study_minutes " +
+                    "FROM learning_behavior_event e LEFT JOIN course c ON c.id = e.course_id " +
+                    "WHERE e.user_id = ? AND e.event_type = 'COURSE_STUDY' " +
+                    "GROUP BY e.course_id, c.name " +
+                    "HAVING ROUND(100.0 * SUM(CASE WHEN e.extra_data LIKE '%\"completed\": true%' THEN 1 ELSE 0 END) / COUNT(*), 0) < 60 " +
+                    "ORDER BY SUM(e.duration) DESC LIMIT 6", userId);
+            }
         } catch (Exception ignored) {}
         facts.put("weakCourses", weakCourses);
 
@@ -422,7 +460,7 @@ public class FourYearPlanServiceImpl implements FourYearPlanService {
 
         try {
             Long compCnt = jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM growth_record WHERE user_id = ? AND record_type = 'COMPETITION'", Long.class, userId);
+                "SELECT COUNT(*) FROM growth_record WHERE user_id = ? AND record_type = 'COMPETITION' AND " + PERSONAL_COND, Long.class, userId);
             facts.put("competitionRecords", compCnt == null ? 0L : compCnt);
         } catch (Exception ignored) { facts.put("competitionRecords", 0L); }
 
