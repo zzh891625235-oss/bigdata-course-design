@@ -158,12 +158,12 @@ REM ע�⣺��Ҫ�� set д�������?cmd /k �
 REM cmd �� "set X=v && cmd" ���?&& ǰ�Ŀո�һ���������ֵ��?
 REM ��������ʵ�ʱ��?"123456 "����β��ո񣩶���֤ʧ�ܡ�?
 REM start �������´��ڻ�̳б��ű��Ļ����������������ֱ���������ɡ�
-start "��;AI ���? /D "%~dp0backend" cmd /k "mvn spring-boot:run"
+start "Zhitu-Backend" /D "%~dp0backend" cmd /k "mvn spring-boot:run"
 
 timeout /t 3 /nobreak >nul
 
 echo   ��������ǰ�ˣ��´��ڣ�...
-start "��;AI ǰ��" /D "%~dp0frontend" cmd /k "npm run dev"
+start "Zhitu-Frontend" /D "%~dp0frontend" cmd /k "npm run dev"
 
 REM ============================================================
 REM  6. ��ʾ��Ϣ
