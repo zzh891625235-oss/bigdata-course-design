@@ -125,15 +125,52 @@
       </router-view>
     </main>
 
-    <!-- 全系统统一页脚：简洁提示信息 -->
+    <!-- 全系统统一页脚：品牌介绍 + 功能导航 + 资源提示 -->
     <footer class="app-footer">
       <div class="footer-inner">
-        <div class="footer-main">
-          <span>智途AI · 大学生成长行为异构数据存储与分析平台</span>
-          <span class="footer-sep">·</span>
-          <span>TiDB 分布式集群 + MongoDB 副本集</span>
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="fb-logo">
+              <span class="fb-dot"></span>
+              <span class="fb-word">ZHITU</span>
+              <span class="fb-cn">智途</span>
+            </div>
+            <p class="fb-desc">面向大学生的 AI 成长规划平台——从专业学习、竞赛规划到简历与 AI 助手，把每一步成长都落到可追溯的数据上。</p>
+          </div>
+
+          <div class="footer-cols">
+            <div class="footer-col">
+              <h4>功能导航</h4>
+              <router-link to="/home/plan">AI 成长规划</router-link>
+              <router-link to="/home/courses">专业学习</router-link>
+              <router-link to="/home/bilibili">B 站课堂</router-link>
+              <router-link to="/home/competitions">竞赛中心</router-link>
+              <router-link to="/home/assistant">AI 助手</router-link>
+            </div>
+            <div class="footer-col">
+              <h4>成长工具</h4>
+              <router-link to="/home/growth">成长档案</router-link>
+              <router-link to="/home/resume">AI 简历</router-link>
+              <router-link to="/home/career">发展方向</router-link>
+              <router-link to="/home/settings">API 设置</router-link>
+            </div>
+            <div class="footer-col">
+              <h4>关于智途</h4>
+              <span>资源以搜索直达，避免视频失效</span>
+              <span>AI 建议均可追溯至真实数据</span>
+              <span>个人 Key 按账号隔离保存</span>
+            </div>
+          </div>
         </div>
-        <div class="footer-note">提示：B站课堂课程采用「课程名 + UP主」搜索直达，若视频下架导致 BV 号或链接失效，请以 B 站实时搜索结果为准；AI 生成内容仅供参考，请以学校官方培养方案与通知为准。</div>
+
+        <div class="footer-tip">
+          <span class="ft-dot"></span>
+          <span>课程资源采用「课程名 + UP 主」搜索直达，避免视频下架导致 BV 号失效；你也可以在 <router-link to="/home/assistant" class="footer-inline-link">AI 助手</router-link> 里直接问「高数去哪学」，AI 会检索资源库并给出可追溯的链接。</span>
+        </div>
+
+        <div class="footer-copy">
+          <span>© 2026 智途 AI · ZHITU · 用数据规划成长，让每一步都</span><router-link to="/home/growth" class="footer-link">有迹可循</router-link>
+        </div>
       </div>
     </footer>
   </div>
@@ -295,12 +332,29 @@ function handleLogout() {
 .user-chip:hover{background:var(--hover-bg-c);color:var(--text-strong)}
 .main-content{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:24px;position:relative;z-index:1}
 
-/* 全系统统一页脚：简洁提示文字 */
+/* 全系统统一页脚：深色分栏信息区 */
 .app-footer{position:relative;z-index:1;border-top:1px solid var(--border-soft);background:var(--footer-bg);margin-top:12px;transition:background .3s ease}
-.footer-inner{max-width:1200px;margin:0 auto;padding:14px 24px 18px;text-align:center}
-.footer-main{font-size:12px;color:var(--text-sub-c);font-weight:500;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
-.footer-sep{color:var(--text-mute-c)}
-.footer-note{font-size:11.5px;color:var(--text-mute-c);line-height:1.65;margin-top:4px}
+.footer-inner{max-width:1200px;margin:0 auto;padding:34px 24px 24px}
+.footer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:48px}
+.footer-brand{flex:0 0 380px;min-width:0}
+.fb-logo{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.fb-dot{width:7px;height:7px;border-radius:50%;background:var(--signal);flex-shrink:0}
+.fb-word{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--text-strong)}
+.fb-cn{font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--text-strong)}
+.fb-desc{margin:0;font-size:12.5px;line-height:1.9;color:var(--text-sub-c)}
+.footer-cols{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;min-width:0}
+.footer-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.footer-col h4{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--text-strong);letter-spacing:.02em}
+.footer-col a,.footer-col span{font-size:12.5px;line-height:1.5;color:var(--text-sub-c);transition:color var(--transition-fast);overflow-wrap:anywhere}
+.footer-col a:hover{color:var(--signal)}
+.footer-tip{display:flex;align-items:flex-start;gap:10px;margin-top:28px;padding:12px 16px;border-radius:10px;background:var(--subtle-bg-c);border:1px solid var(--border-soft);font-size:12px;line-height:1.8;color:var(--text-sub-c)}
+.ft-dot{width:6px;height:6px;border-radius:50%;background:var(--signal);flex-shrink:0;margin-top:7px}
+.footer-inline-link{color:var(--signal);font-weight:500}
+.footer-inline-link:hover{text-decoration:underline}
+.footer-copy{margin-top:18px;font-size:12px;color:var(--text-mute-c);letter-spacing:.02em}
+.footer-link{color:#6FA8FF;transition:opacity var(--transition-fast)}
+.footer-link:hover{opacity:.8}
+:global(html[data-mode="light"]) .footer-link{color:#2563EB}
 
 /* 皮肤选择面板（popover 在 scoped 下用 :deep 或全局样式） */
 .skin-panel{display:flex;flex-direction:column;gap:10px}
@@ -339,6 +393,15 @@ function handleLogout() {
   .nav{order:3;flex:1 0 100%;gap:0;padding-bottom:6px}
   .nav-item{padding:6px 11px;font-size:12px}
   .main-content{padding:14px}
-  .footer-inner{padding:12px 14px 16px}
+  .footer-inner{padding:22px 16px 18px}
+  .footer-top{flex-direction:column;gap:24px}
+  .footer-brand{flex:none;max-width:none}
+  .footer-cols{gap:20px 18px}
+  .footer-col{gap:8px}
+  .footer-tip{margin-top:20px;padding:10px 12px}
+}
+@media (max-width:560px){
+  .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-copy{line-height:1.8}
 }
 </style>
